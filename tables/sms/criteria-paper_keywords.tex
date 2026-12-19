@@ -1,0 +1,42 @@
+\begin{table}[ht]
+  \newcolumntype{M}[1]{>{\arraybackslash}m{#1}}
+  \newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+  \centering
+  \begin{tabular}{C{1.0cm}M{3.0cm}M{9.5cm}}
+    %------------------------------------------------------------------------%
+    \hline\noalign{\vskip 5pt}
+    %------------------------------------------------------------------------%
+    \Hi{\#\#} &
+    \Hi{Type} & 
+    \Hi{Criteria} \\
+    %------------------------------------------------------------------------%
+    \noalign{\vskip 5pt}\hline\noalign{\vskip 10pt}%
+    %------------------------------------------------------------------------%
+    I*1\label{ic:1s} & 
+    \Hi{complex} &
+    Contains the keyword \Quote{complex} at least once \\
+    %------------------------------------------------------------------------%
+    \noalign{\vskip 10pt}
+    %------------------------------------------------------------------------%
+    I*2\label{ic:2s} &
+    \Hi{complexity} & 
+    Contains the keyword \Quote{complexity} at least once \\
+    %------------------------------------------------------------------------%
+    \noalign{\vskip 10pt}
+    %------------------------------------------------------------------------%
+    I*3\label{ic:3s} & 
+    \Hi{complexities} &
+    Contains the keyword \Quote{complexities} at least once \\
+    %------------------------------------------------------------------------%
+    \noalign{\vskip 10pt}\hline
+    %------------------------------------------------------------------------%
+  \end{tabular}
+  \caption[%
+    Inclusion / Exclusion Criteria --- Keywords%
+  ]{%
+    Inclusion / Exclusion Criteria based on keywords,
+    filtered on the paper body.
+  }
+  \label{tab:criteria_paper_keywords}
+\end{table}

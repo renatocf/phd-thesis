@@ -1,0 +1,194 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{\OG Measurements}
+\label{app:chap:og_measurements}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The following pages showcase the measurements of the \nameref{chap:complexity_model}
+over \emph{seven versions} of the architecture of the \OG MLES
+for \cref{chap:og_metrics}.
+% The architecture was recovered in \cref{chap:og_architecture} and the metrics
+% were collected for \cref{chap:og_metrics}.
+
+%----------------------------------------------------------------------------%
+\begin{multicols}{2}
+\begin{enumerate}[label={V\arabic*.}, left=\parindent .. 3.2em, start=0]
+  \footnotesize
+  \item \Cref{diag:case_study:og_v0} \\
+        \Order{1} IDE \\
+        \Order{2} Code Repository \\
+        \Order{3} API \\
+        \Order{4} Artifact Registry \\
+        \Order{5} CI Pipeline \\
+        \Order{6} Data Migration Pipeline \\
+        \Order{7} Data Warehouse%
+        \label{app:arch::v0}
+  \item \Cref{diag:case_study:og_v1} \\
+        \Order{8} Web Application \\
+        \Order{9} Static Data \\
+        \Order{10} Data Loader Pipeline%
+        \label{app:arch::v1}%
+        \addtocounter{enumi}{1}
+  \item \Cref{diag:case_study:og_v3} \\
+        \emph{No changes in the architecture}%
+        \label{app:arch::v3}
+  \item \Cref{diag:case_study:og_v4} \\
+        \Order{11} Data Ingestor Service (Source 1) \\
+        \Order{12} Data Lake Raw (Source 1) \\
+        \Order{13} Data Loader (Source 1)%
+        \label{app:arch::v4}
+  \item \Cref{diag:case_study:og_v5} \\
+        \Order{14} Training Data (OSS) \\
+        \Order{15} Notebook (Model 1) \\
+        \Order{16} Model Registry (Model 1) \\
+        \Order{17} Metadata Store (Model 1) \\
+        \Order{18} Anomaly Detector (Model 1) \\
+        \Order{19} Broker (Topic 1)%
+        \label{app:arch::v5}
+  \item \Cref{diag:case_study:og_v6} \\
+        \Order{20} Notebook (Model 2) \\
+        \Order{21} Model Registry (Model 2) \\
+        \Order{22} Metadata Store (Model 2) \\
+        \Order{23} Anomaly Detector (Model 2) \\
+        \Order{24} Broker (Topic 2) \\
+        \Order{25} Data Ingestor Service (Source 2) \\
+        \Order{26} Data Lake Raw (Source 2) \\
+        \Order{27} Data Processor (Source 2) \\
+        \Order{28} Data Lake Processed (Source 2.1) \\
+        \Order{29} Data Lake Processed (Source 2.2) \\
+        \Order{30} Data Loader (Source 2.1) \\
+        \Order{31} Data Loader (Source 2.2)%
+        \label{app:arch::v6}
+  \item \Cref{diag:case_study:og_v7} \\
+        \Order{32} Update Scheduler \\
+        \Order{33} Cache \\
+        \Order{34} Anomaly Reporter \\
+        \Order{35} Broker (Topic 3) \\
+        \Order{36} Data Ingestor Service (Source 3) \\
+        \Order{37} Data Lake Raw (Source 3) \\
+        \Order{38} Data Loader (Source 3)%
+        \label{app:arch::v7}
+\end{enumerate}
+\end{multicols}
+%----------------------------------------------------------------------------%
+
+%==============================================================================%
+\begin{landscape}
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=\linewidth]{diagrams/case_study/v0.pdf}
+  \caption[%
+    Ocean Guard Metrics --- Architecture v0%
+  ]{%
+    \Emph{Ocean Guard Metrics over Architecture v0.}
+    The architecture follows the same notation from
+    \cref{diag:reference_architecture}.
+  }
+  \label{diag:case_study:og_v0}
+\end{diagram}
+\end{landscape}
+%==============================================================================%
+
+%==============================================================================%
+\begin{landscape}
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=\linewidth]{diagrams/case_study/v1.pdf}
+  \caption[%
+    Ocean Guard Metrics --- Architecture v1%
+  ]{%
+    \Emph{Ocean Guard Metrics over Architecture v1.}
+    The architecture follows the same notation from
+    \cref{diag:reference_architecture}.
+  }
+  \label{diag:case_study:og_v1}
+\end{diagram}
+\end{landscape}
+%==============================================================================%
+
+%==============================================================================%
+\begin{landscape}
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=\linewidth]{diagrams/case_study/v3.pdf}
+  \caption[%
+    Ocean Guard Metrics --- Architecture v3%
+  ]{%
+    \Emph{Ocean Guard Metrics over Architecture v3.}
+    The architecture follows the same notation from
+    \cref{diag:reference_architecture}.
+  }
+  \label{diag:case_study:og_v3}
+\end{diagram}
+\end{landscape}
+%==============================================================================%
+
+%==============================================================================%
+\begin{landscape}
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=\linewidth]{diagrams/case_study/v4.pdf}
+  \caption[%
+    Ocean Guard Metrics --- Architecture v4%
+  ]{%
+    \Emph{Ocean Guard Metrics over Architecture v4.}
+    The architecture follows the same notation from
+    \cref{diag:reference_architecture}.
+  }
+  \label{diag:case_study:og_v4}
+\end{diagram}
+\end{landscape}
+%==============================================================================%
+
+%==============================================================================%
+\begin{landscape}
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=\linewidth]{diagrams/case_study/v5.pdf}
+  \caption[%
+    Ocean Guard Metrics --- Architecture v5%
+  ]{%
+    \Emph{Ocean Guard Metrics over Architecture v5.}
+    The architecture follows the same notation from
+    \cref{diag:reference_architecture}.
+  }
+  \label{diag:case_study:og_v5}
+\end{diagram}
+\end{landscape}
+%==============================================================================%
+
+%==============================================================================%
+\begin{landscape}
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=\linewidth]{diagrams/case_study/v6.pdf}
+  \caption[%
+    Ocean Guard Metrics --- Architecture v6%
+  ]{%
+    \Emph{Ocean Guard Metrics over Architecture v6.}
+    The architecture follows the same notation from
+    \cref{diag:reference_architecture}.
+  }
+  \label{diag:case_study:og_v6}
+\end{diagram}
+\end{landscape}
+%==============================================================================%
+
+%==============================================================================%
+\begin{landscape}
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=\linewidth]{diagrams/case_study/v7.pdf}
+  \caption[%
+    Ocean Guard Metrics --- Architecture v7%
+  ]{%
+    \Emph{Ocean Guard Metrics over Architecture v7.}
+    The architecture follows the same notation from
+    \cref{diag:reference_architecture}.
+  }
+  \label{diag:case_study:og_v7}
+\end{diagram}
+\end{landscape}
+%==============================================================================%

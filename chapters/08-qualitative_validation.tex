@@ -1,0 +1,693 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{Qualitative Validation}
+\label{chap:qualitative_validation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+\epigrafe{%
+All for one, one for all, that is our motto.
+}{Alexander Dumas, \Quote{\citetitle{Dumas:TheThreeMusketeers:2018}} 
+\cite{Dumas:TheThreeMusketeers:2018}}
+%==============================================================================%
+
+\emph{How do developers of MLES understand the MLOps Complexity Metrics?}
+This chapter focuses on \cref{srq:3.2},
+  investigating the potential \emph{interpretation}
+  % of the \emph{MLOps Complexity Metrics}
+  % defined in \cref{chap:complexity_model}
+  of the metrics by industry professionals.
+For that,
+  \cref{sec:focus_group_methodology} describes the methodology and
+  \cref{sec:focus_group_results} presents the results
+  of a focus group~\cite{Kontio:2008:FocusGroupEmpiricalSoftwareEngineering}
+  conducted with the developers of the \OG MLES
+  --- the system used as the longitudinal case study in
+  \cref{chap:og_architecture,chap:og_metrics}.
+These results are first discussed in \cref{sec:focus_group_discussion}
+to answer \cref{srq:3.2}, then further explored in \cref{chap:discussion}.
+
+\section{Methodology}
+\label{sec:focus_group_methodology}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+According to \textcite{Kontio:2008:FocusGroupEmpiricalSoftwareEngineering},
+a focus group research is usually used either \emph{stand-alone} or 
+\emph{in combination} with other research methods. Moreover, it may
+take many forms, such as a \emph{structured discussion} with a moderator,
+ \emph{brainstorming} activities, \emph{voting} or \emph{polling} sessions,
+or even \emph{roleplaying} games%
+~\cite{Kontio:2008:FocusGroupEmpiricalSoftwareEngineering}.
+
+Considering these categories, this research applied a \emph{structured
+discussion} applied \emph{in~combination} with the survey described in
+\cref{chap:quantitative_validation} to accomplish its goal. 
+It investigated how the participants (the developers of the \OG MLES)
+reacted to a tool (the \emph{MLOps Complexity Metrics}) after its
+application (the longitudinal case study).
+
+Furthermore, the moderation of this focus group followed the suggestions
+of the online course taught by \textcite{Krueger:2019:FocusGroupSeries:Moderating,
+Krueger:2019:FocusGroupSeries:Questions}.
+% In particular, it applied many guidelines of moderation recommended during
+% the course~\cite{Krueger:2019:FocusGroupSeries:Moderating}.
+The protocol, style and types of questions were inspired by the
+online lecture offered by~\textcite{Curry:2015:FocusGroups}.
+
+The questions were divided into five groups:
+%------------------------------------------------------------------------------%
+\begin{itemize}
+  \item \Hi{Warm-Up Questions}: \\
+        Icebreaker questions to engage the participants in conversation.
+  \item \Hi{Transition Questions}: \\
+        In-subject questions to guide the participants toward the main
+        topic of discussion.
+  \item \Hi{Key Questions}: \\
+        The main questions of the focus group, where most of the time
+        is allocated.
+  \item \Hi{End Questions}: \\
+        In-subject questions to guide the participants away from the main
+        topic of the discussion.
+  \item \Hi{Cool-down Questions}: \\
+        Icebreaker questions to relax the participants after conversation.
+\end{itemize}
+%------------------------------------------------------------------------------%
+
+The complete protocol containing $12$ questions is available in
+\cref{app:chap:focus_group_protocol}.
+It has 
+  one warm-up question,
+  two transition questions,
+  three pairs summing up to six key questions
+  (for data, model and code metrics),
+  two end questions, and
+  one cool-down question.
+
+\section{Results}
+\label{sec:focus_group_results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The focus group research was executed on July 16th, 2026. Six people were present:
+%------------------------------------------------------------------------------%
+\begin{itemize}
+  \item the author of this research, acting as moderator;
+  \item the PhD candidate Rafael Seguimodo, acting as observer; and
+  \item four developers of the \OG MLES, joining as participants.
+\end{itemize}
+%------------------------------------------------------------------------------%
+
+For describing the results, whenever this section refers to a specific
+participant, it will identify them anonymously as Pn, $1 \le n \le 4$.
+The developers were also asked to answer the survey about the
+\emph{MLOps Complexity Metrics} before the activity. Since they
+were asked to identify themselves in the survey, it is possible
+to cross-reference their answers. In \cref{chap:quantitative_validation},
+the four developers were labeled P24, P22, P14 and P13 respectively.
+
+The data capturing was made in a single 2h-long online session using
+Microsoft Teams. The voice was recorded and automatically transcribed
+by its built-in AI transcription tool. The resulting transcript was
+reviewed by the PhD candidate Rafael Seguimoto, who suggested phrases
+that should be excluded. % annotated questions and answers and 
+The transcript was reviewed a second time by the author of the
+thesis to annotate acknowledgements (\Quote{yeah}) and mumblings
+(\Quote{mhm}). In the end, $132$ meaningful lines of dialogue were
+filtered for analysis.
+
+After that, seven \emph{postformed codes} were defined by the EngD trainee
+Aditya Dhinavahi using open coding~\cite{Seaman:2008:QualitativeMethods},
+based on the different subjects in the conversation: 
+  \Code{survey},
+  \Code{metrics-data}, \Code{metrics-model}, \Code{metrics-code},
+  \Code{metrics} (in general),
+  \Code{architecture}, and \Code{people}.
+For each participant, a process of \emph{sentiment analysis} was executed
+over their statements regarding the subjects.
+
+\Cref{tab:focus_group:sentiment_analysis} presents the results of the
+sentiment analysis.
+\Cref{subtab:focus_group:sentiment_analysis:positive} counts
+statements with positive sentiment (weight~$+1$),
+\cref{subtab:focus_group:sentiment_analysis:neutral} counts
+statements with neutral sentiment (weight~$0$), and
+\cref{subtab:focus_group:sentiment_analysis:negative} counts
+statements with negative sentiment (weight~$-1$).
+In total, each column of the three tables sums up to $90$ statements
+(out of those $132$ analyzed), which accounts for the total number
+made by the four participants (excluding the mediator).
+
+\Cref{graph:focus_group:sentiment_analysis} presents an aggregated
+view of this data, offering a side-by-side comparison of the group's
+sentiment regarding each subject.
+\Cref{tab:focus_group:overall_sentiment} summarizes
+the overall sentiment for each subject.
+It calculates a score by applying the weighted average
+of the sentiment using the aforementioned weights.
+The closer to zero, the more neutral is the overall
+sentiment for that subject.
+
+The next sections summarize the key observations
+related to the data collected in the focus group,
+divided according to the subjects used for the sentiment analysis.
+A full reproduction package containing the anonymized raw data
+will be made available in a future publication of this research%
+~\cite{Ferreira:2026:PhD:Metrics+Survey+FocusGroup}.
+
+  %============================================================================%
+  \begin{graphic}[t]
+    \centering
+    \includegraphics[width=\linewidth]{graphics/focus_group/sentiment_analysis.pdf}
+    \caption[%
+      Focus Group --- Sentiment Analysis
+    ]{%
+      \Emph{Focus Group --- Sentiment Analysis.} The graphic presents an
+      aggregated view of the data in \cref{tab:focus_group:sentiment_analysis}.
+      Each column focuses on one of the subjects of the conversation.
+    }%
+    \label{graph:focus_group:sentiment_analysis}
+  \end{graphic}
+  %============================================================================%
+
+  %============================================================================%
+  \begin{table}[p]
+    \centering
+    %------------------------------------------------------------------------%
+    \begin{subtable}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{tables/focus_group/sentiment_analysis-positive.pdf}
+      \caption{%
+        \Emph{Positive Sentiment (Weight $+1$)}
+      }
+      \medskip
+      \label{subtab:focus_group:sentiment_analysis:positive}
+    \end{subtable}
+    %------------------------------------------------------------------------%
+    %------------------------------------------------------------------------%
+    \begin{subtable}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{tables/focus_group/sentiment_analysis-neutral.pdf}
+      \caption{Neutral Sentiment (Weight $0$)}
+      \medskip
+      \label{subtab:focus_group:sentiment_analysis:neutral}
+    \end{subtable}
+    %------------------------------------------------------------------------%
+    %------------------------------------------------------------------------%
+    \begin{subtable}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{tables/focus_group/sentiment_analysis-negative.pdf}
+      \caption{Negative Sentiment (Weight $-1$)}
+      \medskip
+      \label{subtab:focus_group:sentiment_analysis:negative}
+    \end{subtable}
+    %------------------------------------------------------------------------%
+    \caption[%
+      Focus Group --- Sentiment Analysis
+    ]{%
+      \Emph{Focus Group --- Sentiment Analysis.}
+      Each column focuses on one of the subjects of the conversation.
+      Each line compiles the data for a participant while the last line
+      does it for the group.
+      In total, each column of the three tables sums up to $90$ statements
+      (out of those $132$ analyzed), which accounts for the total number
+      made by the four participants (excluding the mediator).
+    }%
+    \label{tab:focus_group:sentiment_analysis}
+  \end{table}
+  %============================================================================%
+
+  %============================================================================%
+  \begin{table}[p]
+    \centering
+    \includegraphics[width=\linewidth]{tables/focus_group/sentiment_analysis-overall.pdf}
+    \caption[%
+      Focus Group --- Overall Sentiment
+    ]{%
+      \Emph{Focus Group --- Overall Sentiment.}
+      Each column focuses on one of the subjects of the conversation.
+      Each line compiles the data for a participant while the last line
+      does it for the group.
+      The score summarizes the overall sentiment for each subject.
+      It calculates the weighted average of the sentiment
+      using the weights from \cref{tab:focus_group:sentiment_analysis}.
+      The closer to zero, the more neutral is the overall sentiment.
+    }%
+    \label{tab:focus_group:overall_sentiment}
+  \end{table}
+  %============================================================================%
+
+  %============================================================================%
+  % \begin{table}[p]
+  %   \centering
+  %   \includegraphics[width=\linewidth]{tables/focus_group/references_complexity.pdf}
+  %   \caption[%
+  %     Focus Group --- References to Complexity
+  %   ]{%
+  %     \Emph{Focus Group --- References to Complexity}
+  %   }%
+  %   \label{tab:focus_group:references_complexity}
+  % \end{table}
+  %============================================================================%
+
+  \subsection*{Survey}
+  %============================================================================%
+  
+  The developers of \OG were asked to answer the survey about the
+  \emph{MLOps Complexity Metrics} before the focus group. That provided
+  an opportunity to ask them for direct feedback about the questionnaire.
+  \Cref{tab:focus_group:overall_sentiment} shows that the overall
+  sentiment of the participants was \emph{negative} about the survey.
+  \Cref{graph:focus_group:sentiment_analysis} confirms that there were five
+  times more statements classified as \emph{negative} than \emph{positive}.
+
+  P4 indicated how they found the \hyperref[subsec:associative_questions]%
+  {associative questions} the part of the survey that were the hardest to
+  follow (emphasis ours).
+  %------------------------------------------------------------------------%
+  % 47: [TQ1][negative][survey][Filippo]
+  \begin{quote}\small\Quote{
+    Maybe like the most difficult part for me, and also my second thing is about
+    the \Hi{relationships between the metrics}. I know that the metrics, as they
+    are like the array of array, visualization in the survey is the most to ask
+    the question on like, how do you think these metrics relate to each other?
+    \Hi{But it felt a bit overwhelming, like it was very big and like a lot of
+    metrics and thinking through each of them.}
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  P1 stated the same, describing this part of the survey as
+  \Quote{overwhelming} compared with the beginning of the survey.
+  %------------------------------------------------------------------------%
+  % 56: [TQ1][negative][survey][Row]
+  \begin{quote}\small\Quote{
+    Yeah, well, I'm agreeing on the final like metric, like \Hi{matrix to be very
+    overwhelming} because the first like \Hi{3 pages had like the same structure}.
+    So the first one was a bit like, okay, what am I reading here? And then they
+    were like, okay, I finally get the hang of it. And it was like, boom. And
+    then you have to think about the relation between them, which I get why
+    you're asking it, \Hi{but in the end it's very... It's A lotta.}
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  P3 did the same, highlighting the problem of remembering the definition
+  of multiple metrics through a medium (Google Forms) that did not allow
+  seeing their definitions in parallel with the answers.
+  %------------------------------------------------------------------------%
+  % 65: [TQ1][negative][survey][Roya]
+  \begin{quote}\small\Quote{
+    To answer the, and again, in \Hi{the last part is not easy because I need to
+    back} and again read the metrics \Hi{to be sure that I understand correctly
+    the meaning of the metrics and then find the dependency}, but it was not.
+    Even in reality, and sometimes I feel that, no, I cannot do it.
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  However, P2 brought a positive outlook about the survey (in general)
+  and the \hyperref[subsec:associative_questions]{associative questions}
+  (in particular), which brought them new insights.
+  %------------------------------------------------------------------------%
+  % 69: [TQ1][positive][survey][Adi]
+  \begin{quote}\small\Quote{
+    I think I have a different opinion while I was doing the survey. But first
+    of all, like I really like the like that the survey was well structured
+    and contrary to others, \Hi{I actually liked the part where I could
+    correlate the metrics}, the last part. Right, because that was a little bit
+    innovative for me because in my experience \Hi{I have dealt a lot with the
+    model part and the coding part, but dealing with the data part or like even
+    when I had to think about how would I use the data metrics in future.}
+  }\end{quote}
+  %------------------------------------------------------------------------%
+  
+  \subsection*{Metrics}
+  %============================================================================%
+
+  All the questions of the focus group provided an overlook on the
+  \emph{MLOps Complexity Metrics}.
+  \Cref{tab:focus_group:overall_sentiment} and
+  \cref{graph:focus_group:sentiment_analysis} both show that the overall
+  sentiment of the participants was \emph{positive} about the metrics.
+
+  During the transition questions, P4 provided an interesting insight about
+  the possible impact of the \emph{MLOps Complexity Metrics} on developers:
+  even if the \emph{definition of specific metrics} is not useful for them,
+  \emph{the general idea of complexity metrics} might be.
+  %------------------------------------------------------------------------%
+  % 93: [TQ2][positive][metrics][Filippo]
+  \begin{quote}\small
+    \Quote{
+      explaining the thing about the data and the code and the models that like,
+      of course, were things that I knew, but I never really thought about like,
+      okay, so these can actually be, you know, a good way of like measuring
+      things. \Hi{I don't know if I would exactly still like use the metrics
+      themselves.}
+    }
+    
+    \Quote{
+      \Hi{But I would, I would definitely like think about the three dimensions
+      at least, and like the code, the data, and the and the model}, and then
+      you know, okay, so how much model do we have? How much data do we have?
+      How much code do we have? \Hi{Are they like growing exponentially, like
+      without control, or like are we actually aware of what's going on?}
+    }
+    
+    \Quote{
+      \Hi{But before you actually introduced me to this concept,
+      I wouldn't even think about it.} But I think that's mostly
+      due to my inexperience, probably.
+    }
+  \end{quote}
+  %------------------------------------------------------------------------%
+
+  While comparing their experiences in previous projects, P1 highlighted
+  why \OG was particularly suitable as a case study for this thesis:
+  the system was thoroughly documented since its inception and
+  was designed following many of the principles that eventually
+  inspired this research.
+  %------------------------------------------------------------------------%
+  % 295: [TQ2][positive][metrics][Row]
+  \begin{quote}\small
+    \Quote{
+      Ocean Guard was one of the very first projects, or was one of the projects
+      where... \Hi{or was one of the first projects where everything was very
+      well documented}, which makes sense because \Hi{you [the moderator,
+      author of the thesis] had this in the back of your mind and you were
+      thinking about this}.
+    }
+
+    \Quote{
+      \Hi{In other projects, model complexity with these metrics or in combination
+      with these metrics were not in the back of my mind.} So I wasn't thinking
+      or I wasn't writing these things down in a way they probably should have
+      been.
+    }
+
+    \Quote{
+      So I think that the quality of the project in that sense would have been
+      improved because during the project and then after, you would actually
+      have to take a moment to think about these things and actually write them
+      down in a way where it makes sense and Again, because tangible is my
+      favorite word apparently these hours, \Hi{make it tangible with a number}.
+    }
+  \end{quote}
+  %------------------------------------------------------------------------%
+
+  \subsection*{Data Metrics}
+  %============================================================================%
+
+  % The key questions of the focus group discussed each group of
+  % \emph{MLOps Complexity Metrics}.
+  According to \cref{tab:focus_group:sentiment_analysis},
+  the Data Metrics had the most non-neutral statements made about them~($23$),
+  with an almost even distribution between positive and negative.
+  Therefore, \cref{tab:focus_group:overall_sentiment} shows an
+  overall score of almost zero.
+
+  P2 summarized the key challenge raised by the group regarding Data Metrics:
+  their operationalization. In particular, P2 questioned how the metrics
+  could be measured while a project was in a development stage.
+  %------------------------------------------------------------------------%
+  % 186: [DQ2][negative][metrics-data][Adi]
+  \begin{quote}\small
+    \Quote{
+      I think the major challenge would be to like measure the data complexity
+      would be \Hi{implementing something on observability and monitoring}, right?
+      Because unlike code where we had a defined way of versioning it and
+      maintaining the code.
+    }
+    
+    \Quote{
+      \Hi{The system is still not in a mature state when you're developing} it
+      already, right? It would eventually develop into a mature system, where
+      then measuring the data complexity would become easier, because then you
+      can implement a monitoring environment over the system. But if you have to
+      do that while developing, that would be challenging because then \Hi{you
+      have to make sure your development environment also covers or accounts for
+      data versioning and would also record metrics related that that we are
+      that that is in question}, so I think that would be challenging.
+    }
+  \end{quote}
+  %------------------------------------------------------------------------%
+
+  Conversely, P4 emphasized how some of the metrics matched the type of
+  complexity found in \OG.
+  %------------------------------------------------------------------------%
+  % 147: [DQ1][positive][metrics-data][Filippo]
+  \begin{quote}\small\Quote{
+    "Yeah, so I think I also agree, like I think these messages, especially for
+    Ocean Guard, they are like... I mean, Ocean Guard, like among its
+    objectives, there's the need of like collecting a lot of data continuously,
+    right? \Hi{So specifically volume and velocity, I think, captures exactly
+    the kind of complexity that Ocean Guard had to deal with for almost all the
+    time.}"
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  \subsection*{Model Metrics}
+  %============================================================================%
+
+  According to \cref{tab:focus_group:sentiment_analysis},
+  the Model Metrics had the second most non-neutral statements made about
+  them~($15$), with the most trend towards negative sentiment among the
+  metrics. Therefore, \cref{tab:focus_group:overall_sentiment} shows a
+  negative overall score.
+
+  P3 was the strongest critic of the Model Metrics, questioning their
+  definitions and providing examples. In particular, they highlight an
+  important caveat: two different targets may lead to the same
+  \emph{measurement}~\cite{IEEE-CS:SWEBOK:v4.0a, Fenton:SoftwareMetrics:2014}:
+  %------------------------------------------------------------------------%
+  % 200 - [MQ1][negative][metrics-model][Roya]
+  \begin{quote}\small%
+    \Quote{
+      Honestly, among all of these metrics, \Hi{I'm not agree with the dimension
+      that is some of parameters that multiply input features because it miss
+      the model complexity.} Because imagine we have two pipelines. One of them
+      is LLM using, I don't know, 100K with 10 features. Another one is a linear
+      model with 1000 parameters with the 1000 input feature. This number for
+      both of them are the same, but LLM is more complex than the linear model.
+      So this dimension here, it cannot help us a lot.
+    }
+
+    \Quote{
+      I think \Hi{the type of model, the complexity of the model also should be
+      considered,} not only the sum of parameters multiply input features.
+    }
+  \end{quote}
+  %------------------------------------------------------------------------%
+
+  Nevertheless, P3 later considered when the Model Metrics could be useful in
+  their current state, particularly for business understanding.
+  %------------------------------------------------------------------------%
+  % 301 - [EQ1][positive][metrics-model][Roya]
+  \begin{quote}\small%
+    \Quote{
+      Also, I am thinking that maybe the model metrics, some of them are useful,
+      for example. The dimension or the complexity of the model \Hi{when there
+      is a problem in the business that there are some resource constraints
+      and/or they are talking about the trade-offs} between accuracy or other
+      quantity metrics like explainability.
+    }
+  \end{quote}
+  %------------------------------------------------------------------------%
+
+  \subsection*{Code Metrics}
+  %============================================================================%
+% P4/P13 - Filippo
+% P3/P14 - Roya
+% P2/P22 - Aditya
+% P1/P24 - Rowenna
+
+  According to \cref{tab:focus_group:sentiment_analysis},
+  the Code Metrics had the least most non-neutral statements made
+  about them~($6$), but all of them classified as positive. Therefore,
+  \cref{tab:focus_group:overall_sentiment} shows a positive overall score.
+
+  P2 summarized the feeling of the group regarding Code Metrics.
+  %------------------------------------------------------------------------%
+  % 258 - [CQ1][positive][metrics-code][Adi]
+  \begin{quote}\small\Quote{
+    Okay, I think I can go first because I can keep it pretty short. Think of
+    the other metrics, \Hi{The code metrics, according to me, all of them
+    capture the complexity very well}, right? And I also think this is majorly
+    because the code metrics are trying to detect complexity on an architectural
+    level. So, that's why \Hi{I don't think like there is any issue with these
+    metrics there.} I mean, for me, these are very much useful.
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  P4 compared the Code Metrics with other classic metrics such as
+  \emph{number of lines of code}~\cite{Fenton:SoftwareMetrics:2014}.
+  Moreover, they commented about the proximity between code and
+  infrastructure as \emph{dimensions of complexity of MLES},
+  in agreement with the findings of \cref{chap:background}.
+  %------------------------------------------------------------------------%
+  % 262 - [CQ1][positive][metrics-code][Filippo]
+  \begin{quote}\small\Quote{
+    \Hi{I feel like these metrics give more like a clue on the infrastructure
+    itself.} So like I would, I would probably actually call, of course, like
+    new alert, but I would, I would probably call like \Hi{this whole group of
+    metrics like infrastructure metrics.} Because if I think about a code, I
+    feel like then the metric should be like the number of lines of code, which
+    we know it doesn't necessarily mean that the system is more complex if there
+    are more lines of code.
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  \subsection*{Architecture}
+  %============================================================================%
+% P4/P13 - Filippo
+% P3/P14 - Roya
+% P2/P22 - Aditya
+% P1/P24 - Rowenna
+
+  Software Architecture was a recurrent theme during the focus group since
+  the \emph{MLOps Complexity Metrics} supported the discussion of complexity
+  an that level. Since the subject was in the background of the discussion,
+  \cref{tab:focus_group:overall_sentiment} and
+  \cref{graph:focus_group:sentiment_analysis} both show that it got an
+  overall neutral sentiment from the participants.
+
+  P4 praised the documentation of \OG, emphasizing how useful it was to
+  ensure the success of the case study. However, they also highlighted
+  this fact as a cautionary tale, since the availability of such
+  documentation is exceptional.
+  %------------------------------------------------------------------------%
+  % 181 - [DQ2][positive][architecture][Filippo]
+  \begin{quote}\small
+    \Quote{
+      I wouldn't like highlight any major challenge because I felt that
+      \Hi{everything was so well documented and like in a traceable way}
+      that I think like even during the development you guys were
+      always like aware of what was going on and like. what new components
+      were added and like what data these components were using.
+    }
+ 
+    \Quote{
+      \Hi{As I also said in the survey, like I think it really most depends
+      on like the documentation,} how well you are aware of what's going
+      on in the system. So that makes things, I think, easier to measure.
+      But yeah, that's my point.
+    }
+  \end{quote}
+  %------------------------------------------------------------------------%
+  
+  % P1 questioned about the lifecycle of the metrics measurement, asking
+  % \emph{when} would be possible --- and most useful --- to use the metrics.
+  % %------------------------------------------------------------------------%
+  % % 282 - [CQ1][positive][architecture][Row]
+  % \begin{quote}\small\Quote{
+  %   \Hi{When would you actually want to want to measure these metrics?}
+  %   Like, would it only be at the end or during? Because if you I think
+  %   if you would measure these... these metrics, tongue twister, during
+  %   the actual project, I think you maybe need some more and I think it
+  %   would be interesting if you indeed maybe look into the complexity in
+  %   I don't know how to actually make that tangible into a number, if it's
+  %   even possible to make it tangible to like that. \Hi{But maybe look into
+  %   that or actually specify like these metrics are only for after or
+  %   once it's actually stable. And not during the project.}
+  % }\end{quote}
+  % %------------------------------------------------------------------------%
+
+  \subsection*{People}
+  %============================================================================%
+
+  People was also a recurrent theme during the focus group considering
+  the \OG MLES was developed by a team including the participants.
+  Although it was a background subject,
+  \cref{tab:focus_group:overall_sentiment} and
+  \cref{graph:focus_group:sentiment_analysis} show that it got an
+  overall negative sentiment from the participants.
+
+  P4 raised an interesting discussion regarding the \emph{impact} of
+  the \emph{MLOps Complexity Metrics}: once developers can measure the
+  complexity of MLES, to what extent would they optimize that complexity?
+  That can lead to Goodhart's law.\footnote{An adage that states
+  \Quote{When a measure becomes a target, it ceases to be a good measure}.}
+  %------------------------------------------------------------------------%
+  % [EQ1] negative team (Filippo)
+  \begin{quote}\small%
+    \Quote{
+      Is there a point where you could... Let me, let me phrase it so that it
+      makes sense. \Hi{Can the fear of making the system more complex make the
+      system less effective?} Like, I'm just throwing this to the crowd, but
+      like, what if I'm considering like about adding a nice functionality that
+      would maybe make, I don't know, the system perform better, but oh no, but
+      this would make the system more complex.
+    }
+
+    \Quote{
+      Or, you know. So maybe what I'm trying to say is like, is it like,
+      \Hi{is it just a way of like acknowledge that the system is becoming
+      more complex or should the number also help you in keeping it low}
+      because then like that create a bit of tension maybe with what.
+    }
+  \end{quote}
+  %------------------------------------------------------------------------%
+
+\section{Discussion}
+\label{sec:focus_group_discussion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  This section discusses the results of the survey, providing an answer for
+  \cref{srq:3.2}.
+
+  %----------------------------------------------------------------------------%
+  \begin{RevisitSubResearchQuestion}{3.2}
+    To what extent do the developers of MLES \emph{understand} the metrics?
+  \end{RevisitSubResearchQuestion}
+  %----------------------------------------------------------------------------%
+  
+  The focus group research offered an opportunity to explore how industry
+  professionals can \emph{understand} the \emph{MLOps Complexity Metrics}.
+
+  To measure how industry professionals can \emph{understand} the
+  \emph{MLOps Complexity Metrics}, this chapter proposed the use
+  of a \emph{focus group}.
+  Developers of the \OG MLES were asked about their opinion about
+  the metrics according to a protocol prepared in advance~\cite{%
+  Krueger:2019:FocusGroupSeries:Moderating, Curry:2015:FocusGroups},
+  which explored in detail each of the three groups of metrics.
+
+  On the one hand, as shown by \cref{tab:focus_group:overall_sentiment},
+  the overall sentiment of the participants about metrics was positive
+  (score $8.89\%$), even though it varied for them individually ---
+    towards positive for Code Metrics (score $6.67\%$),
+    towards neutral for Data Metrics (score $1.11\%$), and
+    towards negative for Model Metrics (score $-3.33\%$).
+  Even if the \emph{definition} of specific metrics was open to discussion,
+  the \emph{idea} of metrics was interesting, as highlighted by P4:
+  %----------------------------------------------------------------------------%
+  \begin{quote}\small
+    \Quote{
+      explaining the thing about the data and the code and the models that like,
+      of course, were things that I knew, but I never really thought about like,
+      okay, so these can actually be, you know, a good way of like measuring
+      things. \Hi{I don't know if I would exactly still like use the metrics
+      themselves.}
+    }
+    
+    \Quote{
+      \Hi{But I would, I would definitely like think about the three dimensions
+      at least, and like the code, the data, and the and the model}, and then
+      you know, okay, so how much model do we have? How much data do we have?
+      How much code do we have? \Hi{Are they like growing exponentially, like
+      without control, or like are we actually aware of what's going on?}
+    }
+  \end{quote}
+  %----------------------------------------------------------------------------%
+  
+  On the other hand, as shown in \cref{graph:focus_group:sentiment_analysis},
+  subjects like \Code{architecture} and \Code{people} were recurrent themes
+  in the background of the discussion. Although they were not the primary
+  topic, they raised thought-provoking questions for the research.
+  That is exemplified by the question raised by P4:
+  %----------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+    Is there a point where you could... Let me, let me phrase it so that it
+    makes sense. \Hi{Can the fear of making the system more complex make the
+    system less effective?} 
+  }\end{quote}
+  %----------------------------------------------------------------------------%
+
+  % Each participant was able to contribute with suggestions, raise issues,
+  % and contribute to the discussion about the \emph{MLOps Complexity Metrics}.
+  Therefore, \Hi{the statements raised by the participants indicate
+  a good level of understanding about the metrics.} 

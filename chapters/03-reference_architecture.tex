@@ -1,0 +1,790 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{Reference Architecture}
+\label{chap:reference_architecture}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+\epigrafe{%
+Architecture represents the significant design decisions that shape a system,
+where significant is measured by cost of change.\smallskip
+}{Grady Booch, \Quote{\citetitle{Booch:2006:OnDesign}}%
+~\cite{Booch:2006:OnDesign}}
+%==============================================================================%
+
+\emph{What defines an ML-Enabled System?} This chapter addresses MLES from a
+software architecture perspective. Its typical components are explored in
+detail in \crefrange{sec:ref_data_acquisition}{sec:ref_monitoring}.
+% Connecting with example
+Afterward, \cref{chap:og_architecture} provides a real-world practical
+example of an MLES described under this reference architecture.
+
+\Cref{diag:reference_architecture} presents the reference architecture for MLES%
+~\cite{Ferreira:2025:PhD:MetricsOrientedArchitecturalModel}.
+It is based on the reference architecture presented in
+\textcite{Kumara:2026:JADS:MLOpsReferenceArchitecture}
+  where it was created using grounded theory%
+  ~\cite{Wohlin:ExperimentationInSoftwareEngineering:2024}
+  on data collected via a multivocal literature review%
+  ~\cite{Garousi:2019:MultivocalLiteratureReview}
+during the master thesis of Rowan Arts. As part of this research, the reference
+architecture and the requirements were validated via interviews with industry
+experts~\cite{Easterbrook:2008:SelectingEmpiricalMethodsForSWEResearch}.
+This validation process is out of scope for this thesis, but it is detailed in
+\textcite{Kumara:2026:JADS:MLOpsReferenceArchitecture}.
+
+%==============================================================================%
+\begin{PastContribution}
+  \begin{minipage}{0.1\textwidth}
+    \cite{Kumara:2026:JADS:MLOpsReferenceArchitecture}%
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}{0.9\textwidth}
+    \noindent{%
+      \citetitle{Kumara:2026:JADS:MLOpsReferenceArchitecture}.
+      \textit{\citeauthor{Kumara:2026:JADS:MLOpsReferenceArchitecture}}.
+      \citeyear{Kumara:2026:JADS:MLOpsReferenceArchitecture}.
+    }
+  \end{minipage}%
+\end{PastContribution}
+%==============================================================================%
+
+%==============================================================================%
+\begin{PastContribution}
+  \begin{minipage}{0.1\textwidth}
+    \cite{Ferreira:2025:PhD:MetricsOrientedArchitecturalModel}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}{0.9\textwidth}
+    \noindent{%
+      \citetitle{Ferreira:2025:PhD:MetricsOrientedArchitecturalModel}.
+      \textit{\citeauthor{Ferreira:2025:PhD:MetricsOrientedArchitecturalModel}}.
+      \citeyear{Ferreira:2025:PhD:MetricsOrientedArchitecturalModel}
+    }
+  \end{minipage}%
+  % \noindent%
+  % \textit{\citeallauthors{Ferreira:2025:PhD:MetricsOrientedArchitecturalModel}}
+\end{PastContribution}
+%==============================================================================%
+
+%==============================================================================%
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=\linewidth]{diagrams/architecture/reference.pdf}
+  \caption[%
+    Reference Architecture for MLES
+  ]{%
+    \Emph{Reference Architecture for ML-Enabled Systems.}
+    There are three types of components in an MLES.
+    Rectangles represent \textbf{services},
+      which execute continuously.
+    Stacked rectangles represent \textbf{pipelines},
+      which execute a task on demand.
+    Lastly, cylinders represent \textbf{storages},
+      which may be databases of any type.
+    Components are connected by arrows.
+    Black arrows with a hollow tip illustrate the \textbf{control flow}.
+      They start and end in a component.
+      Labeled arrows represent the trigger that starts a workflow,
+      whereas unlabeled arrows represent the continuation of an
+      existing workflow.
+    Colored arrows with a filled tip illustrate the \textbf{data flow}.
+    They appear in two types:
+      solid arrows going to and from a data storage represent
+      write and read operations, respectively;
+      dotted arrows represent a sync or async request-response
+      communication between components.
+    Components are colored according to the data they produce:
+      \mbox{\LegendColoredComponent{gray}{source code}},
+      \mbox{\LegendColoredComponent{blue}{executable artifacts}},
+      \mbox{\LegendColoredComponent{orange}{raw data}},
+      \mbox{\LegendColoredComponent{red}{labels}},
+      \mbox{\LegendColoredComponent{orange}{processed data}},
+      \mbox{\LegendColoredComponent{purple}{features}},
+      \mbox{\LegendColoredComponent{cyan}{ML training metadata}},
+      \mbox{\LegendColoredComponent{yellow}{ML models}},
+      \mbox{\LegendColoredComponent{green}{ML model predictions}}, and
+      \mbox{\LegendColoredComponent{pink}{ML model metrics}}.
+      Remaining standalone components orchestrate the execution of others.
+    Components are also grouped into \textbf{subsystems}.
+    % that handle all major tasks of an ML-enabled system.
+    \LegendColoredLabel{violet}{Numbers}{2},
+    \LegendColoredLabel{moss}{roman numerals}{IV} and
+    \LegendColoredLabel{magenta}{letters}{A}
+    are used as labels throughout \cref{chap:reference_architecture}.
+  }
+  \label{diag:reference_architecture}
+\end{diagram}
+%==============================================================================%
+
+\newpage
+
+\Cref{diag:reference_architecture} summarizes possible components of
+an MLES, including
+  \emph{applications and services}~\cite{
+    Richardson:MicroservicesPatterns:2018, % Microservices & Monoliths
+    Newman:BuildingMicroservices:2021, % Microservices
+  },
+  \emph{pipelines}~\cite{
+    Humble:ContinuousDelivery:2010, % CI/CD pipelines
+    Huyen:DesigningMLSystems:2022, % ML pipelines
+    Richards:FundamentalsSoftwareArchitecture:2020, % Data pipelines
+    Sato:2019:CD4ML, % CD4ML pipelines
+  }, and
+  \emph{data storage}~\cite{
+    Kleppmann:DesigningDataIntensiveApps:2017, % Streaming
+    Lakshmanan:MLDesignPatterns:2020, % Model Registry, Feature Store, etc.
+    Reis:FundamentalsDataEngineering:2022, % Data Engineering in general
+    Sadalage:NonSQLDistilled:2012, % NoSQL databases
+  }.
+Moreover, it shows how they interact per the system's
+\emph{control flow} and \emph{data flow}. Finally, it groups components
+into six \emph{subsystems}, which represent the major tasks of an MLES:
+%----------------------------------------------------------------------------%
+\begin{enumerate}
+  \item \nameref{sec:ref_data_acquisition}: \\
+        Components that collect data from outside the system.
+  \item \nameref{sec:ref_development}: \\
+        Components that support experimentation and evolution of the system.
+  \item \nameref{sec:ref_continuous_delivery}: \\
+        Components that build and deploy the system for execution.
+  \item \nameref{sec:ref_continuous_training}: \\
+        Components that produce machine learning models.
+  \item \nameref{sec:ref_serving}: \\
+        Components that make machine learning models available for use.
+  \item \nameref{sec:ref_monitoring}: \\
+        Components that track the execution of machine learning models.
+\end{enumerate}
+%----------------------------------------------------------------------------%
+
+\Cref{diag:reference_architecture} differs from the results presented
+in \citeauthor{Kumara:2026:JADS:MLOpsReferenceArchitecture}%
+~\cite{Kumara:2026:JADS:MLOpsReferenceArchitecture} because it includes
+two additional subsystems:
+  \nameref{sec:ref_data_acquisition},
+  grouping components that were not explicitly addressed
+  in the reference architecture; and
+  \nameref{sec:ref_continuous_delivery},
+  associating some components that were not grouped
+  in the reference architecture.
+
+  \section{Data Acquisition}
+  \label{sec:ref_data_acquisition}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  According to \citeauthor{Abu-Mostafa:LearningFromData:2012},
+  \emph{Machine Learning} (ML) is the idea of \emph{learning from data},
+  i.e., developing a data-based empirical solution when an analytical
+  solution is not available~\cite{Abu-Mostafa:LearningFromData:2012}.
+  The process of learning is known as \emph{training}. It results in
+  a data-based \emph{model}, whose \emph{parameters} are estimated from
+  example data. Learning algorithms can be categorized into different
+  types~\cite{Russel:ArtificialIntelligenceModernApproach:2021},
+  useful for specific problems, including:
+  %--------------------------------------------------------------------------%
+  \begin{itemize}
+      \item \emph{supervised learning}, for classification, regression,
+            and ranking;
+      \item \emph{unsupervised learning}, for clustering and anomaly
+            detection; and
+      \item \emph{reinforcement learning}, for finding the best policy
+            to choose between actions.
+  \end{itemize}
+  %--------------------------------------------------------------------------%
+  The training dataset works a \emph{ground truth} for the ML model%
+  ~\cite{Burkov:MachineLearningEngineering:2020}. For supervised learning,
+  data also requires \emph{labels}, i.e., results the model should learn
+  to predict~\cite{Russel:ArtificialIntelligenceModernApproach:2021}.
+
+  The \nameref{sec:ref_data_acquisition} subsystem involves components that
+  gather \emph{raw data} into a \LegendDataStore{A}{raw data store} for an
+  ML-enabled system. There are five major sources:
+  %--------------------------------------------------------------------------%
+  \begin{enumerate}
+    \item \LegendService{1}{physical sensors (IoT)},
+          that capture data from the real world;
+    \item \LegendService{2}{data crawlers},
+          that scrap data from publicly available sources;
+    \item \LegendService{3}{data collection applications},
+          that provide specialized means to input data;
+    \item \LegendService{4}{3rd party providers},
+          that sell data as a product; and
+    \item \LegendService{13}{consumer applications},
+          that capture data influenced by model predictions.
+          % that capture data -- implicitly or
+          % explicitly -- that can be used later to improve the model.
+  \end{enumerate}
+  %--------------------------------------------------------------------------%
+
+  An MLES can contain many data sources of multiple types.
+  Each type of data source provides its own integration challenges.
+  In particular, if an MLES system uses data from
+  \LegendService{13}{consumer applications}, it is also an
+  \emph{Intelligent System}~\cite{Hulten:BuildingIntelligentSystems:2018},
+  i.e., a system that uses machine learning to influence itself.
+  This creates \emph{feedback loops}, which are a known source of
+  complexity in MLES~\cite{Sculley:2015:HiddenTechnicalDebtMLSystems}.
+
+  For MLES that use supervised learning, there is one extra challenge:
+  \emph{labeling data}.
+  % Problems with labels
+  Fortunately, some systems may produce labels by themselves,
+  saving them in a \LegendDataStore{B}{label store}.
+  % Example: recommender systems
+  For example, a recommender system, after showing products to clients,
+  can use visualizations, clicks, and purchases as a proxy to determine
+  the best recommendation~\cite{Bernardi:2019:150SuccesfulMLModelsBooking}.
+  % Problems without labels
+  Unfortunately, other problems have no intrinsic way to automate labeling.
+  % Example: image classification
+  For example, a social network system: there is no way to automatically identify
+  whose faces are in a photo, unless a human starts tagging their friends first%
+  ~\cite{Tufail:2023:AdvancementsChallengesML}.
+  % We need mechanical turk
+  For these scenarios, a separate \LegendService{5}{labeling application} or an
+  integrated workflow may be used to generate labels.
+  Otherwise, this process can be outsourced to a 3rd party service known as a
+  \LegendService{5}{Mechanical Turk}%
+  ~\cite{Buhrmester:2018:AnEvaluationOfAmazonMechanicalTurk,
+  Sambasivan:2021:EveryoneWantsToDoTheModelWorkNotDataWork}.
+  % And we have data augmentation, because life is hard...
+  Regardless, when labels are difficult to obtain --- due to cost, ethical
+  limitations, etc. --- some systems can also rely on \emph{automated labeling}
+  techniques~\cite{Ratner:2017:Snorkel}, such as the ones used for
+  \emph{weakly} or \emph{semi-supervised learning}%
+  ~\cite{Russel:ArtificialIntelligenceModernApproach:2021}.
+
+  The raw data and labels collected by the \nameref{sec:ref_data_acquisition} 
+  components are used both by the \nameref{sec:ref_development} and the
+  \nameref{sec:ref_continuous_training} components.
+
+  \section{Development}
+  \label{sec:ref_development}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  The task of applying a Machine Learning (ML) model to solve a problem
+  is called \emph{modeling}~\cite{Abu-Mostafa:LearningFromData:2012}.
+  This task is usually carried out by \emph{Data Scientists}%
+  ~\cite{Kim:2016:TheEmergingRoleDataScientist, 
+  Nahar:2022:CollaborationChallengesBuildingMLES,
+  Wilson:MLEInAction:2022}, a role that specializes in knowledge about
+  ML algorithms and techniques. However, modeling starts before coding,
+  with steps like \emph{business understanding} and \emph{data exploration}%
+  ~\cite{Microsoft:2021:TDSP, Shearer:2000:CRISPDM}.
+  Two business processes became popular to describe this workflow%
+  ~\cite{Banerjee:2017:TwoDataAnalyticsMethodologiesEveryDSShouldKnow,
+  Shimaoka:2024:IPT:CRISPDM-SLR}, namely:
+  %--------------------------------------------------------------------------%
+  \begin{itemize}
+    \item the Cross-Industry Standard Process for Data Mining (CRISP-DM)%
+          ~\cite{Shearer:2000:CRISPDM, Wirth:2000:CRISPDM}, and
+    \item the Team Data Science Process (TDSP)%
+          ~\cite{Microsoft:2021:TDSP}.
+  \end{itemize}
+  %--------------------------------------------------------------------------%
+
+  Created in the early 2000s, CRISP-DM describes best practices for data
+  mining, but its simplicity made it a popular, viable description for the
+  data science workflow~\cite{Martinez-Plumed:2021:CRISPDM20YearsLater, 
+  Shimaoka:2024:IPT:CRISPDM-SLR}. Similarly, Microsoft documented TDSP
+  from the company's experience building data products for different
+  domains, focusing on a modern understanding of data science%
+  ~\cite{Microsoft:2021:TDSP}.
+
+  The most popular tool for modelling are \LegendService{7}{notebooks},
+  in particular, \href{https://jupyter.org/}{Jupyter Notebooks}. They allow
+  a mix of code and documentation that follows the literate programming style%
+  ~\cite{Pimentel:2019:ReproducibilityJupyterNotebooks}. Moreover, they provide
+  a dynamic environment for experimentation: by keeping the execution state
+  in-memory, data scientists can quickly test different models, hyperparameters,
+  training algorithms, etc.
+  
+  To keep track of experiments, data scientists can save their trained
+  ML models in a \LegendDataStore{H}{model registry} and export metadata
+  to a \LegendDataStore{G}{metadata store}%
+  ~\cite{Kreuzberger:2023:MLOpsOverview, Symeonidis:2022:MLOpsDefinitionsToolsChallenges, 
+  Wazir:2023:MLOpsReview}. There are specialized open-source and commercial tools
+  that can make both these roles, such as \href{https://mlflow.org}{MLFlow} or
+  \href{https://neptune.ai}{Neptune.ai}~\cite{Kreuzberger:2023:MLOpsOverview}.
+  However, according to \citeauthor{Lakshmanan:MLDesignPatterns:2020}, this usage
+  can also be considered a type of \emph{machine learning design pattern}%
+  ~\cite{Lakshmanan:MLDesignPatterns:2020}.
+
+  Unfortunately, using \LegendService{7}{notebooks} often leads to poor
+  coding practices~\cite{Ferreira:2024:LabXP:AgileDataScience,
+  Pimentel:2019:ReproducibilityJupyterNotebooks,
+  Shankar:2024:HowEngineersOperationalizeML}, which makes them unsuitable for
+  long-term maintainability. As a consequence, once a \emph{proof of concept}
+  is validated --- by choosing the ML model, data processing, etc. ---
+  the code in \LegendService{7}{notebooks} can be rewritten%
+  ~\cite{Ferreira:2024:LabXP:AgileDataScience, Huyen:DesigningMLSystems:2022,
+  Wilson:MLEInAction:2022}. This code becomes the backbone of the production
+  MLES, as part of multiple pipelines discussed later:
+    \LegendPipeline{I}{data processing},
+    \LegendPipeline{II}{feature engineering}, and
+    \LegendPipeline{III}{model training}.
+  % the \nameref{sec:ref_continuous_training} subsystem.
+  
+  The production version of an MLES is built following standard
+  software engineering practices~\cite{Huyen:DesigningMLSystems:2022, 
+  Wilson:MLEInAction:2022}. Therefore, it is developed with the same tools
+  used for other systems: \LegendService{6}{code editors} or 
+  \LegendService{6}{Integrated Development Environments (IDEs)}.
+  Moreover, all source code created can be versioned with
+  popular tools like \href{https://git-scm.com}{Git}
+  and stored in an online \LegendDataStore{C}{code repository} like
+  \href{https://github.com}{GitHub} or \href{https://gitlab.com}{GitLab}.
+  \LegendService{7}{Notebooks} are also versioned the same way,
+  but support for them is much more primitive.
+  In particular, \href{https://git-scm.com}{Git}-based tools lack
+  native features to compare versions or annotate code reviews in
+  \LegendService{7}{notebooks}~\cite{Ferreira:2024:LabXP:AgileDataScience}.
+
+  The source code produced by the \nameref{sec:ref_development} tools is
+  used by the \nameref{sec:ref_continuous_delivery} components for building
+  and deploying the ML-enabled system. Pushing a new version of production
+  source code to the \LegendDataStore{C}{code repository} should trigger
+  this process. The ML metadata --- in particular, training metrics ---
+  in the \LegendDataStore{D}{metadata store} are accessed by the 
+  \nameref{sec:ref_monitoring} components to track the performance
+  of the ML-enabled system.
+
+  \section{Continuous Delivery}
+  \label{sec:ref_continuous_delivery}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  In a traditional software-based system, behavior is determined by the
+  source code. A program is correct when it implements its expected behavior.
+  According to~\cite{Martin:CleanArchitecture:2017}, coding is a specification
+  problem~\cite{Martin:CleanArchitecture:2017, Martin:CleanCode:2008}
+    it may be difficult to effectively translate requirements into code%
+    ~\cite{Fowler:Refactoring:2018},
+    or requirements may change through time%
+    ~\cite{Beck:2001:AgileManifesto, Beck:XP:2004}.
+
+  In the late 1990s, the ``\citetitle{Beck:2001:AgileManifesto}'',
+  also known as the ``Agile Manifesto'', became a symbol of
+  \emph{embracing change}~\cite{Beck:2001:AgileManifesto}.
+  The authors proposed a set of values, principles, and practices
+  to enable developers to adapt to volatile requirements.
+  Among the practices, they included \emph{Continuous Integration}~(CI),
+  which proposes that developers working in teams should integrate their
+  code into the \LegendDataStore{C}{code repository} \emph{often},
+  preferably at least once a day~\cite{Beck:XP:2004}.
+  This way, teams could minimize the time spent merging code,
+  since the task would be split through time. Furthermore, teams
+  could avoid bugs, since developers can spot errors more easily
+  in less code. To verify if an integration would be successful,
+  teams started creating \LegendPipeline{IV}{build and test pipelines},
+  also known as \mbox{\LegendPipeline{IV}{CI pipelines}}. They first compile,
+  then run a suite of automated tests against the codebase. All changes
+  get double-checked in a neutral environment, usually a dedicated
+  remote server. Then, any \emph{executable artifacts} produced are
+  stored in an \LegendDataStore{D}{artifact registry}, which may
+  be programming-language specific, or based on containers%
+  ~\cite{Kim:DevOpsHandbook:2021, Kief:InfrastructureAsCode:2025}.
+  % This storage provides a single source of truth to what is running
+  % in production.
+
+  In the early 2010s, the book ``\citetitle{Humble:ContinuousDelivery:2010}''
+  by \citeauthor{Humble:ContinuousDelivery:2010} proposed a new practice called 
+  \emph{Continuous Delivery} (CD). The authors expanded the CI techniques
+  by documenting them as a design pattern%
+  ~\cite{Johnson:1997:ComponentsFrameworksPatterns}:
+  the \LegendPipeline{V}{deployment pipeline}, also known as
+  \LegendPipeline{V}{CD pipelines}. These pipelines automate
+  the process of building, testing, packaging, and deploying code, thus creating
+  a reliable way to get code into production. By automating the deployment,
+  the authors suggested \emph{developers should always integrate their
+  code in a releasable state}~\cite{Humble:ContinuousDelivery:2010}.
+  This requirement goes further than CI, since it also involves
+  concerns about the \emph{infrastructure}% where the system will be deployed%
+  ~\cite{Kim:DevOpsHandbook:2021, Kief:InfrastructureAsCode:2025}.
+  In practice, CD boosts agility with a positive impact%
+  ~\cite{Forsgren:Accelerate:2018}, since changes
+  in a system can reach users with almost no friction.
+
+  In 2019, the industry article ``\citetitle{Sato:2019:CD4ML}''
+  by \citeauthor{Sato:2019:CD4ML} presented an adaptation of CD
+  for MLES. At its core, CD4ML proposes adopting a
+  \LegendPipeline{VI}{deployment pipeline}, also known as the
+  \mbox{\LegendPipeline{VI}{CD4ML pipeline}}.
+  % Moreover, it suggests \emph{keeping code in a releasable state}.
+  % the authors listed extra challenges, since
+  However, MLES evolve via three axes of change:
+  code, model, and data~\cite{Sato:2019:CD4ML}.
+  Therefore, CD4ML has extra challenges, such as configuration management,
+  data versioning, model validation, etc.~\cite{Sato:2019:CD4ML}.
+  Nevertheless, CD4ML fundamentally seeks to enable agility for MLES.
+
+  The \nameref{sec:ref_continuous_delivery} subsystem involves the three
+  aforementioned pipelines. Whenever a new version of production code
+  is available in the \LegendDataStore{C}{code repository},
+  a \mbox{\LegendPipeline{IV}{CI pipeline}} builds, tests, and saves
+  executable artifacts in the \LegendPipeline{D}{artifact store}.
+  Then, it triggers a \LegendPipeline{V}{CD pipeline}, which is
+  typically employed to package and deploy traditional software-based
+  components. This includes any in-house services or applications from the
+  \nameref{sec:ref_data_acquisition} and \nameref{sec:ref_monitoring} subsystems.
+  However, for an ML-enabled component, a \LegendPipeline{VI}{CD4ML pipeline}
+  needs first to package code and model, then deploy. That is the case for
+  services or applications from the \nameref{sec:ref_serving} subsystem.
+
+  Usually, \LegendPipeline{V}{CD} and \LegendPipeline{VI}{CD4ML}
+  pipelines deploy a new version of a system to run into production
+  infrastructure. However, if a bug is introduced, the component may
+  need to go through a \emph{rollback}, where the pipeline deploys an
+  older version of the component into production. To avoid outages,
+  more sophisticated CD pipelines apply some deployment patterns%
+  ~\cite{Davis:CloudNativePatterns:2019}, including:
+  %--------------------------------------------------------------------------%
+  \begin{itemize}
+    \item \emph{Blue-Green Deployments}: \\
+          First, a new version of the component \BlueDeploy is deployed.
+          The older version \GreenDeploy is still receiving all usage.
+          The pipeline starts redirecting requests to the new version
+          \BlueDeploy.
+          If a problem is detected, requests are immediately redirected
+          again to the old version \GreenDeploy.
+          Otherwise, the new version \BlueDeploy is promoted to full
+          utilization.
+          The old version \GreenDeploy is kept deployed but unused
+          for a quick rollback in case of problems discovered later.
+          When a new deployment happens, the oldest version \GreenDeploy
+          is deactivated, the new version \BlueDeploy becomes
+          the old version, and a new version \GreenDeploy is deployed.
+    \item \emph{Canary Deployments}: \\
+          It follows a similar process to a blue-green deployment.
+          However, instead of promoting utilization immediately,
+          requests are redirected in steps. This way, the system can
+          be monitored for a while before the change impacts all users.
+  \end{itemize}
+  %--------------------------------------------------------------------------%
+
+  Finally, since most components are \emph{stateful}, \LegendPipeline{V}{CD}
+  and \LegendPipeline{VI}{CD4ML} pipelines may redeploy \emph{the same version
+  of a component}, in an attempt to reset any unintended behaviors. This is
+  particularly useful to solve issues with memory leak%
+  ~\cite{Davis:CloudNativePatterns:2019}.
+
+  For services and applications, the \LegendPipeline{V}{CD} and
+  \LegendPipeline{VI}{CD4ML} pipelines that compose the
+  \nameref{sec:ref_continuous_delivery} subsystem usually deploy
+  components directly. However, for the pipelines available in the
+  \nameref{sec:ref_continuous_training} and \nameref{sec:ref_serving}
+  subsystems, there is an extra indirection: their executable artifacts are
+  deployed by the \LegendService{8}{scheduler service}, which runs them
+  periodically or after a manual trigger.
+  The \LegendService{8}{scheduler service} may also trigger the
+  \LegendPipeline{VI}{CD4ML pipeline}, after a trigger from the
+  \nameref{sec:ref_monitoring} subsystem.
+
+  \section{Continuous Training}
+  \label{sec:ref_continuous_training}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  As described by \citeauthor{Sato:2019:CD4ML}, MLES evolve via three
+  different axes of change: code, model, and data~\cite{Sato:2019:CD4ML}.
+  As discussed in \cref{sec:ref_data_acquisition}, an ML model
+  is the result of learning an empirical solution from data%
+  ~\cite{Abu-Mostafa:LearningFromData:2012}.
+  If the learning process or the data that feeds it changes,
+  then the model produced changes.
+
+  For most ML problems, the expected behavior of a model --- its correctness
+  0-- may \emph{change with time}~\cite{Burkov:MachineLearningEngineering:2020,
+  Hulten:BuildingIntelligentSystems:2018}. This can happen for two reasons%
+  ~\cite{Ozkaya:2020:WhatIsDifferentInEngineeringMLES,Wilson:MLEInAction:2022},
+  due to:
+  %--------------------------------------------------------------------------%
+  \begin{itemize}
+      \item a \emph{concept drift}, when the model solves a problem
+            that no longer matters, i.e., the problem has changed; and
+      \item a \emph{data drift}, when the model expects a data distribution
+            that no longer happens, i.e., the data distribution has changed.
+  \end{itemize}
+  %--------------------------------------------------------------------------%
+
+  The simplest technique to handle data drift is \emph{retraining}%
+  ~\cite{Kreuzberger:2023:MLOpsOverview,Lakshmanan:MLDesignPatterns:2020}:
+  the same learning process is applied on new data. On the other hand,
+  concept drift may require \emph{remodeling}: parameters from the learning
+  process might be changed. That said, a more extreme data drift might also
+  require remodeling, whereas a simpler concept drift might be solvable by
+  retraining~\cite{Wilson:MLEInAction:2022}. Regardless, any drift
+  implies generating ML models multiple times.
+
+  The \nameref{sec:ref_continuous_training} subsystem provides
+  \emph{automation} and \emph{reproducibility} for ML model generation.
+  This subsystem is essential to enable \emph{Continuous Delivery
+  for Machine Learning} (CD4ML)~\cite{Sato:2019:CD4ML}.
+  As discussed in \cref{sec:ref_continuous_delivery}, the CD4ML pipeline
+  packages code and model together to deploy the ML-enabled components
+  from the \nameref{sec:ref_serving} subsystem. Therefore, generating a
+  model needs to be a simple, reliable process%
+  ~\cite{Sato:2019:CD4ML}.
+
+  There are three consecutive steps for creating an ML model%
+  ~\cite{Microsoft:2021:TDSP, Wirth:2000:CRISPDM},
+  which originate the three pipelines in the
+  \nameref{sec:ref_continuous_training} subsystem:
+  %--------------------------------------------------------------------------%
+  \begin{enumerate}
+      \item \LegendPipeline{I}{Data Pipeline}: \\
+            Raw data is cleaned, transformed, and aggregated.
+            The resulting \emph{processed data} is saved in a
+            \LegendDataStore{E}{data store}%
+            ~\cite{Kleppmann:DesigningDataIntensiveApps:2017,
+            Reis:FundamentalsDataEngineering:2022} for later use.
+      \item \LegendPipeline{II}{Feature Engineering Pipeline}: \\
+            Processed data is manipulated to be consumable by ML models.
+            The resulting \emph{features} are saved in a
+            \LegendDataStore{F}{feature store}%
+            ~\cite{Lakshmanan:MLDesignPatterns:2020} for later use.
+      \item \LegendPipeline{III}{Training Pipeline}: \\
+            Features and labels are consumed by a learning algorithm.
+            The resulting \emph{ML model} is saved in a
+            \LegendDataStore{G}{model repository}%
+            ~\cite{Lakshmanan:MLDesignPatterns:2020},
+            whereas its associated \emph{ML metadata} is stored in a
+            \LegendDataStore{H}{metadata repository}%
+            ~\cite{Lakshmanan:MLDesignPatterns:2020}.
+  \end{enumerate}
+  %--------------------------------------------------------------------------%
+
+  All these steps are described by both data science processes
+  introduced in \cref{sec:ref_development}: CRISP-DM and TDSP.
+  In the \nameref{sec:ref_development} subsystem, data scientists
+  do these three steps inside \LegendService{7}{notebooks} as they are 
+  experimenting with a proof-of-concept. However, this code often becomes
+  three separate pipelines in the \nameref{sec:ref_continuous_training}
+  subsystem for a couple of reasons:
+  %--------------------------------------------------------------------------%
+  \begin{itemize}
+    \item \emph{Big Data}: \\
+          During development, a proof of concept is usually created using
+          a small dataset~\cite{Burkov:MachineLearningEngineering:2020}. However,
+          for training a production ML model, the amount of data may become
+          a \emph{big data} problem%
+          ~\cite{Diaz-de-Arcaya:2024:ChallengesOpportunityesMLOpsAndAIOps,
+          Zhou:2017:MLBigData}.
+          Therefore, a different stack of tools might be required to
+          create a scalable, resource-efficient implementation of both
+          the \LegendPipeline{I}{data pipeline} and
+          the \LegendPipeline{II}{feature engineering pipeline}%
+          ~\cite{Diaz-de-Arcaya:2024:ChallengesOpportunityesMLOpsAndAIOps,
+          Shankar:2024:HowEngineersOperationalizeML}.
+    \item \emph{Specialized patterns and tooling}: \\
+          During development, a proof of concepts usually keeps all data
+          in memory. However, this may not be viable for production.
+          \emph{Feature Store} and \emph{Model Registry} are two machine
+          learning design patterns~\cite{Lakshmanan:MLDesignPatterns:2020},
+          which are often implemented by specialized MLOps infrastructure
+          tools~\cite{Symeonidis:2022:MLOpsDefinitionsToolsChallenges},
+          such as \href{https://feast.dev/}{Feast} or
+          \href{https://mlflow.org/}{MLFlow}.
+          The same is true for \LegendDataStore{E}{data stores},
+          which can be implemented via relational or non-relational
+          databases~\cite{Sadalage:NonSQLDistilled:2012},
+          or according to different data engineering patterns%
+          ~\cite{Reis:FundamentalsDataEngineering:2022},
+          such as \emph{data lake} (unstructured storage),
+          \emph{data warehouse} (centralized structured storage), and
+          \emph{data mesh} (distributed structured storage).
+          All these tools provide a natural point of separation between
+          these components.
+    \item \emph{Organizational Structure}: \\
+          Considering Conway's Law~\cite{Conway:1968:ConwaysLaw},
+          the organizational structure often reflects in the software
+          architecture~\cite{Richards:FundamentalsSoftwareArchitecture:2020}.
+          \LegendPipeline{I}{Data pipelines} are often built by
+          \emph{data engineers}, who specialize in tools for big data
+          processing~\cite{Kleppmann:DesigningDataIntensiveApps:2017,
+          Reis:FundamentalsDataEngineering:2022}.
+          On the other hand, implementing \LegendPipeline{II}{feature
+          engineering pipelines} requires knowledge about both big data
+          and machine learning tools%
+          ~\cite{Burkov:MachineLearningEngineering:2020, Wilson:MLEInAction:2022}.
+          As a consequence, it might require a team
+          with \emph{data engineers}, \emph{data scientists},
+          and \emph{machine learning engineers}%
+          ~\cite{Kim:2018:DataScientistsInSoftwareTeams, 
+          Nahar:2022:CollaborationChallengesBuildingMLES,
+          Nahar:2023:MetaSummaryChallengesMLComponents}
+          Lastly, building a production \LegendPipeline{III}{training pipeline}
+          requires knowledge about software engineering and machine learning%
+          ~\cite{Burkov:MachineLearningEngineering:2020, Wilson:MLEInAction:2022}.
+          Therefore, it might be handled by a team of \emph{data scientists}
+          and \emph{machine learning engineers} alone%
+          ~\cite{Kim:2018:DataScientistsInSoftwareTeams, 
+          Nahar:2022:CollaborationChallengesBuildingMLES,
+          Nahar:2023:MetaSummaryChallengesMLComponents}
+  \end{itemize}
+  %--------------------------------------------------------------------------%
+
+  The \emph{features} in the \LegendPipeline{F}{feature store}
+  and the \emph{ML models} in the \LegendPipeline{H}{model registry},
+  generated by the \nameref{sec:ref_continuous_training} subsystem,
+  are used by the ML-enabled components in the \nameref{sec:ref_serving} 
+  subsystem. The \emph{ML metadata}, stored in the
+  \LegendPipeline{G}{metadata store} after training the ML models,
+  is used by the \nameref{sec:ref_monitoring} subsystem to detect
+  drift, and then optionally trigger a retraining in the
+  \nameref{sec:ref_continuous_training} subsystem.
+
+  \section{Serving}
+  \label{sec:ref_serving}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  The \nameref{sec:ref_serving} subsystem makes ML models available for use.
+  After an ML model gets trained by the \nameref{sec:ref_continuous_training} 
+  subsystem, it should be integrated with code that will apply the models
+  into new data. These ML-enabled components are packaged by a CD4ML
+  pipeline in the \nameref{sec:ref_continuous_delivery} subsystem,
+  then finally deployed for usage.
+
+  There are three major machine learning design patterns%
+  ~\cite{Lakshmanan:MLDesignPatterns:2020} to make an ML model available
+  for predictions, namely:
+  %--------------------------------------------------------------------------%
+  \begin{enumerate}
+    \item \LegendPipeline{VII}{Batch Prediction Pipeline}: \\
+          A server that makes predictions in bulk after a manual
+          trigger or schedule.
+          Requests are received and answered via a data store.
+    \item \LegendService{11}{API Prediction Service}: \\
+          A server that makes predictions synchronously or asynchronously.
+          Requests are received and answered via an API.
+    \item \LegendService{12}{Streaming Prediction Service}: \\
+          A server that makes predictions on demand.
+          Requests are received and answered via
+          a \LegendDataStore{K}{message broker} or
+          a \LegendDataStore{K}{message queue}; and
+  \end{enumerate}
+  %--------------------------------------------------------------------------%
+  Requests are made by a \LegendService{13}{consumer application}, which
+  later may provide raw data that can be used to retrain the ML-enabled
+  system, as detailed in \cref{sec:ref_data_acquisition}.
+
+  The choice between each type of server is problem-dependent, but it can
+  also be driven by the expected processing time of the ML model.
+  For fast models, an \LegendService{11}{API prediction service} may be the
+  simplest solution, given creating synchronous or asynchronous APIs
+  is a standard practice~\cite{Richardson:MicroservicesPatterns:2018}.
+  However, some systems do not receive prediction requests at any time.
+  In that scenario, a \LegendPipeline{VII}{batch prediction pipeline}
+  might be more cost-efficient~\cite{Kleppmann:DesigningDataIntensiveApps:2017,
+  Reis:FundamentalsDataEngineering:2022}. However, if processing is costly, and
+  requests happen on demand, then a \LegendService{12}{streaming
+  prediction service} is the most flexible solution%
+  ~\cite{Boner:ReactiveMicroservicesArchitecture:2016, Wampler:FastDataArchitecture:2018}
+  such as
+    \LegendDataStore{K}{message queues}
+    like \href{https://www.rabbitmq.com/}{RabbitMQ} or
+    \LegendDataStore{K}{message brokers}
+    like \href{https://kafka.apache.org/}{Apache Kafka}.
+  % Therefore, this flexibility requires adding extra tools to the system.
+
+  The last pattern that can be implemented alongside any of the aforementioned
+  servers is the \LegendDataStore{J}{prediction store}. In its simplest form,
+  it works as a cache for predictions~\cite{Lakshmanan:MLDesignPatterns:2020,
+  Sadalage:NonSQLDistilled:2012}. If a server receives the same request multiple
+  times, and the request is costly to process, then a cache can return a
+  previously calculated result, saving processing time. However, this
+  solution also has important trade-offs, listed below.
+  %--------------------------------------------------------------------------%
+  \begin{itemize}[midpenalty=10000]
+    \item A cache costs either memory or storage, depending on the tool
+          chosen~\cite{Sadalage:NonSQLDistilled:2012}. This may
+          be more expensive than the cost of reprocessing requests.
+    \item Some problems may process data with unbounded values.
+          For example, a search system receives unstructured user textual
+          input~\cite{Manning:IntroInformationRetrieval:2008, 
+          Russel:ArtificialIntelligenceModernApproach:2021}.
+          In these scenarios, a cache can grow arbitrarily large,
+          thus becoming cost-ineffective.
+    \item A cache requires a careful cache invalidation strategy whenever
+          a new version of the ML-enabled system is deployed. This can be
+          especially tricky if the system uses any of the deployment 
+          patterns discussed in \cref{sec:ref_continuous_delivery}.
+  \end{itemize}
+  %--------------------------------------------------------------------------%
+
+  In its most sophisticated form, a \LegendDataStore{J}{prediction store}
+  also saves a log of all predictions. This way, they may be used at a later
+  stage by the  \nameref{sec:ref_monitoring} subsystem to determine if drift
+  is happening, as explained in \cref{sec:ref_continuous_training}.
+
+  \section{Monitoring}
+  \label{sec:ref_monitoring}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  The \nameref{sec:ref_monitoring} subsystem tracks the performance of an
+  ML-enabled system. As explained in \cref{sec:ref_continuous_delivery},
+  \emph{concept drift} or \emph{data drift} may make an ML-enabled system
+  no longer be correct. When that happens, a retrain or remodeling might
+  be necessary.
+
+  The \LegendService{10}{monitoring service} is a component that can
+  automate this decision-making. This can be done in two ways:
+  %--------------------------------------------------------------------------%
+  \begin{itemize}
+    \item \emph{Online Metrics} (at prediction time): \\
+           If the ML-enabled system
+           saves the historic of predictions in a 
+           \LegendDataStore{J}{prediction store},
+           collects its usage logs in a
+           \LegendDataStore{L}{telemetry store},
+           and can determine a \emph{ground truth} for its
+           predictions using these data,
+           then it is possible to track drift in near real-time.
+    \item \emph{Offline Metrics} (at training time): \\
+           If the ML-enabled system goes through periodic retraining,
+           and its performance is stable, then its training performance
+           metrics collected in a \LegendDataStore{G}{metadata store}
+           can be used as a proxy to track drift.
+  \end{itemize}
+  %--------------------------------------------------------------------------%
+  Between these options, the former is preferable over the latter: online
+  metrics compare the model against the current behavior of users, whereas
+  offline metrics depend on historic data that may no longer represent
+  this current behavior.
+
+  The \LegendService{9}{governance application} differs from the
+  \LegendService{10}{monitoring service} only in its automation.
+  Its goal is to cross-reference raw data, ML metadata, and predictions
+  with metrics from a \LegendDataStore{I}{metrics store}. This way,
+  a human decision-maker may trigger a retrain or remodeling based
+  on their manual analysis.
+  
+  % If metrics are calculated automatically, but a human should decide,
+  % then both approaches can be mixed, with metrics being exposed from the
+  % \emph{monitoring service} to the \emph{governance application} via a
+  % \emph{metrics store}.
+
+  Besides drift detection, the \nameref{sec:ref_monitoring} subsystem also
+  hosts another feature: AB testing~\cite{Kohavi:TrustworthyControlledExperiments:2020, 
+  Lakshmanan:MLDesignPatterns:2020}. No ML model provides perfect predictions%
+  ~\cite{Burkov:MachineLearningEngineering:2020, Hulten:BuildingIntelligentSystems:2018}.
+  Therefore, it is possible to generate multiple \emph{candidate} ML models,
+  all of which can be put into production \emph{at the same time}. During
+  the AB test, requests are split between models, and performance metrics
+  are collected for each one of them. This way, the ``best'' model
+  (according to some criteria) can be promoted to full utilization.
+
+  There are many strategies to implement AB testing%
+  ~\cite{Kohavi:TrustworthyControlledExperiments:2020}. The decision between
+  models may be done manually via the \LegendService{9}{governance application},
+  or can be automated in the \LegendService{10}{monitoring service}.
+  In the latter case, some algorithms such as \emph{Multi-Armed Bandits}
+  (MAB)~\cite{Kohavi:TrustworthyControlledExperiments:2020, 
+  Russel:ArtificialIntelligenceModernApproach:2021}
+  are used by the industry to choose models automatically.
+
+  Both the \LegendService{9}{governance application} and the
+  \LegendService{10}{monitoring service} in the \nameref{sec:ref_monitoring}
+  subsystem can be integrated with the \LegendService{8}{scheduler service}
+  to automate the retrain or redeploy triggers. Otherwise, manual triggers
+  may be done directly.

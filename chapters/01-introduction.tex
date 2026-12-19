@@ -1,0 +1,844 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{Introduction}
+\label{chap:introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+\epigrafe{
+Fools ignore complexity. Pragmatists suffer it.\\
+Some can avoid it. Geniuses remove it.
+\smallskip
+}{Alan Perlis, \Quote{\citetitle{Perlis:1982:EpigramsOnProgramming}}%
+~\cite{Perlis:1982:EpigramsOnProgramming}}
+%==============================================================================%
+
+% - data science is cool
+% - data science hype => ml spread
+% - ml-based systems are complex
+% - complexity has 2 parts: essential, accidental
+% - ml-based systems have high essential complexity
+% - ml-based systems can have higher accidental complexity
+% - most ml-based systems are not delivered
+% - failture comes from various reasons: experience, teams, infrastructure
+% - those are reflected into the architecture, becoming accidental complexity
+% - measuring complexity in ml-enabled systems => finding signals of failure
+% - finding signals of failture => improve the delivery of ml-based systems
+
+% \epigrafe{If you cannot measure it, you cannot improve it.}{Lord Kelvin}
+
+% *Why* ML-enabled systems are complex?
+The launch of ChatGPT sparked a new wave of popularity for \emph{Artificial
+Intelligence}~(AI), when in 2023, it became the fastest-growing consumer
+application in history~\cite{Hu:2023:ChatGPTFastestGrowingUserBase}.
+In fact, this trend started earlier in 2011, when \emph{Machine Learning} (ML)
+--- in particular, \emph{Deep~Learning}~(DL) --- caused a breakthrough in the
+field~\cite{Schmidhuber:2017:HistoryCVContestsWonDeepDNNs, 
+Schmidhuber:2021:DanNetTriggersDeepCNNRevolution}. This led to
+\emph{Data Science}~(DS) to be considered ``the sexiest job of the 21st century''%
+~\cite{Davenport:2012:DataScientistSexiestJob21stCentury}.
+Since then, big tech companies such as Microsoft, Google, and Meta have
+been steadily delivering more AI-based products.
+
+% *Why* ML-enabled systems are complex?
+In this research, an ML-enabled system (MLES) refers to
+\emph{a software-intensive system that uses machine learning as part of its
+business logic}. However, ML models are only a small part of real-world MLES%
+~\cite{Sculley:2015:HiddenTechnicalDebtMLSystems,
+Hulten:BuildingIntelligentSystems:2018}.
+By construction, MLES possess three dimensions that determine their evolution:
+code, model, and data~\cite{Sato:2019:CD4ML}.
+This makes them inherently more complex than typical software-intensive systems%
+~\cite{Giray:2021:SWEPerspectiveMLES, Granlund:2021:MLOpsChallengesMultiOrganizationSetup,
+Diaz-de-Arcaya:2024:ChallengesOpportunityesMLOpsAndAIOps}.
+
+% *How* ML-enabled systems are complex?
+\emph{Complexity} has been a subject of discussion since the beginning of
+the field of Software Engineering (SWE)~\cite{Brooks:MythicalManMonth:1995,
+Parnas:1985:ModularStructureComplexSystems}. In the book%
+~\Quote{\citetitle{Brooks:MythicalManMonth:1995}}, \citeauthor{Brooks:MythicalManMonth:1995}
+introduces the concept of \emph{essential} and \emph{accidental} complexity for
+software~\cite{Brooks:MythicalManMonth:1995},
+  where the \emph{essential} must exist to satisfy the requirements
+  of the problem solved, whereas the \emph{accidental} may originate
+  from any external factors that influence the solution chosen. 
+Under this definition, an MLES has high essential complexity:
+it requires extra components in its architecture to support
+data processing and model handling%
+~\cite{Lakshmanan:MLDesignPatterns:2020, Huyen:DesigningMLSystems:2022,
+Kreuzberger:2023:MLOpsOverview}.
+As a consequence, there is also more opportunity for accidental complexity.
+
+% *Why* complexity matters?
+According to Gartner's reports~\cite{Gartner:2020, Gartner:2022},
+only around 54\% of AI projects successfully reach production.
+This statistic is validated by \textcite{Kalinowski:2025:NamingThePainMLES},
+who conducted an interview study with $188$ practitioners from $25$ countries.
+They grouped problems that can lead to project failure into six categories,
+further corroborated by existing literature:
+  \emph{input}~\cite{Alves:2024:StatusQuoRequirementsEngineering4MLES, DeMartino:2025:ClassificationChallengesNFRs4MLES},
+  \emph{data}~\cite{Sambasivan:2021:EveryoneWantsToDoTheModelWorkNotDataWork},
+  \emph{method}~\cite{Sculley:2015:HiddenTechnicalDebtMLSystems, Wilson:MLEInAction:2022},
+  \emph{infrastructure}~\cite{Wazir:2023:MLOpsReview, Shankar:2024:HowEngineersOperationalizeML},
+  \emph{people}~\parencite{Nahar:2022:CollaborationChallengesBuildingMLES}, and
+  \emph{organization}~\cite{Nahar:2023:MetaSummaryChallengesMLComponents, Wazir:2023:MLOpsReview}.
+All of these problems are reflected in the software architecture of MLES%
+~\cite{Brooks:MythicalManMonth:1995, Richards:FundamentalsSoftwareArchitecture:2020,
+Ford:SoftwareArchitectureHardParts:2021}, thus becoming potential
+sources of accidental complexity.
+
+% This research introduces a set of \emph{MLOps Complexity Metrics}
+% to characterize the complexity of MLES. The goal is to allow developers
+% to choose \emph{which kind} of complexity they want to add to their systems.
+%==============================================================================%
+\begin{Framed}
+\vspace{-0.2cm}
+This research \Hi{characterizes the complexity of MLES}. It introduces a set of
+\emph{MLOps Complexity Metrics} to measure complexity in three dimensions:
+code, data, model --- allowing devs to choose \emph{which kind}
+of complexity to add to their MLES.
+\vspace{-0.2cm}
+\end{Framed}
+%==============================================================================%
+
+% -- developer experience, team composition, infrastructure, etc.
+
+% Under this definition, creating an ML-enabled system where a traditional
+% software-based one suffices is its own category of accidental complexity
+% -- a practice strongly discouraged by introductory texts to the field%
+% ~\cite{Burkov2020MachineEngineering,Hulten2018BuildingSystems,
+% Wilson2022MachineAction}.
+% All can become a source of accidental complexity in a system. 
+
+% However, when an ML-enabled system is adequate, handling its higher complexity
+% may be even more important to build, deliver, and maintain successful products.
+% As a consequence,
+% building ML-enabled systems requires considering a whole AI hierarchy of needs%
+% ~\cite{Rogati2017TheNeeds}, whereas maintaining them demands rigor
+% against many types of technical debt~\cite{Sculley2015HiddenSystems}.
+% Unfortunately, Data Science alone does not focus on these requirements%
+% ~\cite{Burkov2020MachineEngineering,Makinen2021WhoHelp,Menzies2020TheAI,
+% Sato2019ContinuousLearning}.
+
+  \section{Problem Outline}
+  \label{sec:problem_outline}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  According to~\citeauthor{Burkov:MachineLearningEngineering:2020},
+  the field of \emph{Machine Learning Engineering} (MLE)
+  combines scientific principles, tools, and techniques from both
+  Machine Learning (ML) and Software Engineering (SWE)
+  to build MLES~\cite{Burkov:MachineLearningEngineering:2020},
+  including all stages from data collection to modeling and delivery%
+  ~\cite{Amershi:2019:SE4MLCaseStudy,
+  Burkov:MachineLearningEngineering:2020, Hill:2016:TrialsTribulationsDevelopersMLES}.
+  It complements Data Science (DS) by addressing the surrounding
+  infrastructure required by MLES%
+  ~\cite{Nahar:2022:CollaborationChallengesBuildingMLES}.
+  % encompassing their axes of change: code, model, and data%
+  % ~\cite{Alves2024PracticesReview,Sato2019ContinuousLearning}.
+  Likewise, \emph{ML Engineers} (MLEs) are a set of
+  specialized developers that help data scientists to build, deliver,
+  and operate MLES~\cite{Burkov:MachineLearningEngineering:2020,
+  Hill:2016:TrialsTribulationsDevelopersMLES, Kreuzberger:2023:MLOpsOverview}.
+
+  The study of development practices and processes for MLES has received
+  different names in the literature%
+  \footnote{%
+    \emph{Artificial Intelligence for Software Engineering} (AI4SE) and 
+    synonyms describe the study of AI-enabled tools to assist development%
+    ~\cite{Kastner:2020:TeachingSWEForMLES, Martinez-Fernandez:2022:SE4AISurvey},
+    like when using \href{https://code.claude.com/}{Claude Code}.
+    % for software development.
+    They are not the focus of this research.
+  }. This research will adopt the latter, the most popular since 2022:
+  %--------------------------------------------------------------------------%
+  \begin{itemize}
+    \item \emph{Intelligent Software Engineering} (ISE)
+          \cite{Deugo:1999:PatternsForIntelligentSWE,
+                Xie:2018:IntelligentSoftwareEngineering,
+                Perkusich:2020:ISEForAgile,
+                Andrade:2021:CD4MLExperiments,
+                Kulkarni:2022:AIForSDLC},
+    \item \emph{Software Engineering for Machine Learning} (SE4ML)
+          \cite{Sculley:2015:HiddenTechnicalDebtMLSystems,
+                Khomh:2018:SE4MLRoadmapAhead,
+                Amershi:2019:SE4MLCaseStudy,
+                Rahman:2019:MLSE4MLInPractice,
+                Nascimento:2020:SE4AIReview,
+                Kersting:2020:SE4ML,
+                Bogner:2021:TechnicalDebtAntipatternsMLES,
+                Lorenzoni:2021:MLDevelopmentFromSWEPerspective,
+                Martinez-Fernandez:2022:SE4AISurvey}, and
+    \item \emph{Software Engineering for Artificial Intelligence} (SE4AI) 
+          \cite{Kastner:2020:TeachingSWEForMLES,
+                Menzies:2020:FiveLawsSE4AI,
+                Carleton:2020:IntersectionAIAndSWE,
+                Giray:2021:SWEPerspectiveMLES,
+                Heck:2021:TurningSoftwareEngineersIntoMLEngineers,
+                Martinez-Fernandez:2022:SE4AISurvey,
+                Faruk:2023:AIOrientedSWE,
+                Chen:2024:SecurityForMLES,
+                DeMartino:2025:ClassificationChallengesNFRs4MLES}.
+  \end{itemize}
+  %--------------------------------------------------------------------------%
+  % Since the last term seems to be the most popular, this research will adopt it.
+  % Although there is no consensus, the last term seems to be the most popular
+  % in recent literature. Therefore, this research will adopt it.
+
+  % % [ ] What is MLOps?
+  Among SE4AI practices, \emph{Continuous Delivery for Machine Learning} (CD4ML)
+  has received particular attention~\cite{Sato:2019:CD4ML}.
+  It reuses the concept of \emph{Continuous Delivery} (CD)%
+  ~\cite{Humble:ContinuousDelivery:2010}:
+  applications should be developed in small, safe increments and always be
+  in a releasable state. However, it also extends it, considering MLES can
+  change because of code, model, and data~\cite{Sato:2019:CD4ML}.
+  Meanwhile, the term \emph{Machine Learning Operations} (MLOps) became a trend
+  in academia and industry~\cite{Tamburri:2020:SustainableMLOps}.
+  Inspired by \emph{DevOps}~\cite{Forsgren:Accelerate:2018,
+  Kim:DevOpsHandbook:2021}, it describes a new generation of
+  infrastructure tools to manage MLES%
+  ~\cite{Treveil:IntroducingMLOps:2020, Gift:PracticalMLOps:2021, Mboweni:2022:MLDevOps}.
+  In summary, MLOps enables CD4ML similarly to how DevOps enables CD.
+
+  MLE, SE4AI, CD4ML, and MLOps are all relatively new concepts, originated
+  in the last decade. \citeauthor{Kreuzberger:2023:MLOpsOverview} conducted
+  a mixed-method research study about MLOps~\cite{Kreuzberger:2023:MLOpsOverview},
+  where they consolidated a more formal definition for it (emphasis ours):
+  %--------------------------------------------------------------------------%
+  \begin{quotation}%
+  \small%
+    \textbf{MLOps (Machine Learning Operations) is a paradigm},
+    including aspects like best practices, sets of concepts,
+    as well as a development culture when it comes to the end-to-end
+    conceptualization, implementation, monitoring, deployment,
+    and scalability of machine learning products.
+    %
+    Most of all, \textbf{it is an engineering practice that leverages three
+    contributing disciplines: machine learning, software engineering
+    (especially DevOps), and data engineering}.
+    %
+    MLOps is aimed at productionizing machine learning systems by bridging the
+    gap between development (Dev) and operations (Ops).
+    %
+    Essentially, \textbf{MLOps aims to facilitate the creation of machine
+    learning products} by leveraging these principles:
+      CI/CD automation, workflow orchestration, reproducibility;
+      versioning of data, model, and code;
+      collaboration; 
+      continuous ML training and evaluation;
+      ML metadata tracking and logging;
+      continuous monitoring; and
+      feedback loops.
+  \end{quotation}
+  %--------------------------------------------------------------------------%
+
+  %============================================================================%
+  \begin{graphic}[t]
+    \centering
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.50\linewidth}
+      \includegraphics[width=\linewidth]{graphics/SMS/surveys-count.pdf}
+      \subcaption{Number of surveys per year}%
+      \label{subgraph:num_surveys}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \hfill%
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.50\linewidth}
+      \includegraphics[width=\linewidth]{graphics/SMS/surveys-total.pdf}
+      \subcaption{Total accumulated of surveys per year}%
+      \label{subgraph:total_surveys}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \caption[%
+      MLOps Literature Studies published since 2020%
+    ]{%
+      \Emph{MLOps Literature Studies since 2020.}
+      The graphs count papers classified as \emph{literature studies}
+      that include the keyword ``MLOps'' in the body of the publication.
+      These papers were screened for the Systematic Mapping Study (SMS) of
+      this thesis, described in \cref{chap:background}.
+    }%
+    \label{graph:mlops_surveys}
+  \end{graphic}
+  %============================================================================%
+
+  MLOps as a field was born from the challenges of delivering successful MLES
+  and has grown motivated by the potential impact of new AI/ML products.
+  \Cref{subgraph:num_surveys,subgraph:total_surveys} show the number of
+  literature studies (white and gray) published since 2020.
+  The graphs count papers classified as \emph{literature studies}
+  that include the keyword ``MLOps'' in the body of the publication.
+  These papers were screened for the Systematic Mapping Study~(SMS)
+  done for this thesis, available in \cref{chap:background}.
+  In total, $51$ literature studies were available until July 2026.
+  This evidences the scientific interest in the area:
+  there is much to be explored.
+
+  % ~\cite{
+  %   Lwakatare:2020:ChallengesSolutionsMLES,
+  %   Lwakatare:2020:DevOpsForAI,
+  %   Lwakatare:2020:FromDS2CDForMLES,
+  %   Nascimento:2020:SE4AIReview,
+  %   Tamburri:2020:SustainableMLOps,
+  %   % 2021
+  %   Bogner:2021:TechnicalDebtAntipatternsMLES,
+  %   Ferreira:2021:SWEMeetsDL,
+  %   Giray:2021:SWEPerspectiveMLES,
+  %   John:2021:ArchitectingAIDeployment,
+  %   John:2021:MLOpsFrameworkMaturityModel,
+  %   Lorenzoni:2021:MLDevelopmentFromSWEPerspective,
+  %   Zamani:2021:MLRequirementsEngineering,
+  %   % 2022
+  %   Serban:2022:AdaptingSoftwareArchitecturesForML,
+  %   Kolltveit:2022:OperationalizingMLModels,
+  %   Martinez-Fernandez:2022:SE4AISurvey,
+  %   Mboweni:2022:MLDevOps,
+  %   Recupito:2022:MultivocalLiteratureReviewMLOpsToolsFeatures,
+  %   Shivashankar:2022:MaintainabilityChallengesML,
+  %   Testi:2022:MLOpsTaxonomyMethodology,
+  %   Washizaki:2022:PatternsForMLApplications,
+  %   % 2023
+  %   FaustinoAmorim:2023:ChallengesMLLifecycle,
+  %   Haertel:2023:MLOpsInDSProjects,
+  %   Kreuzberger:2023:MLOpsOverview,
+  %   Lima:2023:MLOpsPracticesMaturityModelsRoles,
+  %   Paleyes:2023:ChallengesDeployingML,
+  %   Priestley:2023:DataQualityRequirementsMLDevelopment,
+  %   Steidl:2023:PipelineForDevelopmentAI,
+  %   Wazir:2023:MLOpsReview,
+  %   % 2024
+  %   Diaz-de-Arcaya:2024:ChallengesOpportunityesMLOpsAndAIOps,
+  %   Foidl:2024:DataPipelineQuality,
+  %   Mehmood:2024:MLOpsCriticalSuccessFactors,
+  %   Najafabadi:2024:MLOpsArchitecturesMappingStudy,
+  %   % 2025
+  %   DeMartino:2025:ClassificationChallengesNFRs4MLES,
+  %   Zarour:2025:MLOpsBestPractices,
+  % }:
+  
+  % Tamburri -> complexity is unsustainable!
+  % Giraya -> we need to handle complexity!
+  % Shankar -> practitioners want to avoid complexity!
+  % (they have their tricks for that)
+
+  While each study summarizes important gaps in the SE4AI literature,
+  \citeauthor{Giray:2021:SWEPerspectiveMLES} in
+  \citeyear{Giray:2021:SWEPerspectiveMLES} explicitly highlighted
+  \emph{handling complexity} as an open challenge for MLES development%
+  ~\cite{Giray:2021:SWEPerspectiveMLES}.
+  However, this idea was also supported earlier by
+  \citeauthor{Tamburri:2020:SustainableMLOps}, who outlined the impact of
+  complexity on sustainable AI~\cite{Tamburri:2020:SustainableMLOps}.
+  Furthermore, in an interview study with 18 professional MLEs%
+  ~\cite{Shankar:2024:HowEngineersOperationalizeML},
+  \citeauthor{Shankar:2024:HowEngineersOperationalizeML} described how participants
+  \Quote{expressed an aversion to complexity}, implying practitioners
+  consider it an issue.
+
+  % Kreuzberger -> we need to coordinate components and infrastructure
+  % Diaz-de-Arcaya -> hard to modularize
+  % Hillaz -> discussing about complexity is not objective
+  % -> research gap => metrics about complexity to find where it is
+
+  The survey conducted by \citeauthor{Diaz-de-Arcaya:2024:ChallengesOpportunityesMLOpsAndAIOps}
+  further explored origins of complexity in MLES%
+  ~\cite{Diaz-de-Arcaya:2024:ChallengesOpportunityesMLOpsAndAIOps},
+  all of which become visible in the software architecture (SWA):
+  %--------------------------------------------------------------------------%
+  \begin{itemize}
+    \item they are harder to modularize
+          since data modeling and data processing are highly coupled%
+          ~\cite{Wan:2021:HowMLChangesDevPractices};
+    \item they require an understanding of ML principles and techniques, 
+          with implications to the number of ML models required, their size,
+          versioning, and tracking~\cite{Lwakatare:2020:DevOpsForAI, Priestley:2023:DataQualityRequirementsMLDevelopment}; and
+    \item they often have to handle Big Data~\cite{Sagiroglu:2013:BigDataReview},
+          which leads them to adopt domain-specific distributed data
+          processing patterns~\cite{Amershi:2019:SE4MLCaseStudy,
+          Benton:2020:MLESAndIntelligentApplications, Foidl:2024:DataPipelineQuality}.
+  \end{itemize}
+  %--------------------------------------------------------------------------%
+
+  The field study carried out by%
+  ~\citeauthor{Hill:2016:TrialsTribulationsDevelopersMLES}
+  discusses the impact of such complexity for practitioners%
+  ~\cite{Hill:2016:TrialsTribulationsDevelopersMLES}.
+  It was held with 11 participants with at least two years of experience
+  in the ML field.
+    Seasoned engineers described that developing MLES
+    \Quote{required skills held only by certain `high priests'},
+    while debugging them was
+    \Quote{something akin to magic and even voodoo}%
+  ~\cite{Hill:2016:TrialsTribulationsDevelopersMLES}.
+  Such challenges become even more critical since MLES need to be updated
+  and improved continuously~\cite{Wan:2021:HowMLChangesDevPractices}.
+  % These challenges to understand and communicate about complexity increases
+  % as ML-enabled systems need to be updated and improved continuously.
+
+  % The survey by \citeauthor{Kreuzberger:2023:MLOpsOverview} highlights
+  % how there is much literature on the challenge of creating ML models,
+  % but little on the problem of building and operating production-ready
+  % MLES~\cite{Kreuzberger:2023:MLOpsOverview}.
+  % \citeauthor{Diaz-de-Arcaya:2024:ChallengesOpportunityesMLOpsAndAIOps}
+  % provides a possible explanation: the complexity of MLES requires a
+  % high degree of expertise from developers%
+  % ~\cite{Diaz-de-Arcaya:2024:ChallengesOpportunityesMLOpsAndAIOps}.
+
+  The many literature studies show a general lack of attention to
+  \emph{metrics} in the MLOps literature.
+  \citeauthor{Wozniak:2025:MLOpsComponentsToolsProcessMetrics}
+  searched for metrics to measure \emph{the effectiveness of MLOps
+  implementations}. However, they were unable to find them%
+  ~\cite{Wozniak:2025:MLOpsComponentsToolsProcessMetrics},
+  arguing that --- at the time --- MLOps as a field might
+  have been too young for such research.
+  Likewise, \citeauthor{Warnett:2025:MetricsForQualityInMLOpsArchitectures}
+  highlighted the lack of studies addressing \emph{quantitative
+  architectural evaluation} of MLES. Their publication was pioneering
+  in proposing metrics for MLES, focusing on measuring the support
+  for automation of a set of Architecture Design Decisions (ADDs)%
+  ~\cite{Warnett:2025:MetricsForQualityInMLOpsArchitectures}.
+  The authors further emphasize the potential of exploring metrics
+  for other quality aspects related to MLOps.
+
+  In summary, there is an opportunity for research about the
+  complexity of MLES~\cite{Giray:2021:SWEPerspectiveMLES,
+  Shankar:2024:HowEngineersOperationalizeML, Tamburri:2020:SustainableMLOps},
+  which manifests directly in the SWA%
+  ~\cite{Diaz-de-Arcaya:2024:ChallengesOpportunityesMLOpsAndAIOps},
+  challenging the \emph{evolution} and \emph{maintainability} of these
+  applications~\cite{Hill:2016:TrialsTribulationsDevelopersMLES,
+  Wan:2021:HowMLChangesDevPractices}.
+  Recent research shows a general lack of studies regarding
+  \emph{metrics} for MLES~\cite{Wozniak:2025:MLOpsComponentsToolsProcessMetrics, 
+  Warnett:2025:MetricsForQualityInMLOpsArchitectures}.
+  Henceforth, this research intends to explore
+  this gap, thus understanding how metrics can help to manage the
+  architectural complexity of MLES.
+  
+  % building nor all components related to a ML-enabled system.
+
+  \section{Research Questions}
+  \label{sec:research_questions}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  To achieve the goal of this research, this thesis introduces three main
+  research questions and two sub-questions. They follow the SMART principle%
+  ~\cite{Verschuren:DesigningResearchProject:2010}, i.e., they should be
+  \emph{Specific, Measurable, Achievable, Relevant, and Time-Bound}.
+
+  %--------------------------------------------------------------------------%
+  \begin{ResearchQuestion}
+    Which metrics can characterize the complexity of MLES?
+  \end{ResearchQuestion}
+  %--------------------------------------------------------------------------%
+
+  The first research question aims to explore how the literature addresses
+  the concept of complexity regarding MLES. \emph{Complexity Metrics} have
+  been thoroughly researched by Software Engineering~\cite{
+    McCabe:1976:CyclomaticComplexity,
+    Magel:1982:TheorySmallProgramComplexity,
+    Weyuker:1988:EvaluatingSoftwareComplexityMeasures,
+    Honglei:2009:ResearchSoftwareComplexityMetrics,
+    Fenton:SoftwareMetrics:2014,
+  }.
+  However, MLES also have data and model dimensions~\cite{Sato:2019:CD4ML},
+  which affect their SWA. Defining metrics to measure the data- and
+  model-related complexity \emph{beyond code} is one one of the key
+  challenges addressed by~\cref{rq:1}.
+
+  %--------------------------------------------------------------------------%
+  \begin{ResearchQuestion}
+    How can complexity metrics be operationalized over an MLES?
+  \end{ResearchQuestion}
+  %--------------------------------------------------------------------------%
+
+  The second research question aims to define the process to collect the
+  metrics found in \cref{rq:1}.
+  % ML-enabled systems have their own
+  % intricacies, which emerge as different design and architectural patterns
+  % ~\cite{Lakshmanan2020MachinePatterns,Washizaki2019StudyingSystems}.
+  Metrics may be related to different abstraction levels of a system,
+  from code snippets to components to services%
+  ~\cite{Honglei:2009:ResearchSoftwareComplexityMetrics,
+  Fenton:SoftwareMetrics:2014}.
+  As a consequence, there may be challenges in the operationalization
+  of the metrics defined to answer \cref{rq:1}. To ensure this process is
+  achievable, the proposed metrics should be collected over a typical MLES.
+  Therefore, the challenge of~\cref{rq:2} is finding such exemplary project
+  and then collecting its metrics.
+  
+  % Measuring % a metric may require different levels of access to the system
+  % (e.g., having the codebase available for processing) or rely
+  % on different representations of the system (e.g., creating a
+  % graph describing its data flow).
+  % As a consequence, only some metrics found in \cref{rq:1} may
+  % be practical to collect. In particular, if two metrics provide
+  % similar information, it may be preferable to use the simpler.
+  
+  %--------------------------------------------------------------------------%
+  \begin{ResearchQuestion}
+    What is the \emph{applicability} of the complexity metrics
+    by developers of MLES?
+  \end{ResearchQuestion}
+  %--------------------------------------------------------------------------%
+
+  The third research question aims to understand the \emph{applicability} of
+  the complexity metrics by developers of MLES, in particular ML engineers.
+  If the proposed metrics succeed in characterizing the complexity of
+  an MLES, such as the exemplary project addressed in~\cref{rq:2}, then
+  they should aid engineers in their projects. To better explore this idea,
+  this research question is divided in the two sub-questions.
+  % , according to the fundamental factors that influence \emph{user acceptance}%
+  % ~\cite{Davis:1989:UserAcceptanceUsefulnessEaseOfUse}.
+
+  %--------------------------------------------------------------------------%
+  \begin{SubResearchQuestion}
+    How do developers of MLES \emph{accept} the complexity metrics?
+  \end{SubResearchQuestion}
+  %--------------------------------------------------------------------------%
+
+  This sub-question focuses on how easily the developers of MLES
+  could \emph{adopt} the complexity metrics as proposed in \cref{rq:1}.
+  
+  %--------------------------------------------------------------------------%
+  \begin{SubResearchQuestion}
+    How do developers of MLES \emph{understand} the complexity metrics?
+  \end{SubResearchQuestion}
+  %--------------------------------------------------------------------------%
+  \nopagebreak 
+
+  This sub-question focuses on how easily the developers of MLES could
+  \emph{interpret} the complexity metrics proposed in \cref{rq:1}.
+
+  % Furthermore, there is an associated challenge related to the
+  % \emph{interpretability} of the metrics, which impacts their usefulness
+  % and ease of use. If it is difficult to interpret the results of the
+  % metrics, then there is a low chance that developers would adopt them.
+  % This idea ties \cref{rq:2} and \cref{rq:3}, since the operationalization
+  % process has implications for the acceptance of the metrics. This challenge
+  % has to be explored for both research questions.
+
+  The answer to the research questions is addressed in \cref{chap:discussion}.
+  The sub-questions are explored first on \cref{chap:quantitative_validation,%
+  chap:qualitative_validation} respectively.
+
+  \section{Methodology}
+  \label{sec:methodology}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  \Cref{diag:methodology} presents the methodology used during this research
+  to answer the research questions introduced in \cref{sec:research_questions}.
+  The methodology was divided into three phases, each focused on one of the
+  research questions. The next sections detail the goals, expected results,
+  and research methods applied for each phase.
+
+  %============================================================================%
+  \begin{diagram}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{diagrams/introduction/methodology.pdf}
+    \caption[%
+      Research Methodology%
+    ]{%
+      \Emph{Research Methodology}.
+      The methodology is divided into three phases. Each phase addresses one
+      of the research questions presented in \cref{sec:research_questions}.
+      Phases are subdivided into two steps.
+      % Each step has a specific goal, an expected result, and relies on a
+      % research method. Arrows show where a result will be used: either to
+      % achieve the goal of a later step or to directly answer a research question.
+      This methodology categorizes as empirical software engineering with a
+      mixed-method approach~\cite{Shull:GuideAdvancedEmpiricalSoftwareEngineering:2008}.
+    }
+    \label{diag:methodology}
+  \end{diagram}
+  %============================================================================%
+
+    \subsection*{Phase 1 --- Understanding the Architectural Complexity of MLES}
+    \label{subsec:methodology_phase_1}
+    \MethodologyPhase
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    % What is the goal of phase 1?
+    To answer \cref{rq:1}, this research started by understanding the architectural
+    complexity of MLES. For that, \cref{phase:1} was divided into two steps,
+    whose goals were:
+    %----------------------------------------------------------------------------%
+    \begin{enumerate}[label=\theMethPhase.\arabic*.]
+        \item to search the existing literature on MLES and MLOps, and
+              \MethodologyStep
+        \item to design measurements for properties of MLES.
+              \MethodologyStep
+    \end{enumerate}
+    %----------------------------------------------------------------------------%
+
+    % What is the methodology of phase 1?
+    This phase was accomplished via a \emph{Systematic Mapping Study} (SMS)%
+    ~\cite{Wohlin:2024:SystematicLiteratureStudies,
+    Petersen:2008:SystematicMappingStudies},
+    a type of secondary study, i.e., a study that surveys the peer-reviewed
+    academic literature. The planning, execution and primary results of the SMS
+    --- including a taxonomy~\cite{Usman:2017:TaxonomiesSoftwareEngineering} ---
+    were detailed separately in \cref{chap:background}, since they provide the
+    theoretical background for the thesis.
+
+    % What are the results of phase 1?
+    During \cref{step:1.1}, the search of the SMS was used to propose which
+    \emph{MLOps Reference Architecture} should be used to describe the components
+    of an MLES. This result is presented in \cref{chap:reference_architecture}.
+    During \cref{step:1.2}, the SMS was used to inspire and later justify how
+    the \emph{MLOps Complexity Metrics} are supported by the literature.
+    This result is presented in \cref{chap:complexity_model}.
+
+    \subsection*{Phase 2 --- Analyzing the Architectural Complexity of MLES}
+    \label{subsec:methodology_phase_2}
+    \MethodologyPhase
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+    To answer \cref{rq:2}, this research proceeded by analyzing the architectural
+    complexity of MLES. For that, \cref{phase:2} was divided into two steps,
+    whose goals were:
+    %----------------------------------------------------------------------------%
+    \begin{enumerate}[label=\theMethPhase.\arabic*.]
+        \item to apply the \emph{reference architecture} on an industry-oriented MLES, and
+              \MethodologyStep
+        \item to apply the \emph{complexity metrics} on an industry-oriented MLES.
+              \MethodologyStep
+    \end{enumerate}
+    %----------------------------------------------------------------------------%
+    
+    % What is the methodology of phase 2?
+    This phase was accomplished via a \emph{longitudinal case study}%
+    ~\cite{Easterbrook:2008:SelectingEmpiricalMethodsForSWEResearch}.
+    Case studies can apply \emph{purposive sampling}, where cases are chosen
+    according to their relevance for the study. This research relied on a
+    \emph{typical case}~\cite{Easterbrook:2008:SelectingEmpiricalMethodsForSWEResearch}:
+    the \OG MLES, which will be introduced in \cref{chap:og_architecture}.
+
+    % What are the results of phase 2?
+    During \cref{step:2.1}, the longitudinal case study started by using the
+    \emph{reference architecture} from \cref{step:1.1} to describe the
+    architecture of \OG. This result is presented in \cref{chap:og_architecture}.
+    During \cref{step:2.2}, it was used with the \emph{MLOps Complexity Metrics}
+    to measure the complexity of multiple versions of the system.
+    This result is presented in \cref{chap:og_metrics}.
+
+    \pagebreak
+
+    \subsection*{Phase 3 --- Assessing the Architectural Complexity of MLES}
+    \label{subsec:methodology_phase_3}
+    \MethodologyPhase
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    To answer \cref{rq:3}, this research ended with the assessment of the
+    \emph{complexity metrics}. For that, \cref{phase:3} was divided into two
+    steps, whose goals were:
+    %----------------------------------------------------------------------------%
+    \begin{enumerate}[label=\theMethPhase.\arabic*.,midpenalty=10000]
+      \item to assess the \emph{acceptance} of the \emph{complexity metrics}, and
+            \MethodologyStep
+      \item to assess the \emph{understanding} of the \emph{complexity metrics}.
+            \MethodologyStep
+    \end{enumerate}
+    %----------------------------------------------------------------------------%
+    
+    % What is the methodology of phase 3?
+    This phase was accomplished via a \emph{mixed-method approach} to provide
+    generalizable results~\cite{Easterbrook:2008:SelectingEmpiricalMethodsForSWEResearch}.
+    To triangulate the validation, it included both a \emph{survey research}
+    ~\cite{Kitchenham:2008:PersonalOpinionSurveys} with industry practitioners
+    experienced with MLES and a follow-up \emph{focus group}%
+    ~\cite{Kontio:2008:FocusGroupEmpiricalSoftwareEngineering} with the
+    developers of the \OG MLES --- the longitudinal case study
+    of \cref{phase:2}.
+
+    % What are the results of phase 3?
+    During \cref{step:3.1}, the survey was used to assess the \emph{acceptance}
+    of the metrics, focusing on addressing \cref{srq:3.1}.
+    These results are presented in \cref{chap:quantitative_validation}.
+    During \cref{step:3.2}, the answers provided by the developers of \OG
+    were combined with the artifacts from the focus group to assess
+    the \emph{interpretation} of the metrics, focusing on addressing \cref{srq:3.2}.
+    These results are presented in \cref{chap:qualitative_validation}.
+
+  \section{Contributions}
+  \label{sec:contributions}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  After concluding this PhD, the main scientific and technical contributions
+  of this research can be summarized as follows:
+
+  %----------------------------------------------------------------------------%
+  \begin{itemize}
+    \item \emph{[Primary Scientific Contribution]} \\
+          \Hi{Metrics to Characterize the Complexity of MLES.} \\
+          This research introduces a set of $15$~\emph{MLOps Complexity Metrics}
+          to measure the complexity of MLES (\cref{chap:complexity_model}).
+          They are divided according to the three axes of change of MLES%
+          ~\cite{Sato:2019:CD4ML}: data, model, code. In the assessment
+          done with industry professionals (\cref{chap:quantitative_validation,%
+          chap:qualitative_validation}), the set of metrics chosen succeeded in
+          describing the complexity of MLES. Furthermore, the Systematic Mapping
+          Study (\cref{chap:background}) confirms how using metrics has seldom been
+          explored in this domain.
+
+    \item \emph{[Secondary Scientific Contribution]} \\
+          \Hi{Reference Architecture for MLES.} \\
+          This research validates and extends an \emph{MLOps Reference Architecture}
+          to describe MLES (\cref{chap:reference_architecture}).
+          It includes the four subsystems introduced in the original publication
+          --- \emph{Development}, \emph{Continuous Training}, \emph{Serving},
+          \emph{Monitoring} --- and two other subsystems made explicit
+          --- \emph{Data Acquisition} and \emph{Continuous Delivery}.
+    
+    \item \emph{[Secondary Scientific Contribution]} \\
+          \Hi{Dimensions of Complexity of MLES.} \\
+          This research introduces a taxonomy of \emph{Dimensions of Complexity
+          of MLES} according to the literature (\cref{chap:background}).
+          Besides including dimensions for the three axes of change of MLES%
+          ~\cite{Sato:2019:CD4ML} --- \emph{data}, \emph{model}, \emph{code}
+          ---, four other dimensions emerged as influential for the complexity
+          of MLES --- \emph{infrastructure}, \emph{teamwork}, \emph{SDLC}
+          and \emph{SE4AI}.
+    
+    \item \emph{[Primary Technical Contribution]} \\
+          \Hi{Case Study of the \OG MLES.} \\
+          This research employs the \emph{MLOps Reference Architecture}
+          (\cref{chap:reference_architecture}) to document the architecture
+          of the \OG MLES (\cref{chap:og_architecture}) so it can be used for 
+          measuring the \emph{MLOps Complexity Metrics} (\cref{chap:complexity_model})
+          over the system (\cref{chap:og_metrics}). This process provides a
+          consistent method to document and analyze the architecture of
+          any MLES.
+
+    \item \emph{[Secondary Technical Contribution]} \\
+          \Hi{Patterns and Practices for Reusability in MLES.} \\
+          The publications about the \OG MLES illustrate the use of
+          patterns --- such as \textsc{Ports and Adapters}%
+          ~\cite{Martin:CleanArchitecture:2017} --- and
+          practices --- such as contract-based design%
+          ~\cite{Richardson:MicroservicesPatterns:2018} ---
+          to improve the reusability of code of MLES.
+          These techniques provide valuable challenges and lessons
+          learned that can be shared with industry practitioners.
+  \end{itemize}
+  %----------------------------------------------------------------------------%
+
+  %----------------------------------------------------------------------------%
+  \input{tables/papers/published}
+  %----------------------------------------------------------------------------%
+
+  %----------------------------------------------------------------------------%
+  \input{tables/papers/wip}
+  %----------------------------------------------------------------------------%
+
+  \section{Publications}
+  \label{sec:publications}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  The publications of this PhD research can be divided into three categories.
+  %----------------------------------------------------------------------------%
+  \begin{enumerate}
+    \item \textbf{Primary publications},
+          whose results were directly used for the PhD thesis.
+    \item \textbf{Secondary publications},
+          whose results are related to SE4AI and support the
+          overall research goals of the PhD thesis.
+    \item \textbf{Tertiary publications},
+          whose results came from other activities related to the PhD,
+          such as other research projects and TA experiences.
+  \end{enumerate}
+  %----------------------------------------------------------------------------%
+
+  All publications are listed in a \hyperlink{bib:contributions}{separate
+  bibliography} at the end of this thesis. Their references are prefixed
+  with the letter \hyperlink{bib:contributions}{C}.
+  
+  \Cref{tab:papers_published} lists \Hi{17~published papers} authored during
+  this PhD between 2021 and 2026. They include four primary, six secondary,
+  and seven tertiary publications according to the previous classification.
+  \Cref{tab:papers_wip} lists \Hi{four future publications}, including
+    % accepted papers (waiting for publication),
+    one \emph{under-review} paper --- waiting for reviewer's feedback --- and
+    three \emph{planned} papers --- whose material is available but the
+    text still needs to be written.
+
+  Furthermore, \Cref{app:chap:supervisions} lists \textbf{30~supervisions}
+  done during this PhD, including 
+    three Scientific Initiations,
+    $15$~Bachelor's capstone projects,
+    nine Master's thesis, and
+    three Engineering Doctorate reports.
+  These supervisions were associated with different research projects
+  in Brazil and in the Netherlands. They helped produce the results of
+  many of the aforementioned publications.
+
+  \section{Thesis Structure}
+  \label{sec:thesis_structure}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  The remainder of this thesis is structured as follows.
+  %----------------------------------------------------------------------------%
+    \Cref{chap:background}
+    describes the Systematic Mapping Study (SMS) and the taxonomy
+    that provide the theoretical background for this research.
+    \Cref{chap:reference_architecture}
+    presents the \emph{MLOps Reference Architecture} that was adopted during
+    this research to describe MLES.
+    \Cref{chap:complexity_model}
+    introduces the \emph{MLOps Complexity Metrics}, including their definitions
+    and rationale.
+    \Cref{chap:og_architecture}
+    details the software architecture of \OG, the longitudinal case study
+    addressed in this research.
+    \Cref{chap:og_metrics}
+    showcases the measurement of the metrics over the software architecture
+    of \OG.
+    \Cref{chap:quantitative_validation}
+    presents a quantitative validation of the metrics,
+    based on a \emph{survey} with industry professionals.
+    \Cref{chap:qualitative_validation}
+    presents a qualitative validation of the metrics,
+    based on a \emph{focus group} with the developers of \OG.
+    \Cref{chap:discussion}
+    answers the research questions introduced in this chapter
+    and discusses threats to validity.
+    Finally, \cref{chap:conclusion}
+    summarizes the key takeaways of the thesis
+    and suggests potential future work.
+  %----------------------------------------------------------------------------%
+
+  \Cref{diag:summary} offers a visual guide for reading the thesis.
+
+  %============================================================================%
+  \begin{diagram}[p]
+    \centering
+    \includegraphics[width=0.85\linewidth]{diagrams/introduction/summary.pdf}
+    \caption[%
+        Visual Guide for the Thesis%
+    ]{%
+        \Emph{Visual Guide for the Thesis.}
+        \Cref{chap:introduction} (this chapter) introduces the three main
+        research questions addressed by this research. \Cref{chap:background}
+        provides the theoretical background for the thesis.
+          \Cref{chap:reference_architecture,chap:complexity_model}
+          address \cref{rq:1},
+          \cref{chap:og_architecture,chap:og_metrics}
+          address \cref{rq:2}, and
+          \cref{chap:quantitative_validation,chap:qualitative_validation}
+          address \cref{rq:3}.
+        These chapters are colored in the figure according to the three
+        phases of \cref{diag:methodology}.
+        \Cref{chap:discussion} then uses these results to answer the three
+        research questions and discuss threats to validity.
+        Finally, \cref{chap:conclusion} concludes the thesis by highlighting
+        its key contributions and possibility for future work.
+    }
+    \label{diag:summary}
+  \end{diagram}
+  %============================================================================%

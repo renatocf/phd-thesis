@@ -1,0 +1,282 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{Complexity Metrics}
+\label{chap:complexity_model}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+\epigrafe{%
+I often say that when you can measure what you are speaking about,
+and express it in numbers, you know something about it.
+}{Lord Kelvin, \Quote{\citetitle{Kelvin:1883:ElectricalUnitsOfMeasurement}}%
+~\cite{Kelvin:1883:ElectricalUnitsOfMeasurement}}
+%==============================================================================%
+
+\emph{How can we measure the complexity of an MLES?} First, this chapter
+starts by defining the meaning of \emph{complexity} and \emph{measuring}.
+Then, it introduces $15$~\emph{MLOps Complexity Metrics} divided into three
+categories:
+  five data metrics, presented in \cref{sec:complexity_metrics_data},
+  five model metrics, presented in \cref{sec:complexity_metrics_model}, and
+  five code metrics, presented in \cref{sec:complexity_metrics_code}.
+The architectural complexity of an MLES should be assessed by analyzing
+these metrics in combination.
+Afterward, \cref{chap:og_metrics} provides a real-world practical
+example of an MLES whose complexity was measured with these metrics.
+
+\Cref{tab:mlops_metrics} presents a summary of the definition of
+the \emph{MLOps Complexity Metrics}.
+% Data Metrics
+\Cref{subtab:metrics:data} contains the \emph{data metrics},
+inspired by the literature of \emph{Data Engineering}, in particular the
+\Quote{5Vs of Big Data}~\cite{Dautov:2017:QuantifyingVolumeVelocityVariety}.
+% Model Metrics
+\Cref{subtab:metrics:model} contains the \emph{model metrics},
+inspired by both the literature of \emph{ML Engineering}, in particular concept
+drift and model drift~\cite{Wilson:MLEInAction:2022}, and \emph{Data Science},
+in particular the definition of \Quote{VC dimension}%
+~\cite{Abu-Mostafa:LearningFromData:2012}.
+% Code Metrics
+\Cref{subtab:metrics:code} contains the \emph{code metrics},
+inspired by the literature of \emph{Software Architecture}, in particular
+the analysis of service-oriented architectures as a graph%
+~\cite{Honglei:2009:ResearchSoftwareComplexityMetrics,
+Engel:2018:EvaluationMicroserviceArchitecturesMetricToolBasedApproach}.
+
+  %============================================================================%
+  \begin{table}[p]
+    \centering
+    %--------------------------------------------------------------------------%
+    \begin{subtable}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{tables/metrics/data.pdf}
+      \captionsetup{skip=8pt, belowskip=12pt}
+      \caption{%
+        \Emph{Data Metrics.}
+        Inspired by the literature of \emph{Data Engineering},
+        in particular the ``5Vs of Big Data''%
+        ~\cite{Dautov:2017:QuantifyingVolumeVelocityVariety}
+      }%
+      \label{subtab:metrics:data}
+    \end{subtable}
+    %--------------------------------------------------------------------------%
+    %--------------------------------------------------------------------------%
+    \begin{subtable}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{tables/metrics/model.pdf}
+      \captionsetup{skip=8pt, belowskip=12pt}
+      \caption{%
+        \Emph{Model Metrics.}
+        Inspired by the literature of
+        \emph{ML Engineering}, in particular concept drift and model drift%
+        ~\cite{Wilson:MLEInAction:2022}, and
+        \emph{Data Science}, in particular the definition of ``VC dimension''%
+        ~\cite{Abu-Mostafa:LearningFromData:2012}.
+      }%
+      \label{subtab:metrics:model}
+    \end{subtable}
+    %--------------------------------------------------------------------------%
+    %--------------------------------------------------------------------------%
+    \begin{subtable}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{tables/metrics/code.pdf}
+      \captionsetup{skip=8pt, belowskip=4pt}
+      \caption{%
+        \Emph{Code Metrics.}
+        Inspired by the literature of \emph{Software Architecture},
+        in particular the analysis of service-oriented architectures as a graph%
+        ~\cite{Honglei:2009:ResearchSoftwareComplexityMetrics,
+        Engel:2018:EvaluationMicroserviceArchitecturesMetricToolBasedApproach}
+      }%
+      \label{subtab:metrics:code}
+    \end{subtable}
+    %--------------------------------------------------------------------------%
+    % \vspace{-\baselineskip}
+    \caption[%
+      MLOps Complexity Metrics%
+    ]{%
+      \Emph{MLOps Complexity Metrics.}
+      The chosen metrics are divided according to the three axes of
+      change of MLES~\cite{Sato:2019:CD4ML}: data, model, and code.
+      The metrics are measured by observing the system represented 
+      via the elements of the reference architecture of
+      \cref{chap:reference_architecture}.
+    }
+    \label{tab:mlops_metrics}
+  \end{table}
+  %============================================================================%
+
+\pagebreak
+
+\section{Measuring Complexity}
+\label{sec:complexity_measurement}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Complex Systems include systems of systems, i.e., subsystems interconnected
+together interacting with their environment~\cite{Axtell:2018:MLinComplexSystems}.
+
+As discussed in \cref{chap:introduction}, MLES are \emph{essentially complex}
+because they require more components than a typical software-intensive system
+to support both \emph{data} processing and \emph{model} handling in their
+software architecture~\cite{Sculley:2015:HiddenTechnicalDebtMLSystems,
+Ozkaya:2020:WhatIsDifferentInEngineeringMLES}. \citeauthor{Sato:2019:CD4ML}
+first defined these as the \Quote{dimensions of change} of MLES%
+~\cite{Sato:2019:CD4ML}., meaning three different forces that could drive
+changes during the MLES lifecycle.
+
+The \emph{\citetitle{IEEE-CS:SWEBOK:v4.0a}} defines the concept of
+\emph{measurement} as an activity that assigns a value or symbol to an attribute
+of an entity~\cite{IEEE-CS:SWEBOK:v4.0a}. Attributes from the natural world like
+the height or the weight of a person are easy to understand, even if they
+require proper care to define how to measure them%
+~\cite{Fenton:SoftwareMetrics:2014}.
+However, attributes like \emph{complexity} require a much clearer
+definition~\cite{IEEE-CS:SWEBOK:v4.0a, Fenton:SoftwareMetrics:2014}.
+
+% Metrics are direct numerical measurements of system characteristics over a time period
+% 
+
+% \citeauthor{McCabe:1976:CyclomaticComplexity} proposed one of the most famous
+% measurements of complexity, known as the \emph{cyclomatic complexity}
+% ~\cite{McCabe:1976:CyclomaticComplexity}, which measures the linearly independent
+% paths through a program.
+
+\citeauthor{Weyuker:1988:EvaluatingSoftwareComplexityMeasures}
+discussed different requirements that a complexity measurement should
+respect~\cite{Weyuker:1988:EvaluatingSoftwareComplexityMeasures}.
+\citeauthor{Magel:1982:TheorySmallProgramComplexity} and later
+\citeauthor{Honglei:2009:ResearchSoftwareComplexityMetrics}
+acknowledged properties that developers typically associate
+with complexity~\cite{Magel:1982:TheorySmallProgramComplexity,
+Honglei:2009:ResearchSoftwareComplexityMetrics}.
+Based on decades of discussion, \citeauthor{Fenton:SoftwareMetrics:2014}
+summarize how \Quote{no single measure can, with a single number,
+indicate how difficult it will be to understand, maintain,
+and test a software system}~\cite{Fenton:SoftwareMetrics:2014}.
+
+Therefore, this thesis proposes a set of \emph{MLOps Complexity Metrics} rather
+a single measurement. As recommended by \textcite{Fenton:SoftwareMetrics:2014},
+each metric matches a specific attribute of interest to try to obtain an
+accurate \emph{measurement} of it. In combination, they attempt to paint a
+picture of the complexity of an MLES.
+
+One important highlight must be made: the concept of \emph{metric}
+is related to but distinct from the concept of \emph{measurement}.
+The \emph{SWEBOK Guide v4.0a} defines \emph{architecture metric}
+as \Quote{a quantitative measure of a characteristic of an architecture}%
+~\cite{IEEE-CS:SWEBOK:v4.0a}. Since this research focuses on
+\emph{characterizing the architectural complexity of MLES},
+the term \emph{metric} is applicable for this context.
+
+Furthermore, the term \emph{metric} is also used for observability engineering~\cite{Sridharan:DistributedSystemsObservability:2018,
+Majors:ObservabilityEngineering:2026}. In~this field, \emph{metric}
+is interpreted as \Quote{numerical measurements of your system
+over a period of time}~\cite{Majors:ObservabilityEngineering:2026}.
+Though similar-looking, this definition does not imply the
+mathematical soundness of measurement theory. However, its
+practical adoption makes the term more well-known among the
+software development community. Therefore, adopting the name
+\emph{MLOps Complexity Metrics} foster its adoption
+while keeping the correct semantics.
+
+% The research on metrics and software complexity metrics
+% ========================================================
+% Software complexity metrics is the measure of the cost consumed by developing,
+% maintaining, and usage of the software. Complexity is the main factor that can
+% lead to defects. The problem of reliability is intrinsically the problem of
+% software complexity. When the complexity reaches some thresholds, the defects or
+% faults of the software grow rapidly. The maintainability of the software is also
+% having tight relationship with complexity.
+
+% SWEBOK-v4.0a
+% ==============================
+% - An architecture metric is a quantitative measure of a characteristic of an
+%   architecture. Various architecture metrics have been defined. Many of these
+%   originated as design or code metrics that have been “lifted” to apply to
+%   architecture. Metrics include component dependency, cyclicity and cyclomatic
+%   complexity, internal module complexity, module coupling and cohesion, levels
+%   of nesting, and compliance with the use of patterns, styles and (required) APIs.
+
+% Software Architecture Metrics
+% ==============================
+% - Many developers and architects don’t know a lot about metrics or how to use them.
+% 
+% - Your biggest enemy when developing nontrivial software systems is entropy, also
+%   known as structural erosion. The end state of structural erosion is well-known
+%   to most software developers as the dreaded “big ball of mud”: a synonym for a
+%   badly tangled codebase that has lost all architectural cohesion. This term
+%   describes a system that is highly coupled and has a lot of undesirable
+%   dependencies between parts of the system that should otherwise be unrelated. A
+%   typical symptom is that a change in one part of the system can break something
+%   in a completely unrelated part.o
+
+% Distributed Systems Observability 
+% =================================
+% 
+% Metrics are a numeric representation of data measured over intervals of time.
+% Metrics can harness the power of mathematical modeling and prediction to
+% derive knowledge of the behavior of a system over intervals of time in the present
+% and future.
+% 
+% Since numbers are optimized for storage, processing, compression, and retrieval,
+% metrics enable longer retention of data as well as easier querying. This makes
+% metrics perfectly suited to building dashboards that reflect historical trends. Met‐
+% rics also allow for gradual reduction of data resolution. After a certain period of
+% time, data can be aggregated into daily or weekly frequency.
+
+\section{Data Complexity Metrics}
+\label{sec:complexity_metrics_data}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The data metrics are defined as:
+%==============================================================================%
+\begin{enumerate}[label={[D\arabic*]}, left=\parindent .. 3.7em]
+  \item \Hi{Volume}:\label{metric:data:volume} \\
+        the average number of bytes collected by the architecture in a daily run.
+  \item \Hi{Velocity}:\label{metric:data:velocity} \\
+        the average number of bytes collected by the architecture per second.
+  \item \Hi{Variety}:\label{metric:data:variety} \\
+        the number of features collected by the architecture.
+  \item \Hi{Veracity}:\label{metric:data:veracity} \\
+        the size of the longest path of data flow connecting a data source and a model.
+  \item \Hi{Value}:\label{metric:data:value} \\
+        the percentage of features used over features collected by the architecture.
+\end{enumerate}
+%==============================================================================%
+
+\section{Model Complexity Metrics}
+\label{sec:complexity_metrics_model}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+\begin{enumerate}[label={[M\arabic*]}, left=\parindent .. 3.8em]
+\item \Hi{Servers}:\label{metric:model:servers} \\
+      the number of model servers included in the architecture.
+\item \Hi{Dimension}:\label{metric:model:dimension} \\
+      the sum of parameters * input features for all models included in the architecture.
+\item \Hi{Flexibility}:\label{metric:model:flexibility} \\
+      the sum of hyperparameters for all models included in the architecture.
+\item \Hi{Change}:\label{metric:model:change} \\
+      the highest expected rate of change by a model in the architecture
+\item \Hi{Retraining}:\label{metric:model:retraining} \\
+      the highest expected rate of retraining by a model in the architecture
+\end{enumerate}
+%==============================================================================%
+
+\section{Code Complexity Metrics}
+\label{sec:complexity_metrics_code}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+\begin{enumerate}[label={[M\arabic*]}, left=\parindent .. 3.8em]
+\item \Hi{Processes}:\label{metric:code:processes} \\
+      the number of process components (services + pipelines) in the architecture.
+\item \Hi{Storages}:\label{metric:code:storages} \\
+      the number of storage components in the architecture.
+\item \Hi{Service Ratio}:\label{metric:code:service_ratio} \\
+      the percentage of services over processes (services + pipelines) in the architecture.
+\item \Hi{Data Density}:\label{metric:code:data_density} \\
+      the percentage of existing over possible data flow connections in the architecture.
+\item \Hi{Control Density}:\label{metric:code:control_density} \\
+      the percentage of existing over possible control flow connections in the architecture.
+\end{enumerate}
+%==============================================================================%

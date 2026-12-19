@@ -1,0 +1,102 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                   CAPTIONS                                   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%------------------------------------------------------------------------------%
+%                                    SHAPES                                    %
+%------------------------------------------------------------------------------%
+
+% #1: color
+\newcommand{\TikzSkewedSquare}[1][black]{%
+  \tikz[baseline] {\draw[xslant=tan(10), transform shape, black, fill={#1}] (0,0) rectangle (1.5ex,1.5ex);}%
+}
+% #1: color
+\newcommand{\TikzSkewedCircle}[1][black]{%
+  \tikz[baseline] {\draw[xslant=tan(10), yshift=0.75ex, anchor=south, transform shape, black, fill={#1}] (0,0) circle (0.75ex);}%
+}
+% #1: color
+\newcommand{\TikzSkewedHexagon}[1][black]{%
+  \tikz[baseline] {\node[xslant=tan(10), yshift=0.75ex, regular polygon, regular polygon sides=6, shape border rotate=0, draw=black, fill={#1}, scale=0.8] (hex) {}}%
+}
+
+  % \tikz[baseline=(char.base)] {\node[thick, scale=0.8, shape=circle, draw={black}, text={white}, fill={#1}, inner sep=2pt] (char) {#2};}%
+  % \tikz[baseline=(char.base)] {\node[xslant=tan(10), yshift=0.75ex, transform shape, thick, scale=0.8, shape=circle, draw={black}, text={white}, fill={#1}, inner sep=2pt] (char) {#2};}%
+
+\newlength{\Labelwidth}
+\setlength{\Labelwidth}{1.2em}
+
+% #1: color, #2: text
+\newcommand{\TikzCircled}[2][black]{%
+  \tikz[baseline=(baseline=-0.15ex)]
+    \node[
+      circle,
+      fill=#1,
+      text=white,
+      minimum size=.95\baselineskip,
+      inner sep=0pt,
+      font=\bfseries\scriptsize
+    ] (char) {\makebox[\Labelwidth][c]{#2}};%
+}
+% #1: color, #2: text
+\newcommand{\TikzSkewedCircled}[2][black]{%
+  \tikz[baseline=(baseline=-0.15ex)]
+  \node[
+    circle,
+    fill=#1,
+    text=white,
+    minimum size=.95\baselineskip,
+    inner sep=0pt,
+    font=\bfseries\scriptsize
+  ] (char) {\makebox[\Labelwidth][c]{\itshape #2}};%
+}
+
+%------------------------------------------------------------------------------%
+%                                SHAPES + COLORS                               %
+%------------------------------------------------------------------------------%
+
+% #1: color, #2: color, #3: colored text
+\newcommand{\LegendColoredSquare}[3]{%
+  \textcolor{#1}{#3}~\TikzSkewedSquare[#2]%
+}
+% #1: color, #2: color, #3: colored text
+\newcommand{\LegendColoredCircle}[3]{%
+  \textcolor{#1}{#3}~\TikzSkewedCircle[#2]%
+}
+% #1: color, #2: color, #3: colored text
+\newcommand{\LegendColoredHexagon}[3]{%
+  \textcolor{#1}{#3}~\TikzSkewedHexagon[#2]%
+}
+
+%------------------------------------------------------------------------------%
+%                               SEMANTIC LEGENDS                               %
+%------------------------------------------------------------------------------%
+
+\newcommand{\Order}[1]{%
+  \tikz[baseline=(char.south)]{%
+    \node[draw, inner sep=1pt, fill=black, text=white, minimum size=0.7em,
+          outer sep=0pt, anchor=base] (char) {\bfseries\scriptsize #1};%
+  }}
+
+% #1: color, #2: text, #3: legend
+\newcommand{\LegendColoredComponent}[2]{%
+  #2~\TikzSkewedSquare[drawio-#1]%
+}
+% #1: color, #2: text, #3: legend
+\newcommand{\LegendColoredLabel}[3]{%
+  \textcolor{drawio-#1}{#2}~\Circled[inner color={white}, outer color={drawio-#1}, fill color={drawio-#1}]{\textbf{\texttt{#3}}}%
+}
+% #1: color, #2: text, #3: legend
+\newcommand{\LegendColoredLayer}[2]{%
+  #2~\TikzSkewedHexagon[drawio-#1]%
+}
+
+% #1: number, #2: text
+\newcommand{\LegendService}[2]{%
+  \LegendColoredLabel{violet}{#2}{#1}%
+}
+\newcommand{\LegendPipeline}[2]{%
+  \LegendColoredLabel{moss}{#2}{#1}%
+}
+\newcommand{\LegendDataStore}[2]{%
+  \LegendColoredLabel{magenta}{#2}{#1}%
+}

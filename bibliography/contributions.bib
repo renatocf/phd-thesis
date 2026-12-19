@@ -1,0 +1,404 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%% INSERINDO COMENTÁRIOS EM ARQUIVOS .bib %%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% 1. Como em outros arquivos LaTeX, comentários são iniciados por "%" e,
+%    portanto, é preciso usar "\%" para imprimir o caractere "%". Esquecer
+%    disso pode gerar erros difíceis de encontrar!
+%
+% 2. Não é possível inserir comentários dentro de uma entrada, apenas fora.
+%
+% 3. Não é possível incluir o caractere arroba em um comentário.
+%
+% 4. Se quiser desabilitar temporariamente um campo ("comentar" o campo),
+%    troque seu nome para algum nome inválido, como "author-disable".
+%    Se quiser fazer alguma observação permanente dentro de uma entrada,
+%    você também pode usar algum nome de campo inválido, como "lembrete",
+%    ou usar o campo "annotation", que normalmente é ignorado.
+%
+% 5. Se quiser desabilitar temporariamente uma entrada inteira ("comentar" a
+%    entrada), não basta colocar "%" nas linhas correspondentes por causa do
+%    caractere arroba; também é preciso remover a arroba.
+%
+% 6. Na verdade, as regras não são bem essas, mas segui-las é uma boa ideia:
+%    https://tex.stackexchange.com/a/262282
+%
+% Por exemplo, esta entrada está comentada, ou seja, não tem efeito: se
+% houvesse uma referência a ela no texto, a referência ficaria inválida.
+% Observe que, para isso, o caractere arroba antes de "book" foi apagado!
+%
+%book{JW07,
+% author    = {Richard A. Johnson and Dean W. Wichern},
+% title     = {Applied Multivariate Statistical Analysis},
+% publisher = {Pearson Prentice Hall},
+% edition   = 6,
+% year      = {2007},
+% isbn      = {978-0131877153},
+% location  = {Upper Saddle River NJ},
+%}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% O CAMPO "MONTH" %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% biblatex prefere o uso do campo "date" para definir ano, mês etc. No
+% entanto, se você quiser garantir compatibilidade tanto com biblatex
+% quanto com bibtex, use os campos "year" e "month". Ambos reconhecem
+% diversos formatos para o campo "month", mas apenas um funciona
+% corretamente com os dois: o nome do mês em inglês, abreviado com três
+% letras minúsculas e sem chaves, ou seja:
+%
+% ...
+% title  = {Some title},
+% author = {Somebody},
+% year   = {2011},
+% month  = oct,
+% ...
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                             PREVIEW                                              %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                           CONTRIBUTIONS                                          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==================================================================================================%
+%                                             EXPECTED                                             %
+%==================================================================================================%
+
+@unpublished{Ferreira:2026:PhD:SLR+Taxonomy,
+    title = {{Complexity on ML-Enabled Systems: A Systematic Literature Review and Taxonomy}},
+    author = {Renato Cordeiro Ferreira and Aditya Dhinavahi and Damian Tamburri and Alfredo Goldman},
+    institution = {Jheronimus Academy of Data Science},
+    year = {2026},
+    note = {},
+    language = {English},
+}
+
+@unpublished{Ferreira:2026:PhD:Metrics+Survey+FocusGroup,
+    title = {{MLOps Complexity Metrics: Practitioner's View with a Mixed-Method Approach}},
+    author = {Renato Cordeiro Ferreira and Aditya Dhinavahi and Indika Kumara and Damian Tamburri and Alfredo Goldman},
+    institution = {Jheronimus Academy of Data Science},
+    year = {2026},
+    note = {},
+    language = {English},
+}
+
+@unpublished{Ferreira:2026:PhD:LongitudinalCaseStudy,
+    title = {{Measuring the Complexity of ML-Enabled Systems: A Longitudinal Case Study over Ocean Guard}},
+    author = {Renato Cordeiro Ferreira and Aditya Dhinavahi and Damian Tamburri and Willem-Jan van den Heuvel and Damian Tamburri and Alfredo Goldman},
+    institution = {Jheronimus Academy of Data Science},
+    year = {2026},
+    note = {},
+    language = {English},
+}
+
+%==================================================================================================%
+%                                           UNDER REVIEW                                           %
+%==================================================================================================%
+
+@article{Scaramuzza:2025:SafeGuard:ZKMLOps,
+    title = {{"Show Me You Comply... Without Showing Me Anything": Zero-Knowledge Software Auditing for AI-Enabled Systems}},
+    year = {2025},
+    journal = {ArXiv preprint arXiv:2510.26576},
+    author = {Scaramuzza, Filippo and Ferreira, Renato Cordeiro and Suller, Tomaz Maia and Quattrocchi, Giovanni and Tamburri, Damian Andrew and Heuvel, Willem-Jan van den},
+    month = {10},
+    pages = {1--22},
+    arxivId = {2510.26576},
+    language = {English},
+}
+
+%==================================================================================================%
+%                                               2026                                               %
+%==================================================================================================%
+
+@inproceedings{Ferreira:2026:OG:ReusabilityMLOps,
+    title = {{Reusability in MLOps: Leveraging Ports and Adapters to Build an ML-Enabled System for the Maritime Domain}},
+    year = {2026},
+    booktitle = {2026 IEEE 23rd International Conference on Software Architecture Companion (ICSA-C)},
+    author = {Ferreira, Renato Cordeiro and Dhinavahi, Aditya and Trapmann, Rowanne and Heuvel, Willem-Jan van den},
+    month = {6},
+    pages = {61--62},
+    publisher = {IEEE},
+    url = {http://arxiv.org/abs/2512.08657},
+    doi = {10.1109/ICSA-C68850.2026.00018},
+    arxivId = {2512.08657},
+    language = {English},
+}
+
+@incollection{Kumara:2026:JADS:MLOpsReferenceArchitecture,
+    title = {{MLOps in Practice: Requirements and a Reference Architecture from Industry}},
+    year = {2026},
+    booktitle = {Software Architecture: 19th European Conference, ECSA 2025, Limassol, Cyprus, September 15–19, 2025, Proceedings},
+    author = {Kumara, Indika and Arts, Rowan and Ferreira, Renato Cordeiro and Di Nucci, Dario and Kazman, Rick and Tamburri, Damian Andrew and van den Heuvel, Willem-Jan},
+    editor = {Andrikopoulos, Vasilios and Pautasso, Cesare and Ali, Nour and Soldani, Jacopo and {Xu Xiwei}},
+    chapter = {2},
+    month = {9},
+    pages = {20--37},
+    volume = {15929},
+    publisher = {Springer Nature Switzerland},
+    url = {https://link.springer.com/10.1007/978-3-032-02138-0_2},
+    address = {Cham, CH},
+    doi = {10.1007/978-3-032-02138-0{\_}2},
+    language = {English},
+}
+
+@article{Pereira:2026:SystematicReviewAVS2STranslaltionModels,
+    title = {{A Systematic Review on Audio-Visual Speech-To-Speech Translation Models}},
+    year = {2026},
+    journal = {SBC Reviews on Computer Science},
+    author = {Pereira, Alexandre de Godoy and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    number = {1},
+    month = {8},
+    pages = {40--54},
+    volume = {5},
+    url = {https://journals-sol.sbc.org.br/index.php/reviews/article/view/6237},
+    doi = {10.5753/reviews.2026.6237},
+    issn = {2966-3938},
+    language = {English}
+}
+
+%==================================================================================================%
+%                                               2025                                               %
+%==================================================================================================%
+
+@incollection{Ferreira:2025:OG:MLOpsWithMicroservices,
+    title = {{MLOps with Microservices: A Case Study on the Maritime Domain}},
+    year = {2025},
+    booktitle = {Service-Oriented Computing: 19th Symposium and Summer School, SummerSOC 2025, Crete, Greece, June 16–21, 2025, Revised Selected Papers},
+    author = {Ferreira, Renato Cordeiro and Trapmann, Rowanne and van den Heuvel, Willem-Jan},
+    chapter = {1},
+    month = {10},
+    pages = {3--15},
+    volume = {2602},
+    publisher = {Springer Nature Switzerland},
+    url = {https://link.springer.com/10.1007/978-3-032-07313-6_1},
+    organization = {Jheronimus Academy of Data Science},
+    address = {Cham, CH},
+    isbn = {978-3-032-07313-6},
+    doi = {10.1007/978-3-032-07313-6{\_}1},
+    issn = {1865-0929},
+    arxivId = {2506.06202},
+    language = {English},
+}
+
+@inproceedings{Ferreira:2025:PhD:MetricsOrientedArchitecturalModel,
+    title = {{A Metrics-Oriented Architectural Model to Characterize Complexity on Machine Learning-Enabled Systems}},
+    year = {2025},
+    booktitle = {2025 IEEE/ACM 4th International Conference on AI Engineering – Software Engineering for AI (CAIN)},
+    author = {Ferreira, Renato Cordeiro},
+    month = {4},
+    pages = {256--260},
+    publisher = {IEEE},
+    url = {https://ieeexplore.ieee.org/document/11030056/},
+    address = {New York, NY, USA},
+    isbn = {979-8-3315-0219-5},
+    doi = {10.1109/CAIN66642.2025.00041},
+    language = {English},
+}
+
+@incollection{Lawand:2025:SPIRA:MakingPipelineProductionReady,
+    title = {{Making a Pipeline Production-Ready: Challenges and Lessons Learned in the Healthcare Domain}},
+    year = {2025},
+    booktitle = {Software Architecture: ECSA 2025 Tracks and Workshops},
+    author = {Lawand, Daniel Angelo Esteves and Lam, Lucas Quaresma Medina and Bolgheroni, Roberto Oliveira and Ferreira, Renato Cordeiro and Goldman, Alfredo and Finger, Marcelo},
+    editor = {Bianculli, Domenico},
+    chapter = {30},
+    month = {7},
+    pages = {1--9},
+    volume = {15982},
+    publisher = {Springer Nature Switzerland},
+    url = {http://arxiv.org/abs/2506.06946},
+    organization = {University of S{\~{a}}o Paulo},
+    address = {Cham, CH},
+    isbn = {978-3-032-04403-7},
+    doi = {10.1007/978-3-032-04403-7{\_}30},
+    issn = {1611-3349},
+    arxivId = {2506.06946},
+    language = {English},
+}
+
+@article{Shimaoka:2025:IPT:CRISPDM+XP,
+    title = {{Integrating CRISP-DM and eXtreme Programming in Agile Data Science Projects}},
+    year = {2025},
+    journal = {European Journal of Electrical Engineering and Computer Science},
+    author = {Shimaoka, Andre Massahiro and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    number = {4},
+    month = {7},
+    pages = {1--7},
+    volume = {9},
+    url = {http://arxiv.org/abs/2505.21603 https://mail.ejece.org/index.php/ejece/article/view/739},
+    doi = {ejece.2025.9.4.739},
+    arxivId = {2505.21603},
+    language = {English},
+}
+
+@incollection{Huang:2025:Comfortage:EarlyDetectionPreventionDementia,
+    title = {{Early Detection and Prevention of Dementia: An AI-Driven Multimodal Approach}},
+    year = {2025},
+    booktitle = {Artificial Intelligence Applications and Innovations. AIAI 2025 IFIP WG 12.5 International Workshops: MHDW 2025, AI4GD 2025, and SilverTech 2025, Limassol, Cyprus, June 26–29, 2025, Proceedings, Part II},
+    author = {Huang, Andy and Manias, George and Ferreira, Renato Cordeiro and Sangiovanni, Mirella and Borovits, Nemania and Tamburri, Damian A. and Ntanasi, Eva and Scarmeas, Nikolaos and van den Heuvel, Willem-Jan},
+    editor = {Papaleonidas, Antonios and Pimenidis, Elias and Papadopoulos, Harris and Chochliouros, Ioannis},
+    chapter = {16},
+    month = {6},
+    pages = {199--212},
+    volume = {754},
+    publisher = {Springer Nature Switzerland},
+    url = {https://link.springer.com/chapter/10.1007/978-3-031-97313-0_16 https://link.springer.com/book/10.1007/978-3-031-97313-0},
+    address = {Cham, CH},
+    isbn = {978-3-031-97313-0},
+    doi = {10.1007/978-3-031-97313-0{\_}16},
+    issn = {1868-422X},
+    language = {English},
+}
+
+@inproceedings{Dias:2025:IME:FunctionalVSObjectOriented,
+    title = {{Functional vs. Object-Oriented: Comparing How Programming Paradigms Affect the Architectural Characteristics of Systems}},
+    year = {2025},
+    booktitle = {Anais do XXIV Simp{\'{o}}sio Brasileiro de Qualidade de Software (SBQS 2025)},
+    author = {Dias, Briza Mel and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {11},
+    pages = {584--594},
+    publisher = {Sociedade Brasileira de Computa{\c{c}}{\~{a}}o - SBC},
+    url = {https://sol.sbc.org.br/index.php/sbqs/article/view/39051},
+    doi = {10.5753/sbqs.2025.15170},
+    arxivId = {2508.00244},
+    language = {English},
+}
+
+@incollection{Kojo:2025:IME:ExploringMicroFrontends,
+    title = {{Exploring Micro Frontends: A Case Study Application in E-Commerce}},
+    year = {2025},
+    booktitle = {Software Architecture: ECSA 2025 Tracks and Workshops},
+    author = {Kojo, Ricardo Hideki Hangai and Real, Luiz Fernando Corte and Ferreira, Renato Cordeiro and Rosa, Thatiane de Oliveira and Goldman, Alfredo},
+    editor = {Bianculli, Domenico},
+    chapter = {17},
+    month = {7},
+    pages = {1--15},
+    volume = {15982},
+    publisher = {Springer Nature Switzerland},
+    url = {http://arxiv.org/abs/2506.21297},
+    address = {Cham, CH},
+    isbn = {978-3-032-04403-7},
+    doi = {10.1007/978-3-032-04403-7{\_}17},
+    issn = {1611-3349},
+    arxivId = {2506.21297},
+    language = {English},
+}
+
+%==================================================================================================%
+%                                               2024                                               %
+%==================================================================================================%
+
+@article{Shimaoka:2024:IPT:CRISPDM-SLR,
+    title = {{The Evolution of CRISP-DM for Data Science: Methods, Processes and Frameworks}},
+    year = {2024},
+    journal = {SBC Reviews on Computer Science},
+    author = {Shimaoka, André Massahiro and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    number = {1},
+    month = {10},
+    pages = {28--43},
+    volume = {4},
+    publisher = {SBC – Sociedade Brasileira de Computa{\c{c}}{\~{a}}o},
+    url = {https://journals-sol.sbc.org.br/index.php/reviews/article/view/3757},
+    doi = {10.5753/reviews.2024.3757},
+    issn = {2966-3938},
+    language = {English},
+}
+
+@incollection{Ferreira:2024:LabXP:AgileDataScience,
+    title = {{Being Agile in a Data Science Project}},
+    year = {2024},
+    booktitle = {Agile Processes in Software Engineering and Extreme Programming – Workshops: XP 2022 Workshops, Copenhagen, Denmark, June 13–17, 2022, and XP 2023 Workshops, Amsterdam, The Netherlands, June 13–16, 2023, Revised Selected Papers},
+    author = {Ferreira, Renato Cordeiro and Alves, Isaque and Alves, Samara and Goldman, Alfredo},
+    editor = {Kruchten, Philippe and Gregory, Peggy},
+    chapter = {6},
+    number = {},
+    month = {12},
+    pages = {51--59},
+    volume = {489},
+    publisher = {Springer Nature Switzerland},
+    url = {https://link.springer.com/chapter/10.1007/978-3-031-48550-3_6 https://link.springer.com/book/10.1007/978-3-031-48550-3},
+    address = {Cham, CH},
+    isbn = {978-3-031-48550-3},
+    doi = {10.1007/978-3-031-48550-3{\_}6},
+    issn = {1865-1356},
+    keywords = {Agile, Data Science, Extreme Programming, Kanban, Machine Learning, Scrum, Software Engineering, XP Lab},
+    language = {English},
+}
+
+@inproceedings{Ferreira:2024:CodeLab:Hackathons,
+    title = {{The Journey of CodeLab: How University Hackathons Built a Community of Engaged Students}},
+    year = {2024},
+    booktitle = {Proceedings of the 8th International Conference on Game Jams, Hackathons and Game Creation Events},
+    author = {Ferreira, Renato Cordeiro and Miranda, Renata Santos and Goldman, Alfredo},
+    number = {2024},
+    month = {10},
+    pages = {72--75},
+    publisher = {ACM},
+    url = {https://dl.acm.org/doi/10.1145/3697789.3697794},
+    address = {New York, NY, USA},
+    isbn = {9798400717796},
+    doi = {10.1145/3697789.3697794},
+    language = {English},
+}
+
+%==================================================================================================%
+%                                               2022                                               %
+%==================================================================================================%
+
+@inproceedings{Ferreira:2022:SPIRA:BuildingIntelligenSystem,
+    title = {{SPIRA: Building an Intelligent System for Respiratory Insufficiency Detection}},
+    year = {2022},
+    booktitle = {Anais do II Workshop Brasileiro de Engenharia de Software Inteligente (ISE 2022)},
+    author = {Ferreira, Renato Cordeiro and Gomes, Dayanne and Tamae, Vitor and Wernke, Francisco and Goldman, Alfredo},
+    month = {10},
+    pages = {19--22},
+    volume = {1},
+    publisher = {Sociedade Brasileira de Computa{\c{c}}{\~{a}}o},
+    url = {https://sol.sbc.org.br/index.php/ise/article/view/22530},
+    address = {Porto Alegre, RS, Brasil},
+    doi = {10.5753/ise.2022.227048},
+    arxivId = {arXiv:2507.04548},
+    keywords = {Intelligent Systems Architecture, Respiratory Insufficiency},
+    language = {English},
+}
+
+@inproceedings{Durelli:2022:LabXP:TeachingGoodProgrammingPractices,
+    title = {{Using Real Code to Teach Good Programming Practices}},
+    year = {2022},
+    booktitle = {Proceedings of the XXI Brazilian Symposium on Software Quality},
+    author = {Durelli, Rafael Serapilha and Cordeiro, Renato and Goldman, Alfredo},
+    month = {11},
+    pages = {1--9},
+    publisher = {ACM},
+    url = {https://dl.acm.org/doi/10.1145/3571473.3571504},
+    address = {New York, NY, USA},
+    isbn = {9781450399999},
+    doi = {10.1145/3571473.3571504},
+    language = {English},
+}
+
+@inproceedings{Aluisio:2022:SPIRA:TheSPIRAProject,
+    title = {{Detecting Respiratory Insufficiency via Voice Analysis: The SPIRA Project}},
+    year = {2022},
+    booktitle = {ICLR 2022 – 10th International Conference on Learning Representations},
+    author = {Alu{\'{i}}sio, Sandra Maria and Camargo Neto Augusto C{\'{e}}sar de Casanova, Edresson and Svartman, Flaviane Romani Fernandes and Ferreira, Renato Cordeiro and Finger, Marcelo and Goldman, Alfredo and Leyton Pedro Levin, Anna Sara and Gauy, Marcelo Matheus and Martins Marcus Queiroz, Marcelo Gomes de and Medeiros, Beatriz Raposo de and {others}},
+    number = {2022}
+}
+
+%==================================================================================================%
+%                                               2021                                               %
+%==================================================================================================%
+
+@article{Finger:2021:SPIRA:TheSPIRAProject,
+    title = {{Detecting Respiratory Insufficiency by Voice Analysis: The SPIRA Project}},
+    year = {2021},
+    journal = {Acoustic Communication: An Interdisciplinary Approach},
+    author = {Finger, Marcelo and Alu{\'{i}}sio, Sandra Maria and Spazzapan, Evelyn Alves and Berti, Larissa Cristina and Camargo Neto, Augusto César de and Candido Junior, Arnaldo and Casanova, Edresson and Svartman, Flaviane Romani Fernandes and Ferreira, Renato Cordeiro and Fernandes Jr, Ricardo},
+    pages = {164--180},
+    publisher = {USP – University of S{\~{a}}o Paulo},
+    language = {English},
+}

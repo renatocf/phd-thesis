@@ -1,0 +1,125 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{Conclusion}
+\label{chap:conclusion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\epigrafe{%
+Simplicity does not precede complexity, but follows it.
+}{Alan Perlis, \Quote{\citetitle{Perlis:1982:EpigramsOnProgramming}}%
+~\cite{Perlis:1982:EpigramsOnProgramming}}
+
+% What was the goal of this thesis?
+The goal of this research was to \Hi{characterizes the complexity of MLES},
+allowing developers to choose \emph{which kind} of complexity to add to
+their MLES.
+
+%.What were the main scientific contributions of this thesis?
+This research had three main scientific contributions.
+%------------------------------------------------------------------------------%
+\begin{enumerate}[label={S\arabic*.}, left=\parindent]
+  \item The definition of a set of $15$~\emph{MLOps Complexity Metrics},
+        which were tested in an industrial case study and assessed by industry
+        professionals.
+  \item The extension and validation of an \emph{MLOps Reference Architecture},
+        which was used as the foundation for measuring the metrics.
+  \item The systematic mapping of a taxonomy of \emph{Dimensions of Complexity
+        of MLES}, which was used to inspire and justify the metrics. 
+\end{enumerate}
+%------------------------------------------------------------------------------%
+
+%.What were the main technical contributions of this thesis?
+Furthermore, this research led to two main technical contributions.
+%------------------------------------------------------------------------------%
+\begin{enumerate}[label={T\arabic*.}, left=\parindent]
+  \item The case study of the \OG MLES, which included documenting
+        its architecture via to the \emph{MLOps Reference Architecture}
+        and assessing the evolution of its complexity via the
+        \emph{MLOps Complexity Metrics}.
+  \item The patterns and practices for reusability in MLES, which included
+        sharing challenges and lessons learned with industry practitioners.
+\end{enumerate}
+%------------------------------------------------------------------------------%
+
+% What was the overall impact of the PhD?
+During this PhD, \Hi{17 papers} were published, including four papers directly
+related to this research (primary) and six other papers linked to SE4AI (secondary).
+These results were possible thanks to the research projects and \Hi{30 supervisions}
+partaken during the period.
+
+Considering the \emph{MLOps Complexity Metrics}, the validation showed that
+industry professionals had a \emph{high level of acceptance} and a
+\emph{good level of understanding} about them  --- meaning that,
+in general, there was a positive outcome regarding their applicability.
+All metrics were perceived as \emph{potentially adoptable}, even though
+some metrics were considered exceptionally \emph{hard to use}.
+
+In \cref{chap:qualitative_validation}, P4 provided an interesting insight
+about the possible impact of the \emph{MLOps Complexity Metrics} on developers:
+even if the \emph{definition of specific metrics} is not useful for them,
+\emph{the general idea of complexity metrics} might be.
+%------------------------------------------------------------------------%
+% 93: [TQ2][positive][metrics][Filippo]
+\begin{quote}\small
+  \Quote{
+    explaining the thing about the data and the code and the models that like,
+    of course, were things that I knew, but I never really thought about like,
+    okay, so these can actually be, you know, a good way of like measuring
+    things. \Hi{I don't know if I would exactly still like use the metrics
+    themselves.}
+  }
+  
+  \Quote{
+    \Hi{But I would, I would definitely like think about the three dimensions
+    at least, and like the code, the data, and the and the model}, and then
+    you know, okay, so how much model do we have? How much data do we have?
+    How much code do we have? \Hi{Are they like growing exponentially, like
+    without control, or like are we actually aware of what's going on?}
+  }
+\end{quote}
+%------------------------------------------------------------------------%
+
+% The validation with industry professionals showed that most practitioners
+% consider such metrics useful, though they see challenges in putting them into
+% practice. However, many noticed how the understanding of these attributes of
+% complexity could have an impact on their decision-making.
+
+\section*{Future Work}
+\label{sec:future_work}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Future work may continue the investigation of the \emph{MLOps Complexity Metrics},
+following the results of the current research. The key takeaways from
+\cref{chap:discussion} include:
+%------------------------------------------------------------------------------%
+\begin{enumerate}
+  \item to refine the definition of the current metrics,
+       incorporating the feedback received in the validation step of
+       \cref{chap:quantitative_validation,chap:qualitative_validation},
+  \item to create new metrics within the current dimensions of
+        complexity considered in the research (data, model, code),
+  \item to extend the metrics to new dimensions of complexity,
+  \item to further benchmark the use of the metrics with
+        other production systems, and
+  \item to further validate the metrics with more industry professionals,
+        enabling an iterative cycle of improvements.
+\end{enumerate}
+%------------------------------------------------------------------------------%
+
+In particular, \emph{infrastructure} and \emph{teamwork} showed up as
+elements of complexity during all the research but were out of scope
+for this thesis. They have great potential for becoming their own
+research topics.
+
+Furthermore, the study of \emph{MLOps Complexity Metrics} may be transposed
+to other types of AI-Enabled Systems, including ones that use Reinforcement
+Learning (RL) and Large Language Models (LLMs). Variants of MLOps have been
+described for these types of systems, namely RLOps and LLMOps, which could
+lead to research to define analogous \emph{RLOps Complexity Metrics} or
+\emph{LLMOps Complexity Metrics}.
+
+Finally, \cref{chap:introduction} described planned publications whose
+content has been included in this thesis. Finishing them is a goal of
+the author for the near future.

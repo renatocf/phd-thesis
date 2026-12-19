@@ -1,0 +1,46 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                   ALIASES                                    %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\profa}{Prof\kern.02em.\kern-.07emª\kern.07em}
+\newcommand{\dra}{Dr\kern-.04em.\kern-.11emª\kern.07em}
+
+\newcommand{\Quote}[1]{\textit{``#1''}}
+\newcommand{\Emph}[1]{\textbf{\emph{#1}}}
+\newcommand{\Hi}[1]{\textbf{#1}}
+
+% Translation
+\newcommand{\EnToBr}[1]{\textit{\textbr{#1}}}
+\newcommand{\BrToEn}[1]{\textit{\texten{#1}}}
+
+% Taxonomy
+\newcommand{\Code}[1]{\texttt{#1}}
+
+% Abbreviations
+\newcommand{\SPIRA}{SPIRA\xspace}
+\newcommand{\MARITD}{MARIT-D\xspace}
+\newcommand{\NEPTARGOS}{NEPTARGOS\xspace}
+\newcommand{\SAFEGUARD}{SAFEGUARD\xspace}
+\newcommand{\COMFORTAGE}{COMFORTage\xspace}
+
+\newcommand{\CodeLab}{CodeLab\xspace}
+\newcommand{\OG}{\textsc{Ocean Guard}\xspace}
+
+% Architecture
+\newcommand{\Requirements}[1]{\textit{#1}\xspace}
+\newcommand{\Actor}[1]{\textsc{#1}\xspace}
+\newcommand{\Team}[1]{\textit{#1}\xspace}
+\newcommand{\Metric}[1]{\emph{#1}\xspace}
+
+% Years
+\newcommand{\Year}[1]{%
+\Circled[inner color={white}, outer color={drawio-black}, fill color={drawio-black}]{#1}
+}
+
+% Deploy
+\newcommand{\Deploy}[2]{%
+  \pgfkeys{/csteps/inner xsep=8pt, /csteps/inner ysep=8pt}%
+  \textcolor{#1}{#2}\,\CircledTop[inner color={white}, outer color={#1}, fill color={#1}]{}%
+}
+\newcommand{\BlueDeploy}{\Deploy{RoyalBlue}{blue}\xspace}
+\newcommand{\GreenDeploy}{\Deploy{ForestGreen}{green}\xspace}

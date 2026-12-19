@@ -1,0 +1,67 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                    FLOATS                                    %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+%                                    DIAGRAM                                   %
+%==============================================================================%
+
+\DeclareFloatingEnvironment[
+  name=Diagram,
+  listname={List of Diagrams},
+  fileext=lotd, % Optional: file extension for the list
+  placement=htbp
+]{diagram}
+
+% Define the label format for cleveref
+% #1 is the counter, #2/#3 are the start/end of the link
+\crefformat{diagram}{#2diagram~#1#3}
+\Crefformat{diagram}{#2Diagram~#1#3}
+\crefmultiformat{diagram}{#2diagram~#1#3}{ and~#2#1#3}{, #2#1#3}{ and~#2#1#3}
+\Crefmultiformat{diagram}{#2Diagram~#1#3}{ and~#2#1#3}{, #2#1#3}{ and~#2#1#3}
+% #1/#2 are the 1st/2nd counters,
+% #3/#4 and #5/#6 are the start/end of the respective links
+\crefrangeformat{diagram}{#3diagrams #1#4--#5#2#6}
+\Crefrangeformat{diagram}{#3Diagrams #1#4--#5#2#6}
+
+% #1 is the counter, #2/#3 are the start/end of the link
+\crefformat{subdiagram}{#2diagram~#1#3}
+\Crefformat{subdiagram}{#2Diagram~#1#3}
+\crefmultiformat{subdiagram}{#2diagram~#1#3}{ and~#2#1#3}{, #2#1#3}{ and~#2#1#3}
+\Crefmultiformat{subdiagram}{#2Diagram~#1#3}{ and~#2#1#3}{, #2#1#3}{ and~#2#1#3}
+% #1/#2 are the 1st/2nd counters,
+% #3/#4 and #5/#6 are the start/end of the respective links
+\crefrangeformat{subdiagram}{#3diagrams #1#4--#5#2#6}
+\Crefrangeformat{subdiagram}{#3Diagrams #1#4--#5#2#6}
+
+%==============================================================================%
+%                                    GRAPHIC                                   %
+%==============================================================================%
+
+\DeclareFloatingEnvironment[
+  name=Graphic,
+  listname={List of Graphics},
+  fileext=lotg, % Optional: file extension for the list
+  placement=htbp
+]{graphic}
+
+% Define the label format for cleveref
+% #1 is the counter, #2/#3 are the start/end of the link
+\crefformat{graphic}{#2graphic~#1#3}
+\Crefformat{graphic}{#2Graphic~#1#3}
+\crefmultiformat{graphic}{#2graphic~#1#3}{ and~#2#1#3}{, #2#1#3}{ and~#2#1#3}
+\Crefmultiformat{graphic}{#2Graphic~#1#3}{ and~#2#1#3}{, #2#1#3}{ and~#2#1#3}
+% #1/#2 are the 1st/2nd counters,
+% #3/#4 and #5/#6 are the start/end of the respective links
+\crefrangeformat{graphic}{#3graphics #1#4--#5#2#6}
+\Crefrangeformat{graphic}{#3Graphics #1#4--#5#2#6}
+
+% #1 is the counter, #2/#3 are the start/end of the link
+\crefformat{subgraphic}{#2graphic~#1#3}
+\Crefformat{subgraphic}{#2Graphic~#1#3}
+\crefmultiformat{subgraphic}{#2graphic~#1#3}{ and~#2#1#3}{, #2#1#3}{ and~#2#1#3}
+\Crefmultiformat{subgraphic}{#2Graphic~#1#3}{ and~#2#1#3}{, #2#1#3}{ and~#2#1#3}
+% #1/#2 are the 1st/2nd counters,
+% #3/#4 and #5/#6 are the start/end of the respective links
+\crefrangeformat{subgraphic}{#3graphics #1#4--#5#2#6}
+\Crefrangeformat{subgraphic}{#3Graphics #1#4--#5#2#6}

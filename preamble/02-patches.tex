@@ -1,0 +1,19 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                   PATCHES                                    %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Fix cleveref using `Chapter` rather than  `Appendix`
+\makeatletter
+\AddToHook{cmd/appendix/before}{
+  \crefalias{chapter}{appendix}
+  \crefalias{section}{appendix}
+}
+\makeatother
+
+% Remove double quotes from citetitle inside the text
+\DeclareFieldFormat*{citetitle}{#1}
+
+% Create command to cite all authors
+\newrobustcmd*{\citeallauthors}{%
+  \AtNextCite{\AtEachCitekey{\defcounter{maxnames}{999}}}%
+  \citeauthor}

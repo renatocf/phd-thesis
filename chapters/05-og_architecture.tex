@@ -1,0 +1,353 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{\OG Architecture}
+\label{chap:og_architecture}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+\epigrafe{%
+% The sea is everything. It covers seven tenths of the terrestrial globe.
+% Its breath is pure and healthy. It is an immense desert, where man is never lonely,
+% for he feels life stirring on all sides.
+The sea is only the embodiment of a supernatural and wonderful existence.
+It is nothing but love and emotion; it is the `Living Infinite,'
+as one of your poets has said.
+}{Jules Verne, \Quote{\citetitle{Verne:TwentyThousandLeaguesUnderTheSea:2018}}%
+~\cite{Verne:TwentyThousandLeaguesUnderTheSea:2018}}
+%==============================================================================%
+
+% software architecture reconstruction
+% top-down method (architecture discovery): commits validate vision
+% quasi-manual: tools used 
+
+\emph{Which MLES can be used as a typical case for our longitudinal case study?}
+In 2023, the \MARITD\footnote{\url{https://marit-d.eu}} consortium was formed to create
+an intelligence-led and data-driven approach to combat maritime trafficking.
+The result was \OG, an MLES for anomaly detection in the maritime domain%
+~\cite{Ferreira:2026:OG:ReusabilityMLOps,Ferreira:2025:OG:MLOpsWithMicroservices}.
+% The design of the system follows a microservices architectural style to
+% allow multiple teams to develop in parallel%
+
+\Cref{sec:og_specification} describes the specification of the system,
+including its functional and non-functional requirements.
+\Cref{sec:og_architecture_planned} presents the planned system architecture,
+designed to fulfill these requirements.
+Conversely, \cref{sec:og_architecture_implemented} details the implemented
+architecture, recovered via a process of \emph{software architecture reconstruction}%
+~\cite{Pollet:2007:ProcessOrientedSoftwareReconstructionTaxonomy,
+Guo:1999:SoftwareArchitectureReconstructionMethod}.
+Both are described according
+to the reference architecture presented in \cref{chap:reference_architecture}.
+
+%==============================================================================%
+\begin{PastContribution}
+  \begin{minipage}{0.1\textwidth}
+    \cite{Ferreira:2026:OG:ReusabilityMLOps}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}{0.9\textwidth}
+    \noindent{%
+      \citetitle{Ferreira:2026:OG:ReusabilityMLOps}.
+      \textit{\citeauthor{Ferreira:2026:OG:ReusabilityMLOps}}.
+      \citeyear{Ferreira:2026:OG:ReusabilityMLOps}
+    }
+  \end{minipage}%
+  % \noindent%
+  % \textit{\citeallauthors{Ferreira:2025:PhD:MetricsOrientedArchitecturalModel}}
+\end{PastContribution}
+%==============================================================================%
+
+%==============================================================================%
+\begin{PastContribution}
+  \begin{minipage}{0.1\textwidth}
+    \cite{Ferreira:2025:OG:MLOpsWithMicroservices}%
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}{0.9\textwidth}
+    \noindent{%
+      \citetitle{Ferreira:2025:OG:MLOpsWithMicroservices}.
+      \textit{\citeauthor{Ferreira:2025:OG:MLOpsWithMicroservices}}.
+      \citeyear{Ferreira:2025:OG:MLOpsWithMicroservices}.
+    }
+  \end{minipage}%
+\end{PastContribution}
+%==============================================================================%
+
+\section{System Specification}
+\label{sec:og_specification}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The goal of \OG is to analyze and detect anomalies across multiple types of data,
+unlike other commercially available tools.
+This section describes its specification --- divided into
+\emph{functional} and \emph{non-functional} requirements%
+~\cite{Richards:FundamentalsSoftwareArchitecture:2020} ---
+defined through interviews with the stakeholders of the
+\MARITD project during the inception of \OG.
+
+  \subsection*{Functional Requirements}
+  \label{subsec:functional_requirements}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \Requirements{Functional Requirements} specify the observable
+  behavior that a system should provide~\cite{IEEE-CS:SWEBOK:v4.0a}.
+  There are two actors related to the \OG tool. The following descriptions
+  detail the main functionalities associated with them.
+
+  \Cref{diag:og_mockup} showcases a mockup of \OG, illustrating how its
+  functional requirements map into widgets of a graphical user interface
+  (GUI). During the \MARITD project, a similar mockup was used to present
+  to the stakeholders the progress of the implementation of the features.
+
+  An \Actor{Investigator} is a human user who uses the tool to obtain
+  clues about anomalous behavior at sea. They must be able to:
+  %----------------------------------------------------------------------------%
+  \begin{enumerate}[label={\;I\arabic*.}, left=\parindent .. 3.2em]
+    \item see geolocations (latitude, longitude, timestamp)
+          of marine objects on a map,%
+          \label{fr:i1}
+    \item filter geolocations by area of interest, date and time,%
+          \label{fr:i2}
+    \item discern different types of marine objects
+          (vessels, structures, or unidentified),%
+          \label{fr:i3}
+    \item retrieve geolocations gathered from different data sources,%
+          \label{fr:i4}
+    \item check details (metadata) associated with a given marine object,%
+          \label{fr:i5}
+    \item highlight the trajectory of a marine object,%
+          \label{fr:i6}
+    \item see anomalies identified by the tool in a map,%
+          \label{fr:i7}
+    \item filter anomalies by area of interest, date and time, and%
+          \label{fr:i8}
+    \item inspect why an anomaly was considered so by the tool.%
+          \label{fr:i9}
+  \end{enumerate}
+  %----------------------------------------------------------------------------%
+
+  The \Actor{Anomaly Detector} is a component of the tool responsible for
+  detecting anomalous behavior of marine objects. It must be able to:
+  %----------------------------------------------------------------------------%
+  \begin{enumerate}[label={A\arabic*.}, left=\parindent .. 3.2em]
+    \item detect anomalies related to a marine object,
+          \label{fr:a1}
+    \item list anomalies by area of interest, date and time, and
+          \label{fr:a2}
+    \item explain why an anomaly is considered so.
+          \label{fr:a3}
+  \end{enumerate}
+  %----------------------------------------------------------------------------%
+
+  %----------------------------------------------------------------------------%
+  \begin{diagram}[t]
+    \centering
+    \includegraphics[width=0.88\linewidth]{diagrams/og.pdf}
+    \caption[%
+      \OG~--- Mockup%
+    ]{%
+      \Emph{\OG Mockup}, showing how functional requirements map into widgets
+      of the graphical user interface (GUI).
+      During the \MARITD project, a similar mockup was used to illustrate to
+      the stakeholders the progress of the implementation of features.
+    }
+    \label{diag:og_mockup}
+  \end{diagram}
+  %----------------------------------------------------------------------------%
+
+  \subsection*{Non-Functional Requirements}
+  \label{subsec:non-functional_requirements}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  \Requirements{Non-Functional Requirements} describe non-domain design
+  considerations that influence the structure of a system and are important
+  for its success~\cite{Richards:FundamentalsSoftwareArchitecture:2020}.
+  The following characteristics were proposed for the \OG tool so it
+  could attend its users.
+  % The following descriptions detail the main characteristics the system
+  % should have to attend to its users.
+   
+  \paragraph{Explainability.}\label{nfr:explainability}
+  %----------------------------------------------------------------------------%
+  The \OG tool should be able to explain why it considers a marine object to
+  be anomalous. For algorithm-based anomaly detection, this means clarifying
+  the decisions taken until an anomaly was identified. For AI-based anomaly
+  detection, this means using interpretable models (such as tree-based models)
+  or black-box explainability techniques (such as SHAP or LIME).
+    
+  \paragraph{Compatibility.}\label{nfr:compatibility}
+  %----------------------------------------------------------------------------%
+  The \OG tool should be able to interoperate with other existing tools,
+  extending the \Actor{Investigator}'s current existing capabilities.
+  As such, the tool should follow EU standards that enable quick
+  integration with other ecosystems.
+  
+  \paragraph{Resiliency.}\label{nfr:resiliency}
+  %----------------------------------------------------------------------------%
+  The \OG tool should be able to handle the expected amount of data.
+  This is important because the system may process high-volume and
+  high-velocity data sources, such as those providing tracking data.
+
+  \paragraph{Compliance.}\label{nfr:compliance}
+  %----------------------------------------------------------------------------%
+  The \OG tool should be compliant with the latest \mbox{European} laws,
+  including the General Data Protection Regulation (GDPR) and the Artificial
+  Intelligence Act (AI Act). To make data and model management simpler to
+  comply with different regulations, each stakeholder should have their
+  own installation of \OG.
+
+%==============================================================================%
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=\linewidth]{diagrams/architecture/v1-ssoc.pdf}
+  \caption[%
+    \OG~--- Planned System Architecture
+  ]{%
+    \Emph{Planned System Architecture of \OG}, as submitted for SummerSOC 2025%
+    ~\cite{Ferreira:2025:OG:MLOpsWithMicroservices}.
+    The architecture follows the same notation from
+    \cref{diag:reference_architecture}.
+    Additionally, backgrounds are colored according to the \Emph{teams}
+    responsible for their development during the \MARITD project.
+  }
+  \label{diag:arch:ssoc25}
+\end{diagram}
+%==============================================================================%
+
+\section{Planned Architecture}
+\label{sec:og_architecture_planned}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\Cref{diag:arch:ssoc25} showcases the planned architecture for \OG, designed
+to fulfill the requirements presented in \cref{sec:og_specification}.
+It is described according to the reference architecture presented in
+\cref{chap:reference_architecture}.
+It consists of multiple microservices that help the tool achieve the goal of
+anomaly detection. 
+
+  \subsection*{Data Acquisition}\label{subsec:og_subsystem_data_acquisition}
+  %----------------------------------------------------------------------------%
+  The \OG tool requires comprehensive data acquisition capabilities.
+  First, this subsystem ingests \textcolor{drawio-orange}{raw data}
+  from multiple heterogeneous data sources: \LegendService{1}{Vendors},
+  \LegendService{2}{Sensors}, and \LegendService{3}{Data Crawlers}.
+  The data is stored raw in the \LegendDataStore{B}{Data Lake}.
+  Then, it can be processed by the \LegendPipeline{I}{Data Processor
+  Pipeline} to be stored  as \textcolor{drawio-orange}{processed data}
+  in the \LegendDataStore{B}{Data Lake}.
+
+  \LegendService{1}{Vendors} may also provide \textcolor{drawio-red}{labels}
+  (anomalies), which can be stored in a separate \LegendDataStore{A}{Label Store}.
+  However, the main source of \textcolor{drawio-red}{labels} in the system
+  is the \LegendService{10}{API}, which will provide means for the user
+  to validate the anomalies provided by the tool.
+  
+  \subsection*{Continuous Training}\label{subsec:og_subsystem_continuous_training}
+  %----------------------------------------------------------------------------%
+  The next subsystem in the architecture of the \OG tool is the continuous
+  training.
+  Four components fulfill this purpose:
+    a \LegendPipeline{I}{Synthetic Data Generation Pipeline};
+    a \LegendPipeline{II}{Data Augmentation Pipeline};
+    a \LegendPipeline{III}{Rule-Based Training Pipeline}; and
+    an \LegendPipeline{IV}{ML-Based Training Pipeline}.
+  The creation of these pipelines is an opportunity to introduce two critical
+  model management tools:
+    the \LegendDataStore{F}{Metadata Store} and
+    the \LegendDataStore{G}{Model Registry},
+  which together facilitate model lineage tracking and versioning. 
+
+  \subsection*{Serving}\label{subsec:og_subsystem_serving}
+  %----------------------------------------------------------------------------%
+  The \LegendPipeline{VIII}{Anomaly Detector Pipeline} facilitates large-scale
+  efficient offline processing of predictions, while results are stored in a
+  dedicated \LegendDataStore{H}{Anomaly Store}. Complementing this capability,
+  the \LegendService{8}{Anomaly Detector Service} provides low-latency
+  inference capabilities to support real-time application requirements. 
+
+  \subsection*{Monitoring}\label{subsec:og_subsystem_monitoring}
+  %----------------------------------------------------------------------------%
+  The \OG tool requires a \LegendService{7}{Governance Application} to enable
+  model monitoring and analysis of system usage. This application interfaces
+  with a dedicated \LegendDataStore{I}{Telemetry Store} that will store data
+  about the use of the system while it runs.
+  
+  \subsection*{Development}\label{subsec:og_subsystem_development}
+  %----------------------------------------------------------------------------%
+  Software engineers, data scientists, and ML engineers
+  should access the \OG source code in the centralized
+  \LegendDataStore{C}{Code Repository}. Developers may easily modify the 
+  source code by employing one of the pre-configured tools:
+    \LegendService{4}{Integrated Development Environments (IDEs)}
+    for structured software engineering tasks
+    and \LegendService{5}{Notebooks} for interactive prototyping and analysis.
+  Standardized environments allow quick onboarding in the project and a seamless
+  development experience.
+  % This approach accommodates the diverse workflows and preferences of a
+  % multidisciplinary team.
+  
+  \subsection*{Continuous Delivery}\label{subsec:og_subsystem_continuous_delivery}
+  %----------------------------------------------------------------------------%
+  Following modern software engineering practices, a \LegendPipeline{v}{Continuous
+  Integration (CI) Pipeline} is used to build and test code. Thereafter, dedicated
+  \LegendPipeline{VI}{Continuous Delivery (CD) Pipelines} deploy traditional
+  software-based components, whereas specialized \LegendPipeline{VII}{Continuous
+  Delivery of Machine Learning (CD4ML) Pipelines} do the same for ML-based
+  components. These pipelines interact with a centralized
+  \LegendDataStore{D}{Artifact Registry} that maintains versioned software
+  components, containerized applications and serialized models, ensuring
+  reproducibility and traceability throughout the development cycle.
+
+\section{Implemented Architecture}
+\label{sec:og_architecture_implemented}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\Cref{diag:arch:recovery} presents the implemented system architecture of \OG,
+resulting of $1.5$ years of development effort.
+It is also described according to the reference architecture presented on
+\cref{chap:reference_architecture}. It was created via a process of
+\emph{software architecture reconstruction}%
+~\cite{Pollet:2007:ProcessOrientedSoftwareReconstructionTaxonomy,
+Guo:1999:SoftwareArchitectureReconstructionMethod}, also known as
+\emph{architecture recovery}, based on the analysis of the commits made
+during the development of the project and the available documentation
+produced about the system~\cite{Ferreira:2026:OG:ReusabilityMLOps,
+Ferreira:2025:PhD:MetricsOrientedArchitecturalModel,
+AdityaDhinavahi:2026:JADS:EngD, RowanneTrapmann:2025:JADS:EngD}.
+
+In total, the implemented architecture is composed of $36$ components,
+including $13$ services, $6$ pipelines and $17$ storages.
+In \cref{diag:arch:recovery}, black squares denote the order components
+were created in the project. Thanks to this knowledge, it is possible to
+analyze the architecture of \OG in a longitudinal manner, i.e., through time.
+This will be further explored in \cref{chap:og_metrics} to measure the
+\emph{MLOps Complexity Metrics} over \OG.
+
+%==============================================================================%
+\begin{landscape}
+\begin{diagram}[p]
+  \centering
+  \includegraphics[width=0.95\linewidth]{diagrams/architecture/v3-recovery.pdf}
+  \caption[%
+    \OG~--- Implemented System Architecture
+  ]{%
+    \Emph{Implemented System Architecture of \OG}, after $1.5$ year of
+    development effort. The architecture follows the same notation from
+    \cref{diag:reference_architecture}.
+    % In total, the implemented architecture is composed of $36$ components,
+    % including $13$ services, $6$ pipelines and $17$ storages.
+    Additionally, black squares denote the order in which different
+    components were created throughout the lifecycle of the project.
+    This order was extracted via a process of \emph{software architecture
+    reconstruction} of the system using the commit history of the project%
+    ~\cite{Pollet:2007:ProcessOrientedSoftwareReconstructionTaxonomy,
+    Guo:1999:SoftwareArchitectureReconstructionMethod}.
+  }
+  \label{diag:arch:recovery}
+\end{diagram}
+\end{landscape}
+%==============================================================================%
+
+% To properly study the evolution of \OG, this research has divided its

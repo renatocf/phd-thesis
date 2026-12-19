@@ -1,0 +1,148 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{\OG Metrics}
+\label{chap:og_metrics}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+\epigrafe{%
+Ó mar salgado, quanto do teu sal \\
+São lágrimas de Portugal!
+}{Fernando Pessoa, \Quote{Mar Português}~\cite{Pessoa:Mensagem:1934}}
+%==============================================================================%
+
+\emph{How can we measure the MLOps Complexity Metrics on our longitudinal
+case study?} \OG is an MLES for anomaly detection in the maritime domain.
+After a process of \emph{software architecture reconstruction}
+~\cite{Pollet:2007:ProcessOrientedSoftwareReconstructionTaxonomy,
+Guo:1999:SoftwareArchitectureReconstructionMethod} described in
+\cref{chap:og_architecture}, its implemented architecture offers a
+suitable candidate for attempting to measure the metrics.
+
+\Cref{sec:og_measurement_target} describes the different versions of the
+\OG implemented architecture that will be the target of the measurements.
+Then, \Cref{sec:og_measurement_results} compiles the measurements for the
+different \emph{MLOps Complexity Metrics} over these artifacts.
+
+\section{Measurement Targets}
+\label{sec:og_measurement_target}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Given the characteristics of the \MARITD European project, \OG went through
+a series of field tests --- known as \emph{pilots}\footnote{More information
+about the results of these pilots is available in the \href{https://marit-d.eu/}{%
+\MARITD website}.} --- that drove its incremental releases.
+Trapmann~\cite{RowanneTrapmann:2025:JADS:EngD} and 
+Dhinavahi~\cite{AdityaDhinavahi:2026:JADS:EngD}
+describe this aspect of the project during their EngD final reports, which
+also provide two major deliverables of the system.
+
+During development, \OG had eight versions of its \Hi{data model}
+(\texttt{v0}--\texttt{v7}). This evolution closely matches the
+aforementioned milestones. Furthermore, \Hi{seven versions} can be
+cross-referenced with the codebase (except \texttt{v2}, never
+implemented). Therefore, the data model versioning provides natural
+breakpoints for the longitudinal case study.
+
+The following list describes the seven versions of the \OG architecture,
+labeled \texttt{v0} to \texttt{v7} according to its data model. Each item
+showcases the \emph{services}, \emph{pipelines} and \emph{storages} implemented
+on that version, numbered according to \cref{diag:arch:recovery}.
+% Furthermore, \cref{app:chap:og_metrics_measurement} contains a variant of
+% \cref{diag:arch:recovery} representing the architecture in that version.
+% They are sorted by the order they were created in the project. This order
+% was recovered via a process of \emph{software architecture reconstruction}
+% described in \cref{chap:og_architecture}.
+
+%----------------------------------------------------------------------------%
+\begin{multicols}{2}
+\begin{enumerate}[label={V\arabic*.}, left=\parindent .. 3.2em, start=0]
+  \item \Cref{diag:case_study:og_v0} \\
+        \Order{1} IDE \\
+        \Order{2} Code Repository \\
+        \Order{3} API \\
+        \Order{4} Artifact Registry \\
+        \Order{5} CI Pipeline \\
+        \Order{6} Data Migration Pipeline \\
+        \Order{7} Data Warehouse%
+        \label{arch::v0}
+  \item \Cref{diag:case_study:og_v1} \\
+        \Order{8} Web Application \\
+        \Order{9} Static Data \\
+        \Order{10} Data Loader Pipeline%
+        \label{arch::v1}%
+        \addtocounter{enumi}{1}
+  \item \Cref{diag:case_study:og_v3} \\
+        \emph{No changes in the architecture}%
+        \label{arch::v3}
+  \item \Cref{diag:case_study:og_v4} \\
+        \Order{11} Data Ingestor Service (Source 1) \\
+        \Order{12} Data Lake Raw (Source 1) \\
+        \Order{13} Data Loader (Source 1)%
+        \label{arch::v4}
+  \item \Cref{diag:case_study:og_v5} \\
+        \Order{14} Training Data (OSS) \\
+        \Order{15} Notebook (Model 1) \\
+        \Order{16} Model Registry (Model 1) \\
+        \Order{17} Metadata Store (Model 1) \\
+        \Order{18} Anomaly Detector (Model 1) \\
+        \Order{19} Broker (Topic 1)%
+        \label{arch::v5}
+  \item \Cref{diag:case_study:og_v6} \\
+        \Order{20} Notebook (Model 2) \\
+        \Order{21} Model Registry (Model 2) \\
+        \Order{22} Metadata Store (Model 2) \\
+        \Order{23} Anomaly Detector (Model 2) \\
+        \Order{24} Broker (Topic 2) \\
+        \Order{25} Data Ingestor Service (Source 2) \\
+        \Order{26} Data Lake Raw (Source 2) \\
+        \Order{27} Data Processor (Source 2) \\
+        \Order{28} Data Lake Processed (Source 2.1) \\
+        \Order{29} Data Lake Processed (Source 2.2) \\
+        \Order{30} Data Loader (Source 2.1) \\
+        \Order{31} Data Loader (Source 2.2)%
+        \label{arch::v6}
+  \item \Cref{diag:case_study:og_v7} \\
+        \Order{32} Update Scheduler \\
+        \Order{33} Cache \\
+        \Order{34} Anomaly Reporter \\
+        \Order{35} Broker (Topic 3) \\
+        \Order{36} Data Ingestor Service (Source 3) \\
+        \Order{37} Data Lake Raw (Source 3) \\
+        \Order{38} Data Loader (Source 3)%
+        \label{arch::v7}
+\end{enumerate}
+\end{multicols}
+%----------------------------------------------------------------------------%
+
+\section{Measurement Results}
+\label{sec:og_measurement_results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\Cref{tab:case_study:metrics} shows the measurements of the
+\emph{MLOps Complexity Metrics} collected over the seven versions
+of the \OG MLES architecture. \Cref{app:chap:og_measurements} contains
+a variant of \cref{diag:arch:recovery} representing the architecture
+on that version alongside its measurements.
+
+%==============================================================================%
+\begin{table}[p]
+  \centering
+  \includegraphics[width=0.80\linewidth]{tables/metrics/case_study.pdf}
+  \caption[%
+    \OG Metrics%
+  ]{%
+    \Emph{\OG Metrics.}
+    Each cell contains a measurement of the metric in that line for the version
+    of \OG in that column. Other than \texttt{v0} (the first measurement),
+    cells are 
+      \LegendColoredComponent{moss}{green} if the measurement increased,
+      \LegendColoredComponent{magenta}{red} if it decreased, or
+      \LegendColoredComponent{gray}{gray} if it remained equal
+    in comparison with the previous measurement.
+  }
+  \label{tab:case_study:metrics}
+\end{table}
+%==============================================================================%

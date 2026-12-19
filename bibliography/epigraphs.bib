@@ -1,0 +1,171 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%% INSERINDO COMENTÁRIOS EM ARQUIVOS .bib %%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% 1. Como em outros arquivos LaTeX, comentários são iniciados por "%" e,
+%    portanto, é preciso usar "\%" para imprimir o caractere "%". Esquecer
+%    disso pode gerar erros difíceis de encontrar!
+%
+% 2. Não é possível inserir comentários dentro de uma entrada, apenas fora.
+%
+% 3. Não é possível incluir o caractere arroba em um comentário.
+%
+% 4. Se quiser desabilitar temporariamente um campo ("comentar" o campo),
+%    troque seu nome para algum nome inválido, como "author-disable".
+%    Se quiser fazer alguma observação permanente dentro de uma entrada,
+%    você também pode usar algum nome de campo inválido, como "lembrete",
+%    ou usar o campo "annotation", que normalmente é ignorado.
+%
+% 5. Se quiser desabilitar temporariamente uma entrada inteira ("comentar" a
+%    entrada), não basta colocar "%" nas linhas correspondentes por causa do
+%    caractere arroba; também é preciso remover a arroba.
+%
+% 6. Na verdade, as regras não são bem essas, mas segui-las é uma boa ideia:
+%    https://tex.stackexchange.com/a/262282
+%
+% Por exemplo, esta entrada está comentada, ou seja, não tem efeito: se
+% houvesse uma referência a ela no texto, a referência ficaria inválida.
+% Observe que, para isso, o caractere arroba antes de "book" foi apagado!
+%
+%book{JW07,
+% author    = {Richard A. Johnson and Dean W. Wichern},
+% title     = {Applied Multivariate Statistical Analysis},
+% publisher = {Pearson Prentice Hall},
+% edition   = 6,
+% year      = {2007},
+% isbn      = {978-0131877153},
+% location  = {Upper Saddle River NJ},
+%}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% O CAMPO "MONTH" %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% biblatex prefere o uso do campo "date" para definir ano, mês etc. No
+% entanto, se você quiser garantir compatibilidade tanto com biblatex
+% quanto com bibtex, use os campos "year" e "month". Ambos reconhecem
+% diversos formatos para o campo "month", mas apenas um funciona
+% corretamente com os dois: o nome do mês em inglês, abreviado com três
+% letras minúsculas e sem chaves, ou seja:
+%
+% ...
+% title  = {Some title},
+% author = {Somebody},
+% year   = {2011},
+% month  = oct,
+% ...
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                             EPIGRAFS                                             %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+@misc{Booch:2006:OnDesign,
+    title = {{On Design}},
+    year = {2006},
+    booktitle = {Software Architecture, Software Engineering, and Renaissance Jazz Blog},
+    author = {Booch, Grady},
+    month = {6},
+    url = {https://web.archive.org/web/20141105103823/https://www.ibm.com/developerworks/community/blogs/gradybooch/entry/on_design?lang=en},
+    language = {English}
+}
+@article{Perlis:1982:EpigramsOnProgramming,
+    title = {{Epigrams on Programming}},
+    year = {1982},
+    journal = {ACM SIGPLAN Notices},
+    author = {Perlis, Alan J.},
+    number = {9},
+    month = {1},
+    pages = {7--13},
+    volume = {17},
+    publisher = {ACMPUB27New York, NY, USA},
+    url = {https://dl.acm.org/doi/pdf/10.1145/947955.1083808},
+    doi = {10.1145/947955.1083808;GROUPTOPIC:TOPIC:ACM-PUBTYPE},
+    issn = {15581160},
+    language = {English}
+}
+@article{Turing:1950:ImitationGame,
+    title = {{Computing Machinery and Intelligence}},
+    year = {1950},
+    journal = {Mind},
+    author = {Turing, Alan Mathison},
+    number = {236},
+    month = {10},
+    pages = {433--460},
+    volume = {LIX},
+    url = {https://academic.oup.com/mind/article/LIX/236/433/986238},
+    doi = {10.1093/mind/LIX.236.433},
+    issn = {1460-2113},
+    language = {English}
+}
+@incollection{Kelvin:1883:ElectricalUnitsOfMeasurement,
+    title = {{Electrical Units of Measurement}},
+    year = {1884},
+    booktitle = {The Practical Applications of Electricity},
+    author = {Thomson, William},
+    chapter = {5},
+    pages = {149--174},
+    publisher = {The Institution of Civil Engineers},
+    url = {https://www.google.com/books/edition/Institution_Lecture_to_Students/OpDt4WLPi6wC},
+    address = {London},
+    language = {English}
+}
+@book{Verne:TwentyThousandLeaguesUnderTheSea:2018,
+    title = {{Twenty Thousand Leagues Under the Sea}},
+    year = {2018},
+    author = {Verne, Jules},
+    translator = {Coward, David},
+    edition = {Illustrated},
+    month = {8},
+    pages = {488},
+    publisher = {Penguin Classics},
+    isbn = {9780141394930},
+    keyword = {epigraf},
+}
+@book{Freire:PedagogyOfTheOpressed:2018,
+    title = {{Pedagogy of the Oppressed}},
+    year = {2018},
+    author = {Freire, Paulo and Macedo, Donald},
+    translator = {Ramos, Myra Bergman},
+    edition = {4th},
+    month = {3},
+    pages = {232},
+    publisher = {Bloomsbury Publishing},
+    isbn = {9781501314162},
+    language = {English}
+}
+@book{Dumas:TheThreeMusketeers:2018,
+    title = {{The Three Musketeers}},
+    year = {2018},
+    author = {Dumas, Alexandre},
+    translator = {Ellsworth, Lawrence},
+    edition = {Illustrated},
+    month = {2},
+    pages = {592},
+    publisher = {Pegasus Books},
+    isbn = {9781681776149},
+    language = {English}
+}
+@book{Pessoa:Mensagem:1934,
+    title = {{Mensagem}},
+    year = {1934},
+    author = {Pessoa, Fernando},
+    month = {12},
+    pages = {76},
+    volume = {1},
+    publisher = {Parceria Ant{\'{o}}nio Maria Pereira},
+    address = {Lisboa},
+    isbn = {9781794710177}
+}
+@book{Tolkien:FellowshipOfTheRing:1954,
+    title = {{The Fellowship of the Ring}},
+    series = {{The Lord of the Rings}},
+    year = {1954},
+    author = {Tolkien, John Ronald Reuel},
+    edition = {1st},
+    month = {7},
+    pages = {423},
+    volume = {1},
+    publisher = {George Allen {\&} Unwin},
+    language = {English}
+}

@@ -1,0 +1,38 @@
+\begin{table}
+  \newcolumntype{M}[1]{>{\arraybackslash}m{#1}}
+  \newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+  \centering
+  \begin{tabular}{C{0.6cm}M{2.5cm}M{10.5cm}}
+    %------------------------------------------------------------------------%
+    \hline\noalign{\vskip 5pt}%
+    %------------------------------------------------------------------------%
+    S1\label{snowb:1} &
+    \raggedright \Hi{title} & 
+    if the paper is related to MLES or SE4AI \\
+    %------------------------------------------------------------------------%
+    \noalign{\vskip 10pt}
+    %------------------------------------------------------------------------%
+    S2\label{snowb:2} & 
+    \raggedright \Hi{publication venue} &
+    if the paper was published in a venue related to SE4AI, SWE, 
+    Data Science or Data Engineering \\
+    %------------------------------------------------------------------------%
+    \noalign{\vskip 10pt}
+    %------------------------------------------------------------------------%
+    S3\label{snowb:3} & 
+    \raggedright \Hi{authors} &
+    if the paper has authors who published relevant papers related
+    to the subject of SE4AI, MLOps or MLES \\
+    %------------------------------------------------------------------------%
+    \noalign{\vskip 5pt}\hline
+    %------------------------------------------------------------------------%
+  \end{tabular}
+  \caption[%
+    Snowballing Criteria%
+  ]{%
+    Criteria for adding references during snowballing,
+    inspired by~\textcite{Wohlin:2014:Snowballing}.
+  }
+  \label{tab:criteria_snowballing}
+\end{table}

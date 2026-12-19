@@ -1,0 +1,393 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{Discussion}
+\label{chap:discussion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\epigrafe{%
+% This quest may be attempted by the weak with as much hope as the strong.
+Yet such is oft the course of deeds that move the wheels of the world:
+small hands do them because they must, while the eyes of the great are elsewhere.
+}{J. R. R. Tolkien, \Quote{\citetitle{Tolkien:FellowshipOfTheRing:1954}}%
+~\cite{Tolkien:FellowshipOfTheRing:1954}}
+
+This chapter discusses the results of the thesis, providing answers for the
+research questions raised in \cref{chap:introduction}. Then, it considers
+threats to validity.
+
+\section{Research Questions}
+\label{sec:answering_research_questions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+  %============================================================================%
+  \begin{RevisitResearchQuestion}{1}
+    Which metrics can characterize the complexity of MLES?
+  \end{RevisitResearchQuestion}
+  %============================================================================%
+  
+  This thesis introduced a set of $15$~\emph{MLOps Complexity Metrics}
+  which describe the complexity of an MLES according to its three axes
+  of change~\cite{Sato:2019:CD4ML}:
+    five \emph{Data Complexity Metrics},
+    five \emph{Model Momplexity Metrics}, and
+    five \emph{Code Complexity Metrics}.
+  They were formally defined based on \emph{measurement theory}
+  in \cref{chap:complexity_model}:
+
+  %----------------------------------------------------------------------------%
+  \begin{multicols}{3}
+  \begin{enumerate}[label={D\arabic*.}]%, left=\parindent .. 3.4em]
+    \item \hyperref[metric:data:volume]{Data Volume}
+    \item \hyperref[metric:data:velocity]{Data Velocity}
+    \item \hyperref[metric:data:variety]{Data Variety}
+    \item \hyperref[metric:data:veracity]{Data Veracity}
+    \item \hyperref[metric:data:value]{Data Value}
+  \end{enumerate}
+    
+  \begin{enumerate}[label={M\arabic*.}]%, left=\parindent .. 3.4em]
+    \item \hyperref[metric:model:servers]{Model Servers}
+    \item \hyperref[metric:model:dimension]{Model Dimension}
+    \item \hyperref[metric:model:flexibility]{Model Flexibility}
+    \item \hyperref[metric:model:change]{Model Change}
+    \item \hyperref[metric:model:retraining]{Model Retraining}
+  \end{enumerate}
+
+  \begin{enumerate}[label={C\arabic*.}]%, left=\parindent .. 3.4em]
+    \item \hyperref[metric:code:processes]{Code Processes}
+    \item \hyperref[metric:code:storages]{Code Storages}
+    \item \hyperref[metric:code:service_ratio]{Code Service Ratio}
+    \item \hyperref[metric:code:data_density]{Code Data Density}
+    \item \hyperref[metric:code:control_density]{Code Control Density}
+  \end{enumerate}
+  \end{multicols}
+  %----------------------------------------------------------------------------%
+  
+  \Cref{chap:background} showcased that the concept of these metrics was
+  supported by the literature. \Cref{graph:codes-per-year} indicates that
+  all the codes associated with the metrics were mapped to papers selected
+  in the SMS. The metrics with the least support were \emph{Code Storages}
+  ($1$ paper), \emph{Code Service Ratio} ($5$ papers) and \emph{Model Change}
+  ($9$ papers).
+  
+  Furthermore, \cref{chap:quantitative_validation} showed that all metrics
+  were perceived as \emph{potentially adoptable},
+  i.e., most of the $27$ industry professionals agreed with the statement
+  \Quote{I see a potential in the adoption of the metric to understand the
+  complexity of my MLES}.
+  The positive highlights were
+    \emph{Code Processses} ($92.6\%$ of agreement),
+    \emph{Code Storages} ($92\%$ of agreement) and
+    \emph{Data Variety} ($92\%$ of agreement),
+  while the negative highlights were
+    \emph{Code Service Ratio} ($44\%$ of non-agreement),
+    \emph{Code Control Density} ($40.7\%$ of non-agreement) and
+    \emph{Model Dimension} ($18.5\%$ of disagreement).
+  
+  Nevertheless, the taxonomy proposed in \cref{chap:background} demonstrates
+  that there are other \emph{dimensions of complexity of MLES} that were not
+  explored by this research, particularly the ones related to \emph{infrastructure}
+  and \emph{teamwork}. \Cref{chap:qualitative_validation} confirmed this idea,
+  such as in the following statement by P4 of the focus group (emphasis ours):
+  %----------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+    \Hi{I feel like these metrics give more like a clue on the infrastructure
+    itself.} So like I would, I would probably actually call, of course, like
+    new alert, but I would, I would probably call like \Hi{this whole group of
+    metrics like infrastructure metrics.}
+  }\end{quote}
+  %----------------------------------------------------------------------------%
+
+  Therefore, there is potential for future work expanding the \emph{MLOps
+  Complexity Metrics} in three directions. First, to refine the definition
+  of the current metrics to incorporate the feedback received in the validation
+  step of \cref{chap:quantitative_validation,chap:qualitative_validation}.
+  Second, to create new metrics within the proposed dimensions of complexity:
+  data, model and code. Third, to extend the metrics to new dimensions of
+  complexity, following the taxonomy of \cref{chap:background}.
+
+  %============================================================================%
+  \begin{RevisitResearchQuestion}{2}
+    How can complexity metrics be operationalized over an MLES?
+  \end{RevisitResearchQuestion}
+  %============================================================================%
+
+  To measure the $15$~\emph{MLOps Complexity Metrics}, it is necessary first to
+  describe the architecture of an MLES via the \emph{MLOps Reference Architecture}
+  introduced in \cref{chap:reference_architecture}.
+
+  However, \cref{chap:og_architecture} showed that even when an MLES proper
+  has documentation, like the \OG MLES, it may still require a process of
+  \emph{software architecture reconstruction}%
+  ~\cite{Pollet:2007:ProcessOrientedSoftwareReconstructionTaxonomy,
+  Guo:1999:SoftwareArchitectureReconstructionMethod} to describe its
+  architecture to measure the metrics. This implies access to its codebase
+  and knowledge about the project, which may be difficult for legacy MLES
+  with poor documentation and no teammates with institutional knowledge.
+  
+  This caveat has been reported multiple times during the research.
+  First, in \cref{chap:quantitative_validation}, by industry professionals
+  who answered the survey such as P15 (emphasis ours):
+  %----------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+    The metrics are relatively easy to understand and appear straightforward to
+    calculate \Hi{when the architecture and its data flows are properly documented.}
+  }\end{quote}
+  %----------------------------------------------------------------------------%
+
+  Second, in \cref{chap:qualitative_validation}, by the developers of the \OG
+  MLES such as P1:
+  %----------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+    Ocean Guard was one of the very first projects, or was one of the projects
+    where... \Hi{or was one of the first projects where everything was very
+    well documented}, which makes sense because \Hi{you [the moderator,
+    author of the thesis] had this in the back of your mind and you were
+    thinking about this}.
+  }\end{quote}
+  %----------------------------------------------------------------------------%
+
+  This fact exposes an external \hyperref[sec:threats_to_validity]{threat to
+  validity}, which may hinder the ability to use the \emph{MLOps Complexity
+  Metrics} with other projects. P4 further developed the idea:
+  %----------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+    \Hi{As I also said in the survey, like I think it really most depends
+    on like the documentation,} how well you are aware of what's going
+    on in the system. So that makes things, I think, easier to measure.
+    But yeah, that's my point.
+  }\end{quote}
+  %----------------------------------------------------------------------------%
+
+  If the documentation is available, it is necessary to choose \emph{when}
+  to make the measurements, since metrics such as \emph{Data Volume} and
+  \emph{Data Velocity} depend on a typical daily run, as defined in
+  \cref{chap:complexity_model}. Since it only makes sense to analyze
+  the metrics longitudinally, i.e., to analyze how they increase or
+  decrease measurements through time, the first measurement may be done
+  in a past version of the MLES --- with historical data --- to provide
+  a baseline of comparison.
+
+  Lastly, \cref{chap:quantitative_validation} showed that some metrics were
+  considered exceptionally \emph{hard to use}, i.e., most of the $27$ industry
+  professionals did not agree with the statement \Quote{It would be easy for me
+  to apply the metric to measure the complexity of my MLES}.
+  Some of the negative highlights included
+    \emph{Data Veracity} ($81.4\%$ of non-agreement),
+    \emph{Code Data Density} ($66.7\%$ of non-agreement) and
+    \emph{Code Control Density} ($66.7\%$ of non-agreement).
+  Some participants provided insights on challenges of operationalization,
+  such as P16:
+  %----------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+  \Hi{D4 (Veracity) would only be practical with automated architecture recovery}
+  from code or infrastructure-as-code definitions. Without such tooling the
+  metric is expensive enough that teams would likely skip it, which is
+  unfortunate since it seems the most informative of the five. \Hi{D1 (Volume)
+  and D2 (Velocity), by contrast, are cheap to collect but add little beyond
+  what standard observability already tells us.}
+  }\end{quote}
+  %----------------------------------------------------------------------------%
+
+  Therefore, there is potential for future work operationalizing the \emph{MLOps
+  Complexity Metrics} in two directions. First, to refine the definition of the
+  current metrics to incorporate the feedback received in the validation
+  step of \cref{chap:quantitative_validation,chap:qualitative_validation}.
+  Second, to further benchmark their use with other production systems.
+
+  %============================================================================%
+  \begin{RevisitResearchQuestion}{3}
+    What is the \emph{applicability} of the complexity metrics
+    by developers of MLES?
+  \end{RevisitResearchQuestion}
+  %============================================================================%
+
+  To understand how the \emph{MLOps Complexity Metrics} would be applicable
+  by industry professionals, this research divided the answer to this
+  research question into two sub-research questions, \cref{srq:3.1,srq:3.2}.
+
+  In \cref{chap:quantitative_validation}, the answer to \cref{srq:3.1}
+  discussed the \emph{acceptance} of the metrics.
+  Based on a survey with developers of MLES,
+  it focused on how easily the developers of MLES
+  could \emph{adopt} the \emph{MLOps Complexity Metrics}.
+  Developers of MLES answered a \emph{survey}.
+  In summary, the data collected from the participants
+  indicated a \Hi{high level of acceptance} of the metrics.
+
+  The survey results also provided insight for possible improvements
+  to the metrics. As suggested by P21:
+  %----------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+    Their usefulness could be further strengthened by providing interpretation
+    guidelines, reference ranges, or examples showing what increases or
+    decreases in each metric may imply in practice.
+  }\end{quote}
+  %----------------------------------------------------------------------------%
+
+  In \cref{chap:qualitative_validation}, the answer to \cref{srq:3.2}
+  discussed the \emph{understanding} of the metrics.
+  Based on a focus group with the developers of the \OG MLES,
+  it focused on how easily the developers of MLES
+  could \emph{interpret} the \emph{MLOps Complexity Metrics}.
+  Developers of the \OG MLES participated of a \emph{focus group}.
+  In summary, the statements raised by the participants
+  indicated a \Hi{good level of understanding} about the metrics.
+
+  The focus group discussions also highlighted requirements to apply
+  the metrics. As emphasized by P4:
+  %----------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+    As I also said in the survey, like I think it really most depends on like
+    the documentation, how well you are aware of what’s going on in the system.
+    So that makes things, I think, easier to measure. But yeah, that’s my point.
+  }\end{quote}
+  %----------------------------------------------------------------------------%
+
+  As a result, in general, \Hi{there was a positive outcome regarding the
+  \emph{applicability} of the metrics.} Nevertheless, all results varied
+  from metric to metric, which is unsurprising considering the assessment
+  of $15$ \emph{MLOps Complexity Metrics}.
+
+  Therefore, there is potential for future work expanding the \emph{MLOps
+  Complexity Metrics} in two directions. First, to refine the definition
+  of the current metrics to incorporate the feedback received in the validation
+  step of \cref{chap:quantitative_validation,chap:qualitative_validation}.
+  Second, to further validate the metrics with more industry professionals,
+  enabling an iterative cycle of improvements.
+
+\section{Threats to Validity}
+\label{sec:threats_to_validity}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+As an empirical software engineering research, this thesis adopted a
+methodology with a \emph{pragmatic stance}%
+~\cite{Easterbrook:2008:SelectingEmpiricalMethodsForSWEResearch}:
+any expected results would be more valuable if they can be useful to solve
+practical problems. Therefore, the methodology adopted a \emph{mixed-method
+approach}~\cite{Easterbrook:2008:SelectingEmpiricalMethodsForSWEResearch}
+to create a technique and validate its use with practitioners.
+
+% It is the authors' belief that ML-enabled systems have
+% great potential to impact society, \emph{if they ever come to production}.
+% In \cref{chap:introduction}, this proposal explored the role of \emph{complexity}
+% in hindering the delivery of ML-enabled systems. Therefore, this research
+% proposes to create a technique to help practitioners handle complexity.
+% a \emph{metrics-oriented architectural model to characterize
+% the complexity of ML-enabled systems}
+
+To ensure the methodology is scientifically sound,
+it is important to discuss its limitations. According to
+% \textcite{Easterbrook:2008:SelectingEmpiricalMethodsForSWEResearch},
+\textcite{Wohlin:ExperimentationInSoftwareEngineering:2024},
+an empirical software engineering research may have four types of
+threats to validity:
+%----------------------------------------------------------------------------%
+\begin{itemize}
+  \item \emph{construct validity},
+        if a study can measure in practice what it proposed in theory;
+        \label{it:threat_construct_validity}
+  \item \emph{internal validity},
+        if a study can avoid confounder effects;
+        \label{it:threat_internal_validity}
+  \item \emph{external validity},
+        if a study can be generalized to other contexts; and
+        \label{it:threat_external_validity}
+  \item \emph{conclusion validity},
+        if a study can produce the results it reported.
+        \label{it:threat_conclusion}
+\end{itemize}
+%----------------------------------------------------------------------------%
+
+  \subsection*{Construct Validity}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  This research relied on a \emph{Systematic Mapping Study}
+  in \cref{chap:background} to explore the current state of the art
+  about MLES. An explicit choice was made to use
+  a single database for the query search:
+  the \href{https://dl.acm.org/}{ACM Digital Library} over
+  ``The ACM Guide to Computing Literature''.
+  The database promises to include
+    \Quote{all content from the ACM Full-Text Collection along with
+    citations, and links where possible, to all publishers in computing}.
+  Other common databases were not covered, such as
+    \href{https://ieeexplore.ieee.org/}{IEEE Xplore},
+    \href{https://dblp.org/}{DBLP} and
+    \href{https://www.scopus.com/pages/search/authors}{Scopus}.
+  Therefore, some literature might not have been covered by the automated
+  search of the SMS. To mitigate this threat, papers from conferences and
+  workshops specialized in SE4AI were also included, such as 
+    the International Conference on AI Engineering (CAIN) and
+    the International Workshop on Responsible AI Engineering (RAIE).
+
+  This research relied on a \emph{mixed-method approach} to assess the
+  applicability of the \emph{MLOps Complexity Metrics}. This included
+  the use of a
+    \emph{survey} with industry professionals
+    in \cref{chap:quantitative_validation}
+    combined with a
+    \emph{focus group} with developers of the longitudinal case study
+    in \cref{chap:qualitative_validation}.
+  However, neither research was designed to make the participants to apply the
+  \emph{MLOps Complexity Metrics} themselves. As a consequence, assessing the
+  metrics was meant to be a ``thought experiment'' for the participants.
+  To mitigate this threat, both methods applied \emph{selective sampling}
+  of participants. In this case, the focus was on developers with previous
+  experience developing MLES. \Cref{graph:dem:xp_mles} shows that $70\%$
+  of the participants considered themselves \emph{at least proficient}
+  with MLES both academically and professionally.
+
+  \subsection*{Interval Validity}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  This research proposed $15$ \emph{MLOps Complexity Metrics} whose goal
+  was to characterize the complexity of MLES. Care was taken to ensure
+  that these \emph{metrics} --- in the software engineering sense%
+  ~\cite{Sridharan:DistributedSystemsObservability:2018} --- could
+  also be considered \emph{measurements} --- in the measurement theory
+  sense~\cite{Fenton:SoftwareMetrics:2014}.
+  However, the \emph{longitudinal case study} about the \OG MLES
+  in \cref{chap:og_metrics} relied on the knowledge of its developers
+  --- including the author of this thesis --- to collect the metrics.
+  To mitigate this threat, the study was conducted in partnership with
+  the EngD trainee Aditya Dhinavahi to cross-check all measurements.
+
+  \subsection*{External Validity}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  This research relied on the \OG MLES as its \emph{longitudinal case study}
+  in \cref{chap:og_metrics}. The system was chosen because of its excellent
+  documentation, a quality highlighted by the participants of the
+  \emph{focus group} in \cref{chap:qualitative_validation}. However,
+  this characteristic makes the system exceptional in comparison to
+  what may be the industry standard. To mitigate this threat, this
+  research explained its process of \emph{software architecture
+  reconstruction} used to generate the base documentation required to
+  measure the \emph{MLOps Complexity Metrics} in \cref{chap:og_architecture}.
+
+  Furthermore, \OG has a proprietary codebase that cannot be shared due
+  to licensing restrictions. As a consequence, this limits the reproducibility
+  of the case study. To mitigate this threat, planned publications related to
+  the \emph{longitudinal case study} will also contain examples that can be
+  shared fully as open source, thus illustrating the application of the metrics.
+
+  This research relied on a \emph{mixed-method approach} to assess the
+  applicability of the \emph{MLOps Complexity Metrics}. This included
+  the use of a
+    \emph{survey} with industry professionals
+    in \cref{chap:quantitative_validation}
+    combined with a
+    \emph{focus group} with developers of the longitudinal case study
+    in \cref{chap:qualitative_validation}.
+  Both methods applied \emph{selective sampling}, relying on the
+  professional network of the researchers to reach industry professionals.
+  The proximity of the participants with the researchers may restrict the
+  reproducibility of the results as well as generate bias in the answers.
+  To mitigate this threat, once the request for participating in the
+  \emph{survey} or \emph{focus group} was made, there was no further
+  discussion with the participants about the subject.
+
+  % \subsection*{Conclusion Validity}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

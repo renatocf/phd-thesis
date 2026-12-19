@@ -1,0 +1,239 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                    FRAMES                                    %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newlength{\FramedXMargin}
+\newlength{\FramedYMargin}
+\newlength{\FramedSkipAbove}
+\newlength{\FramedSkipBelow}
+
+\setlength{\FramedXMargin}{\parindent}
+\setlength{\FramedYMargin}{0.8\parindent}
+\setlength{\FramedSkipAbove}{0.6\baselineskip}
+\setlength{\FramedSkipBelow}{-0.6\baselineskip}
+
+\newsavebox{\FramedBox}
+
+\newenvironment{Framed}{%
+  \begin{lrbox}{\FramedBox}
+  \begin{minipage}{\dimexpr\linewidth-2\fboxrule-2\fboxsep} % For the box
+  \vspace{\FramedYMargin}%
+  \centering%
+  \begin{minipage}{\dimexpr\linewidth-2\FramedXMargin} % For the content
+}{%
+  \end{minipage}%
+  \vspace{\FramedYMargin}
+  \end{minipage}%
+  \end{lrbox}%
+  \vspace{\FramedSkipAbove}
+  \noindent\fbox{\usebox{\FramedBox}}
+  \vspace{\FramedSkipBelow}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                  METHODOLOGY                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Define a new counter for phases
+\newcounter{MethPhase}
+\renewcommand{\theMethPhase}{\arabic{MethPhase}}
+
+% Define a new counter for steps
+\newcounter{MethStep}[MethPhase] % Resets every time MethPhase is incremented
+\renewcommand{\theMethStep}{\theMethPhase.\arabic{MethStep}}
+
+% Define new methodology phase
+\newcommand{\MethodologyPhase}{\refstepcounter{MethPhase}\label{phase:\theMethPhase}}
+% Define new methodology step
+\newcommand{\MethodologyStep}{\refstepcounter{MethStep}\label{step:\theMethStep}}
+
+% Define the label format for cleveref
+% #1 is the counter, #2/#3 are the start/end of the link
+\crefname{MethPhase}{phase}{phases}
+\Crefname{MethPhase}{Phase}{Phases}
+\crefname{MethStep}{step}{steps}
+\Crefname{MethStep}{Step}{Steps}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                              RESEARCH QUESTIONS                              %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Define a new counter for research questions
+\newcounter{RQ}
+\renewcommand{\theRQ}{\arabic{RQ}}
+
+% Define a new counter for sub-questions
+\newcounter{SubRQ}[RQ] % Resets every time RQ is incremented
+\renewcommand{\theSubRQ}{\theRQ.\arabic{SubRQ}}
+
+% Define a new counter for SMS research questions
+\newcounter{SMSRQ}
+\renewcommand{\theSMSRQ}{\arabic{SMSRQ}}
+
+%------------------------------------------------------------------------------%
+%                                  DEFINITION                                  %
+%------------------------------------------------------------------------------%
+
+% Define a new environment for the main research question
+\newenvironment{MainResearchQuestion}{%
+  \begin{Framed}\label{rq:main}
+  \textbf{RQ:}%
+}{%
+  \end{Framed}
+}
+
+% Define a new environment for research questions
+\newenvironment{ResearchQuestion}{%
+  \refstepcounter{RQ}%
+  \begin{Framed}\label{rq:\theRQ}%
+  \textbf{RQ\theRQ:}%
+}{%
+  \end{Framed}
+}
+
+% Define a new environment for sub research questions
+\newenvironment{SubResearchQuestion}{%
+  \refstepcounter{SubRQ}%
+  \begin{Framed}\label{srq:\theSubRQ}%
+  \textbf{RQ\theSubRQ:}%
+}{%
+  \end{Framed}%
+}
+
+% Define a new environment for SMS research questions
+\newenvironment{SMSResearchQuestion}{%
+  \refstepcounter{SMSRQ}%
+  \begin{Framed}\label{sms:rq:\theSMSRQ}%
+  \begin{minipage}[t]{0.1\linewidth}%
+  \textbf{RQ$^\dagger$\theSMSRQ:}%
+  \end{minipage}%
+  \begin{minipage}[t]{0.85\linewidth}%
+  \raggedright
+}{%
+  \end{minipage}%
+  \hfill%
+  \end{Framed}%
+}
+
+%------------------------------------------------------------------------------%
+%                                    REVISIT                                   %
+%------------------------------------------------------------------------------%
+
+% Revisiting the main research question
+\newenvironment{RevisitMainResearchQuestion}{%
+  \begin{Framed}
+  \textbf{RQ:}%
+}{%
+  \end{Framed}%
+}
+
+% Revisiting a research question
+\newenvironment{RevisitResearchQuestion}[1]{%
+  \begin{Framed}
+  \textbf{RQ#1:}%
+}{%
+  \end{Framed}%
+}
+
+% Revisiting a sub research question
+\newenvironment{RevisitSubResearchQuestion}[1]{%
+  \begin{Framed}
+  \textbf{RQ#1:}%
+}{%
+  \end{Framed}%
+}
+
+% Revisiting a SMS research question
+\newenvironment{RevisitSMSResearchQuestion}[1]{%
+  \begin{Framed}
+  \begin{minipage}[t]{0.1\linewidth}%
+  \textbf{RQ$^\dagger$#1:}%
+  \end{minipage}%
+  \begin{minipage}[t]{0.85\linewidth}%
+  \raggedright
+}{%
+  \end{minipage}%
+  \hfill%
+  \end{Framed}%
+  \medskip
+}
+
+%------------------------------------------------------------------------------%
+%                                  REFERENCES                                  %
+%------------------------------------------------------------------------------%
+
+% Define the label format for cleveref
+% #1 is the counter, #2/#3 are the start/end of the link
+\crefformat{RQ}{#2RQ#1#3}
+\Crefformat{RQ}{#2RQ#1#3}
+\crefformat{SubRQ}{#2RQ#1#3}
+\Crefformat{SubRQ}{#2RQ#1#3}
+\crefformat{SMSRQ}{#2RQ$^\dagger$#1#3}
+\Crefformat{SMSRQ}{#2RQ$^\dagger$#1#3}
+
+% #1/#2 are the 1st/2nd counters,
+% #3/#4 and #5/#6 are the start/end of the respective links
+\crefrangeformat{RQ}{#3RQ#1#4 to #5RQ#2#6}
+\Crefrangeformat{RQ}{#3RQ#1#4 to #5RQ#2#6}
+\crefrangeformat{SubRQ}{#3RQ#1#4 to #5RQ#2#6}
+\Crefrangeformat{SubRQ}{#3RQ#1#4 to #5RQ#2#6}
+\crefrangeformat{SMSRQ}{#3RQ$^\dagger$#1#4 to #5RQ$^\dagger$#2#6}
+\Crefrangeformat{SMSRQ}{#3RQ$^\dagger$#1#4 to #5RQ$^\dagger$#2#6}
+
+% #1 is the counter, #2/#3 are the start/end of the link
+
+\crefmultiformat{RQ}{#2RQ#1#3}{ and~#2RQ#1#3}%
+                    {, #2RQ#1#3}{ and~#2RQ#1#3}
+\Crefmultiformat{RQ}{#2RQ#1#3}{ and~#2RQ#1#3}%
+                    {, #2RQ#1#3}{ and~#2RQ#1#3}
+
+\crefmultiformat{SubRQ}{#2RQ#1#3}{ and~#2RQ#1#3}%
+                       {, #2RQ#1#3}{ and~#2RQ#1#3}
+\Crefmultiformat{SubRQ}{#2RQ#1#3}{ and~#2RQ#1#3}%
+                       {, #2RQ#1#3}{ and~#2RQ#1#3}
+
+\crefmultiformat{SMSRQ}{#2RQ$^\dagger$#1#3}{ and~#2RQ$^\dagger$#1#3}%
+                       {, #2RQ$^\dagger$#1#3}{ and~#2RQ$^\dagger$#1#3}
+\Crefmultiformat{SMSRQ}{#2RQ$^\dagger$#1#3}{ and~#2RQ$^\dagger$#1#3}%
+                       {, #2RQ$^\dagger$#1#3}{ and~#2RQ$^\dagger$#1#3}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                 PUBLICATIONS                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Define a new counter for past contributions
+\newcounter{PC}
+\renewcommand{\thePC}{\arabic{PC}}
+
+% Define a new counter for future contributions
+\newcounter{FC}
+\renewcommand{\theFC}{\arabic{FC}}
+
+%------------------------------------------------------------------------------%
+%                                  DEFINITION                                  %
+%------------------------------------------------------------------------------%
+
+% Define a new environment for past contributions
+\newenvironment{PastContribution}{%
+  \begin{Framed}
+}{%
+  \end{Framed}
+}
+
+% Define a new environment for future contributions
+\newenvironment{FutureContribution}{%
+  \begin{Framed}
+}{%
+  \end{Framed}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                 SUPERVISIONS                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Define a new environment for supervision
+\newenvironment{Supervision}{%
+  \begin{Framed}
+}{%
+  \end{Framed}
+}

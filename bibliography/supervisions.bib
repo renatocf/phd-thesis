@@ -1,0 +1,428 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%% INSERINDO COMENTÁRIOS EM ARQUIVOS .bib %%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% 1. Como em outros arquivos LaTeX, comentários são iniciados por "%" e,
+%    portanto, é preciso usar "\%" para imprimir o caractere "%". Esquecer
+%    disso pode gerar erros difíceis de encontrar!
+%
+% 2. Não é possível inserir comentários dentro de uma entrada, apenas fora.
+%
+% 3. Não é possível incluir o caractere arroba em um comentário.
+%
+% 4. Se quiser desabilitar temporariamente um campo ("comentar" o campo),
+%    troque seu nome para algum nome inválido, como "author-disable".
+%    Se quiser fazer alguma observação permanente dentro de uma entrada,
+%    você também pode usar algum nome de campo inválido, como "lembrete",
+%    ou usar o campo "annotation", que normalmente é ignorado.
+%
+% 5. Se quiser desabilitar temporariamente uma entrada inteira ("comentar" a
+%    entrada), não basta colocar "%" nas linhas correspondentes por causa do
+%    caractere arroba; também é preciso remover a arroba.
+%
+% 6. Na verdade, as regras não são bem essas, mas segui-las é uma boa ideia:
+%    https://tex.stackexchange.com/a/262282
+%
+% Por exemplo, esta entrada está comentada, ou seja, não tem efeito: se
+% houvesse uma referência a ela no texto, a referência ficaria inválida.
+% Observe que, para isso, o caractere arroba antes de "book" foi apagado!
+%
+%book{JW07,
+% author    = {Richard A. Johnson and Dean W. Wichern},
+% title     = {Applied Multivariate Statistical Analysis},
+% publisher = {Pearson Prentice Hall},
+% edition   = 6,
+% year      = {2007},
+% isbn      = {978-0131877153},
+% location  = {Upper Saddle River NJ},
+%}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% O CAMPO "MONTH" %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% biblatex prefere o uso do campo "date" para definir ano, mês etc. No
+% entanto, se você quiser garantir compatibilidade tanto com biblatex
+% quanto com bibtex, use os campos "year" e "month". Ambos reconhecem
+% diversos formatos para o campo "month", mas apenas um funciona
+% corretamente com os dois: o nome do mês em inglês, abreviado com três
+% letras minúsculas e sem chaves, ou seja:
+%
+% ...
+% title  = {Some title},
+% author = {Somebody},
+% year   = {2011},
+% month  = oct,
+% ...
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                       ENGINEERING DOCTORATE                                      %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%---------------------------------------------[ 2026 ]---------------------------------------------%
+
+@phdthesis{AdityaDhinavahi:2026:JADS:EngD,
+    title = {{Ocean Guard: Taking the MLOps Route to Production}},
+    year = {2026},
+    author = {Dhinavahi, Aditya and Ferreira, Renato Cordeiro and Heuvel, Willem-Jan van den},
+    month = {9},
+    pages = {76},
+    school = {Technical University of Eindhoven (TUe)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+@phdthesis{ManishaTakale:2026:JADS:EngD,
+    title = {{Designing a High-Level Secure Data Exchange Infrastructure for NEPTARGOS by Reusing and Extending Ocean Guard}},
+    year = {2026},
+    author = {Takale, Manisha and Ferreira, Renato Cordeiro and Heuvel, Willem-Jan van den},
+    month = {9},
+    pages = {166},
+    school = {Technical University of Eindhoven (TUe)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+
+%---------------------------------------------[ 2025 ]---------------------------------------------%
+
+@phdthesis{RowanneTrapmann:2025:JADS:EngD,
+    title = {{Ocean Guard: Developing an Intelligence-Led and Data-Driven Tool to Combat Maritime Trafficking}},
+    year = {2025},
+    author = {Trapmann, Rowanne and Ferreira, Renato Cordeiro and Heuvel, Willem-Jan van den},
+    month = {5},
+    pages = {77},
+    school = {Technical University of Eindhoven (TUe)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                         APPLIED MASTERS                                          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%---------------------------------------------[ 2026 ]---------------------------------------------%
+
+@phdthesis{AlexandreGodoy:2026:IPT:MASc,
+    title = {{Pipelines for Improving Audiovisual Speech-to-Speech Translation Models}},
+    year = {2026},
+    author = {Pereira, Alexandre de Godoy and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {10},
+    school = {Instituto de Pesquisas Tecnol{\'{o}}gicas (IPT)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+
+%---------------------------------------------[ 2023 ]---------------------------------------------%
+
+@phdthesis{AndreShimaoka:2023:IPT:MASc,
+    title = {{Agility in Data Science Projects: A Case Study on the Adoption of Agile XP Method with CRISP-DM Process Model}},
+    year = {2023},
+    author = {Shimaoka, André Massahiro and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {4},
+    pages = {202},
+    school = {Instituto de Pesquisas Tecnol{\'{o}}gicas (IPT)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                          MASTER THESIS                                           %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%---------------------------------------------[ 2026 ]---------------------------------------------%
+
+@phdthesis{ThomZoomer:2026:JADS:MSc,
+    title = {{IA4AI: An Internal Audit Framework for Machine Learning-Enabled Systems}},
+    year = {2026},
+    author = {Zoomer, Thom and Ferreira, Renato Cordeiro and Heuvel, Willem-Jan van den},
+    month = {7},
+    pages = {110},
+    school = {Tilburg University (TiU)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+
+%---------------------------------------------[ 2025 ]---------------------------------------------%
+
+@phdthesis{AndyHuang:2025:JADS:MSc,
+    title = {{AI-Driven Multimodal Approach for Early Detection and Prevention of Dementia}},
+    year = {2025},
+    author = {Huang, Andy and Ferreira, Renato Cordeiro and Heuvel, Willem-Jan van den},
+    month = {2},
+    pages = {101},
+    school = {Tilburg University (TiU)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+@phdthesis{ElanoBeer:2025:JADS:MSc,
+    title = {{Optical Satellite Maritime Surveillance: Exploring the Robustness of Object Detection Models with Synthetic Image Generation}},
+    year = {2025},
+    author = {Beer, Elano and Ferreira, Renato Cordeiro and Heuvel, Willem-Jan van den},
+    month = {7},
+    pages = {67},
+    school = {Tilburg University (TiU)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+@phdthesis{ErenOzol:2025:JADS:MSc,
+    title = {{Investigating the Impact of Marine-Weather Conditions on AIS Transmission Anomalies}},
+    year = {2025},
+    author = {{\"{O}}zol, Eren Ege and Ferreira, Renato Cordeiro and Heuvel, Willem-Jan van den},
+    month = {8},
+    pages = {58},
+    school = {Tilburg University (TiU)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+@phdthesis{KyraJongman:2025:JADS:MSc,
+    title = {{Pairing AIS with RF: A Markovian Approach for Maritime Data Fusion}},
+    year = {2025},
+    author = {Jongman, Kyra and Ferreira, Renato Cordeiro and Heuvel, Willem-Jan van den},
+    month = {8},
+    pages = {62},
+    school = {Tilburg University (TiU)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+
+%---------------------------------------------[ 2024 ]---------------------------------------------%
+
+@phdthesis{LevyKempen:2024:JADS:MSc,
+    title = {{Democratizing Data Insights: A Multi-Agent LLM Approach to Text-to-SQL Tasks}},
+    year = {2024},
+    author = {van Kempen, Levy and Ferreira, Renato Cordeiro and Heuvel, Willem-Jan van den},
+    pages = {64},
+    school = {Tilburg University (TiU)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+@phdthesis{NizaarBechan:2024:JADS:MSc,
+    title = {{An Ensemble Anomaly Detection with Data Fusion in the Maritime Sector}},
+    year = {2024},
+    author = {Bechan, Nizaar and Ferreira, Renato Cordeiro and Cascavilla, Giuseppe},
+    month = {6},
+    pages = {1},
+    school = {Tilburg University (TiU)},
+    address = {'s-Hertogenbosch},
+    language = {English}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                         BACHELOR THESIS                                          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%---------------------------------------------[ 2026 ]---------------------------------------------%
+
+@phdthesis{DaikiInoue:2026:IME:BSc,
+    title = {{Improving the SPIRA Continuous Training Pipeline}},
+    year = {2026},
+    author = {Inoue, Daiki Teruya and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {11},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {English}
+}
+@phdthesis{JP:2026:IME:BSc,
+    title = {{CD4AI: Regression Testing for AI-Enabled Systems}},
+    year = {2026},
+    author = {Pereira, João Paulo and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {11},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {English}
+}
+
+%---------------------------------------------[ 2025 ]---------------------------------------------%
+
+@article{Amaral:2025:IME:RustVSCforPythonLibraries,
+    title = {{Rust vs. C for Python Libraries: Evaluating Rust-Compatible Bindings Toolchains}},
+    year = {2025},
+    journal = {ArXiv preprint arXiv:2507.00264},
+    author = {Amaral, Isabella Basso do and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {6},
+    pages = {1--10},
+    url = {http://arxiv.org/abs/2507.00264},
+    arxivId = {2507.00264},
+    language = {English}
+}
+
+%---------------------------------------------[ 2024 ]---------------------------------------------%
+
+@phdthesis{BrizaDias:2024:IME:BSc,
+    title = {{Functional vs. Object-Oriented: Comparing How Programming Paradigms Affect the Architectural Characteristics of Systems}},
+    year = {2024},
+    author = {Dias, Briza Mel and Goldman, Alfredo and Ferreira, Renato Cordeiro},
+    month = {12},
+    pages = {90},
+    url = {https://web.archive.org/*/https://linux.ime.usp.br/~brizamel/mac0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {English}
+}
+@phdthesis{LucasLam+RobertoBolgheroni:2024:IME:BSc,
+    title = {{Productionizing SPIRA's Model Trainer System}},
+    year = {2024},
+    author = {Lam, Lucas Quaresma Medina and Bolgheroni, Roberto Oliveira and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {12},
+    pages = {48},
+    url = {https://web.archive.org/web/*/https://lucasqml.github.io/mac0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {English}
+}
+@phdthesis{LuizSilva:2024:IME:BSc,
+    title = {{Divination: Applying Retrieval-Augmented Generation with LLMs to generate content for D{\&}D}},
+    year = {2024},
+    author = {da Silva, Luiz Carlos Costa and Ferreira, Renato Cordeiro},
+    month = {12},
+    pages = {28},
+    url = {https://web.archive.org/web/*/https://linux.ime.usp.br/~luizcarlosdk/mac0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {English}
+}
+
+%---------------------------------------------[ 2023 ]---------------------------------------------%
+
+@phdthesis{DanielLawand:2023:IME:BSc,
+    title = {{Enabling MLOps in the SPIRA Training Pipeline}},
+    year = {2023},
+    author = {Lawand, Daniel Angelo Esteves and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {12},
+    pages = {40},
+    url = {https://web.archive.org/web/20240229102123/https://danlawand.github.io/MAC0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {English}
+}
+@phdthesis{FranciscoWernke:2023:IME:BSc,
+    title = {{Frontend Patterns}},
+    year = {2023},
+    author = {Wernke, Francisco Eugênio and Daniel, João Francisco Lino and Ferreira, Renato Cordeiro and Kon, Fabio},
+    month = {12},
+    pages = {63},
+    url = {https://web.archive.org/web/*/https://franwernke.github.io/TCC-Design-Patterns/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+@phdthesis{VitorGuidi:2023:IME:BSc,
+    title = {{Cloud-Native Machine Learning: Enabling High-Availability in the SPIRA system with Kubernetes}},
+    year = {2023},
+    author = {Guidi, Vitor and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {12},
+    pages = {51},
+    url = {https://web.archive.org/web/*/https://linux.ime.usp.br/~vitorguidi/mac0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+
+%---------------------------------------------[ 2022 ]---------------------------------------------%
+
+@phdthesis{IanGalvao:2022:IME:BSc,
+    title = {{Image Quality Assesment with Machine Learning}},
+    year = {2022},
+    author = {Galv{\~{a}}o, Ian Silva and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {12},
+    pages = {42},
+    url = {https://web.archive.org/web/*/https://linux.ime.usp.br/~iangalvao/mac0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+@phdthesis{VitorTamae:2022:IME:BSc,
+    title = {{Building an Intelligent System to Detect Respiratory Insufficiency}},
+    year = {2022},
+    author = {Tamae, Vitor Daisuke and Ferreira, Renato Cordeiro and Goldman, Alfredo and Finger, Marcelo},
+    month = {12},
+    pages = {53},
+    url = {https://web.archive.org/web/*/https://daitamae.github.io/MAC0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {English}
+}
+@phdthesis{WashingtonLuiz+YgorTavela:2022:IME:BSc,
+    title = {{Exploring Communication Patterns for Serving Intelligent Systems}},
+    year = {2022},
+    author = {de Lima, Washington Luiz Meireles and da Silva, Ygor Tavela Alves and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {12},
+    pages = {49},
+    url = {https://web.archive.org/web/*/https://linux.ime.usp.br/~ygortavela/mac0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+
+%---------------------------------------------[ 2021 ]---------------------------------------------%
+
+@phdthesis{RicardoKojo:2021:IME:BSc,
+    title = {{A Micro Frontends Guide: In-Depth Study and Application of an Ecommerce Use Case}},
+    year = {2021},
+    author = {Kojo, Ricardo Hideki Hangai and Real, Luiz Fernando Corte and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {12},
+    pages = {60},
+    url = {https//web.archive.org/web/*/https://linux.ime.usp.br/~ricardokojo/mac0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+@phdthesis{VictorJoao:2021:IME:BSc,
+    title = {{Comparative Study of the Use of React Native and Flutter for Augmented Reality Applications}},
+    year = {2021},
+    author = {Jo{\~{a}}o, Victor Martins and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {12},
+    pages = {116},
+    url = {https://web.archive.org/web/*/https://linux.ime.usp.br/~victorjoao/mac0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+@phdthesis{WanderDouglas:2021:IME:BSc,
+    title = {{Trade-offs of Implementing Microservices Architectures Using the Actor Model}},
+    year = {2021},
+    author = {de Souza, Wander Douglas Andrade and Daniel, João Francisco Lino and Ferreira, Renato Cordeiro and Rosa, Thatiane de Oliveira and Goldman, Alfredo},
+    month = {12},
+    pages = {58},
+    url = {https://web.archive.org/web/*/https://wanderdasouza.github.io/mac0499/},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                      SCIENTIFIC INITIATION                                       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%---------------------------------------------[ 2026 ]---------------------------------------------%
+
+@phdthesis{HigorDaSilva:2026:IME:ScientificInitiation,
+    title = {{Enhancing the SPIRA-BM Data Collection App for MLOps Continuous Training}},
+    year = {2026},
+    author = {da Silva, Higor Maurício and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    month = {9},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {Portuguese}
+}
+
+%---------------------------------------------[ 2023 ]---------------------------------------------%
+
+@phdthesis{BrizaDias:2023:IME:ScientificInitiation,
+    title = {{Exploring Natural Language Processing}},
+    year = {2023},
+    author = {Dias, Briza Mel and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    language = {English}
+}
+
+%---------------------------------------------[ 2021 ]---------------------------------------------%
+
+@phdthesis{FranciscoWernke:2021:IME:ScientificInitiation,
+    title = {{Developing a PWA to Collect Voice for the SPIRA Project}},
+    year = {2021},
+    author = {Wernke, Francisco Eugênio and Ferreira, Renato Cordeiro and Goldman, Alfredo},
+    school = {University of S{\~{a}}o Paulo (USP)},
+    address = {S{\~{a}}o Paulo},
+    language = {English}
+}

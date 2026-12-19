@@ -1,0 +1,951 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+\chapter{Quantitative Validation}
+\label{chap:quantitative_validation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%==============================================================================%
+\epigrafe{%
+It is not knowledge, but the act of learning, not possession but
+the act of getting there, which grants the greatest enjoyment.
+\smallskip
+}{Carl Friedrich Gauss, \Quote{Letter to Farkas Bolyai}}
+%==============================================================================%
+
+\emph{How do developers of MLES accept the MLOps Complexity Metrics?}
+This chapter focuses on \cref{srq:3.1},
+  investigating the potential \emph{adoption}
+  % of the \emph{MLOps Complexity Metrics}
+  % defined in \cref{chap:complexity_model}
+  of the metrics by industry professionals.
+For that,
+  \cref{sec:survey_methodology} describes the methodology and
+  \cref{sec:survey_results} presents the results
+  of a survey~\cite{Kitchenham:2008:PersonalOpinionSurveys,
+  Wagner:2020:ChallengesSurveyResearch}
+  targeted at developers with experience developing MLES.
+These results are first discussed in \cref{sec:survey_discussion}
+to answer \cref{srq:3.1}, then further explored in \cref{chap:discussion}.
+
+\section{Methodology}
+\label{sec:survey_methodology}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+According to \textcite{Kitchenham:2008:PersonalOpinionSurveys}, a survey
+may be either \emph{exploratory}, \emph{descriptive}, or \emph{explanatory}.
+Moreover, it may be either \emph{cross-sectional} or \emph{longitudinal}
+~\cite{Kitchenham:2008:PersonalOpinionSurveys}. 
+
+Considering these categories, this research applied a \emph{cross-sectional
+descriptive survey} to accomplish its goal. It measured to what extent
+the participants (developers of MLES) exhibit a trait (acceptance
+of the metrics) after a treatment (understanding the metrics)
+in a single instance in time.
+
+Furthermore, as recommended by \citeauthor{Kitchenham:2008:PersonalOpinionSurveys},
+the design of this survey adapts pre-existing instruments from the literature%
+~\cite{Kitchenham:2008:PersonalOpinionSurveys}. In particular, it adapts the
+\emph{Technology Acceptance Model}~\cite{Davis:1989:UserAcceptanceUsefulnessEaseOfUse},
+which has been directly recommended as a standard for such measurement%
+~\cite{Chuttur:2009:OverviewTechnologyAcceptanceModel,
+Ko:2015:PracticalGuideControlledExperiments}.
+Moreover, this questionnaire was inspired by the validation step
+of the research published by~\textcite{Vasileiou:2025:IaC}.
+
+The questions were divided into six groups:
+%------------------------------------------------------------------------------%
+\begin{itemize}
+  \item \Hi{Consent Questions} (mandatory): \\
+        They inquire whether the respondent agrees to participate
+        in the research.
+  \item \Hi{Demographic Questions} (multiple choice): \\
+        They inquire of the respondent about their personal and
+        professional traits.
+  \item \Hi{Technology Acceptance Model Questions} (Likert scale): \\
+        They inquire of the respondent about their perceived usefulness and
+        perceived ease of use of the \emph{MLOps Complexity Metrics}.
+  \item \Hi{Critique Questions} (open-ended): \\
+        They give the respondent the chance to follow up on their thoughts
+        regarding the definition of the \emph{MLOps Complexity Metrics}.
+  \item \Hi{Associative Questions} (grid): \\
+        They give the respondent the chance to suggest which
+        \emph{MLOps Complexity Metrics} they would analyze together.
+  \item \Hi{Future Results Question} (optional): \\
+        They give the respondent the chance to share contacts to receive
+        future updates about the results of the research.
+\end{itemize}
+%------------------------------------------------------------------------------%
+
+The complete questionnaire containing $45$ questions is available in
+\cref{app:chap:survey_questionnaire}.
+It~contains 
+  one consent question,
+  eight demographic questions,
+  $21$~user acceptance questions
+  (seven each for data, model and code),
+  $12$~critique questions
+  (four each for data, model and code),
+  two associative questions, and
+  one future result question.
+
+\section{Results}
+\label{sec:survey_results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The questionnaire remained open for one month, between June 24th 2026 and
+July 23rd 2026. It was published online via LinkedIn reaching $2541$ impressions.
+No paid traffic was used. Respondants were also approached via the personal
+network of the researchers. In total, the data collection effort resulted
+in $27$ answers during the period. For describing the results, whenever this
+section refers to a specific participant, it will identify them anonymously as
+Pn, $1 \le n \le 27$, following their order of reply (e.g., P23).
+
+The next sections summarize the key observations
+related to the data collected in the questionnaire,
+divided according to the six groups of questions described above.
+A full reproduction package containing the anonymized raw data
+will be made available in a future publication of this research%
+~\cite{Ferreira:2026:PhD:Metrics+Survey+FocusGroup}.
+
+  \subsection*{Demographic Questions}
+  \label{subsec:survey_demographic_questions}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  %============================================================================%
+  \begin{graphic}[t]
+    \centering
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.46\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/dem/stat-age.pdf}
+      \subcaption{Age Range}%
+      \label{subgraph:dem:stat_age}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    % \hfill%
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.46\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/dem/stat-gender.pdf}
+      \subcaption{Self-Identified Gender}%
+      \label{subgraph:dem:stat_gender}
+    \end{subgraphic}
+    %------------------------------------------------------------------------%
+    \par\bigskip
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.46\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/dem/stat-countries.pdf}
+      \subcaption{Current Country of Residence}%
+      \label{subgraph:dem:stat_countries}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    % \hfill%
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.46\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/dem/stat-graduation.pdf}
+      \subcaption{Graduation Level}%
+      \label{subgraph:dem:stat_graduation}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \caption[%
+      Demographic Statistics of Respondants
+    ]{%
+      \Emph{Demographic Statistics of Respondants}
+    }%
+    \label{graph:dem:stats}
+  \end{graphic}
+  %============================================================================%
+
+  \Cref{graph:dem:stats} illustrates the general demographic statistics of the
+  respondants.
+  
+  \Cref{subgraph:dem:stat_age} focuses on \Hi{age range}. $17$~participants
+  ($63\%$) are between $25$--$34$ years old, followed by $8$~participants
+  ($29.6\%$) with between $35$--$44$ years old. Most respondents are old
+  enough to be working as professional software developers with years of
+  experience in the industry. The single youngest participant is between
+  $18$--$24$ years old whereas the single oldest participant is between
+  $45$--$54$ years old.
+  
+  \Cref{subgraph:dem:stat_gender} focuses on \Hi{gender}.
+  $20$~participants ($74.1\%$) self-identified as \emph{men} while the
+  other $7$~participants ($25.9\%$) self-identified as \emph{women}.
+
+  \Cref{subgraph:dem:stat_countries} focuses on \Hi{country of residence}.
+  Most respondents currently live in \emph{Brazil} ($17$, $63\%$), followed
+  by \emph{The Netherlands} ($8$, $29.6\%$), with a single respondent living
+  in \emph{Italy} and another in \emph{Belgium}. This result was unsurprising
+  considering many respondants were reached from the personal network of the
+  researchers.%, which includes both Brazil and the Netherlands.
+
+  Lastly, \cref{subgraph:dem:stat_graduation} focuses on \Hi{graduation level},
+  i.e., the highest academic degree of the respondents. 
+  The most popular is
+  the \emph{master's degree} ($12$, $44.4\%$), followed by
+  the \emph{bachelor's degree} ($7$, $25.9\%$) and
+  the \emph{doctor's degree} ($5$, $15.5\%$).
+  Two participants listed the \emph{engineering doctorate} (EngD),
+  a degree awarded by technical universities in the Netherlands%
+  \footnote{\url{https://en.wikipedia.org/wiki/Professional_Doctorate_in_Engineering}}.
+  Finally, a single participant listed \emph{high school},
+  since they have not finish their bachelor's degree yet.
+
+  \clearpage
+
+  %============================================================================%
+  \begin{graphic}[th]
+    \centering
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.50\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/dem/xp-industry-swa.pdf}
+      \subcaption{SWA}%
+      \label{subgraph:dem:xp_industry:swa}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \hfill%
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.50\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/dem/xp-industry-mles.pdf}
+      \subcaption{MLES}%
+      \label{subgraph:dem:xp_industry:mles}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \caption[%
+      Industry Experience with SWA and MLES 
+    ]{%
+      \Emph{Industry Experience}
+    }%
+    \label{graph:dem:xp_industry}
+  \end{graphic}
+  %============================================================================%
+
+  \Cref{graph:dem:xp_industry} accounts for the \emph{industry experience}
+  of the participants in two subjects of interest for this research.
+  Answers were divided into seven cohorts corresponding to the number
+  of years each respondent had been working with the subject.
+  % The respondents assigned how many years they have been working with
+  % the subject in one of seven cohorts.
+  %   {<$1$ year},
+  %   {$1$--$3$ years},
+  %   {$4$--$6$ years},
+  %   {$7$--$9$ years},
+  %   {$10$--$12$ years},
+  %   {$13$--$15$ years} and
+  %   {$15$+ years}.
+
+  \Cref{subgraph:dem:xp_industry:swa} focuses on \Hi{Software Architecture (SWA)}.
+  A third of the participants ($9$, $33.3\%$) have less than $3$ years of
+  experience working professionally with the subject. Conversely, a smaller
+  cohort ($5$, $18.5\%$) has more than a decade of experience with it,
+  indicating a high degree of familiarity. Nevertheless, most respondents
+  ($13$, $48.1\%$) have been working with the subject for at least four years.
+
+  \Cref{subgraph:dem:xp_industry:mles} focuses on \Hi{ML-Enabled Systems (MLES)}.
+  More than half of the participants ($13$, $48.1\%$) have less than $3$ years of
+  experience working professionally with the subject. Conversely, only a small
+  group ($3$, $11.1\%$) has more than $10$ years of experience, with no
+  respondents indicating above $13$ years of experience in the subject.
+  Nevertheless, most respondents ($11$, $40.7\%$) have been working with
+  the subject for at least four years.
+
+  %============================================================================%
+  \begin{graphic}[t]
+    \centering
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.50\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/dem/xp-mles-academic.pdf}
+      \subcaption{Academic}%
+      \label{subgraph:dem:xp_mles:academic}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \hfill%
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{0.50\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/dem/xp-mles-professional.pdf}
+      \subcaption{Professional}%
+      \label{subgraph:dem:xp_mles:professional}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \caption[%
+      Academic and Professional Experience with MLES%
+    ]{%
+      \Emph{Experience with MLES}
+    }%
+    \label{graph:dem:xp_mles}
+  \end{graphic}
+  %============================================================================%
+
+  \Cref{graph:dem:xp_mles} accounts for \emph{level of experience} of the 
+  participant with MLES in two contexts. Answers were divided into five levels
+  of expertise:
+  %----------------------------------------------------------------------------%
+  \begin{enumerate}
+    \item \Hi{Novice},
+          i.e., knows about MLES and \emph{has used them};
+    \item \Hi{Beginner},
+          i.e., has practical experience of \emph{building a single component}
+          of an MLES;
+    \item \Hi{Competent},
+          i.e., has practical experience of \emph{building multiple components}
+          of an MLES;
+    \item \Hi{Proficient},
+           i.e., has practical experience of \emph{delivering an MLES
+           into production} for a real context and scenario; and
+    \item \Hi{Expert},
+           i.e., has practical experience of delivering \emph{multiple MLES
+           into production} for different real contexts and scenarios.
+  \end{enumerate}
+  %----------------------------------------------------------------------------%
+
+  \Cref{subgraph:dem:xp_mles:academic} focuses on the self-assessed
+  \Hi{academic experience}. Most participants considered themselves
+  \emph{competent} or \emph{expert} with MLES ($15$, $55.5\%$), which
+  means they had the opportunity to deliver an MLES in the academic
+  context. Furthermore, many participants considered themselves
+  \emph{beginner} or \emph{proficient} with MLES ($10$, $37\%$),
+  implying they built MLES in the academic context.
+
+  \Cref{subgraph:dem:xp_mles:professional} focuses on the self-assessed
+  \Hi{professional experience}. Most participants considered themselves
+  \emph{beginner} or \emph{proficient} with MLES ($13$, $48.1\%$), which
+  means they built MLES in the professional context. Furthermore, many
+  participants considered themselves \emph{competent} or \emph{expert}
+  with MLES ($11$, $40.7\%$), implying they had the opportunity to
+  deliver an MLES in the professional context.
+
+  In total, seven ($7$, $25.9\%$) participants declared they had significantly more
+  academic than professional experience, whereas six ($6$, $22.2\%$) participants
+  declared the opposite. This means they were self-declared two levels of
+  skill difference between their academic and professional experience:
+  either \emph{beginner} and \emph{competent} or \emph{novice} and
+  \emph{proficient}.
+
+  \subsection*{Technology Acceptance Model Questions}
+  \label{subsec:survey_technology_acceptance_model_questions}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  % \Cref{graph:tam:potential_adoption,graph:tam:ease_of_application,%
+  % graph:tam:recommendation,graph:tam:potential_use_industry} summarize the
+  \Cref{graph:tam:personal_perspective,graph:tam:industry_perspective}
+  summarize the answers for the Technology Assessment Model questions.
+  Their wording is inspired by the questionnaire in the validation
+  step published by~\textcite{Vasileiou:2025:IaC}. Furthermore,
+  \cref{tab:tam_answers} illustrates the same results in percentiles,
+  highlighting when there was more agreement or disagreement with a statement.
+
+  %============================================================================%
+  \begin{graphic}[p]
+    \centering
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{\linewidth}
+      \centering
+      \includegraphics[width=0.6\linewidth]{graphics/survey/tam/likert_caption.pdf}
+      \par\medskip
+      \includegraphics[width=\linewidth]{graphics/survey/tam/ease_of_application.pdf}
+      \subcaption{%
+        \Emph{Ease of Application.}
+        For each metric, participants were asked about the statement
+        \Quote{It would be easy for me to apply the metric to measure the
+        complexity of my MLES}.
+        In summary, most metrics ($12$, $80\%$) were considered
+        \emph{easy to apply},
+        i.e., there was at least $50\%$ of agreement with the statement.
+      }%
+      \label{subgraph:tam:ease_of_application}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \par\bigskip
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{\linewidth}
+      \centering
+      \includegraphics[width=0.6\linewidth]{graphics/survey/tam/likert_caption.pdf}
+      \par\medskip
+      \includegraphics[width=\linewidth]{graphics/survey/tam/potential_adoption.pdf}
+      \subcaption{%
+        \Emph{Potential Adoption.}
+        For each metric, participants were asked about the statement
+        \Quote{I see a potential in the adoption of the metric to understand
+        the complexity of my MLES}.
+        In summary, all metrics were considered
+        \emph{potentially adoptable},
+        i.e., there was at least 50\% of agreement with the statement.
+      }%
+      \label{subgraph:tam:potential_adoption}
+    \end{subgraphic}
+    %------------------------------------------------------------------------%
+    \caption[%
+      Technology Assessment Model -- Personal Perspective%
+    ]{%
+      \Emph{Technology Assessment Model --- Personal Perspective.}
+    }%
+    \label{graph:tam:personal_perspective}
+  \end{graphic}
+  %============================================================================%
+
+  %============================================================================%
+  \begin{graphic}[p]
+    \centering
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{\linewidth}
+      \centering
+      \includegraphics[width=0.6\linewidth]{graphics/survey/tam/likert_caption.pdf}
+      \par\medskip
+      \includegraphics[width=\linewidth]{graphics/survey/tam/recommendation.pdf}
+      \subcaption{
+        \Emph{Recommendation.}
+        For each metric, participants were asked about the statement
+        \Quote{I would recommend the metric to automate the measurement
+        of complexity of MLES}.
+        In summary, most metrics ($13$, $86.7\%$) were considered
+        recommendable,
+        i.e., there was at least 50\% of agreement with the statement.
+      }%
+      \label{subgraph:tam:recommendation}
+    \end{subgraphic}
+    %------------------------------------------------------------------------%
+    \par\bigskip
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{\linewidth}
+      \centering
+      \includegraphics[width=0.6\linewidth]{graphics/survey/tam/likert_caption.pdf}
+      \par\medskip
+      \includegraphics[width=\linewidth]{graphics/survey/tam/potential_use_in_industry.pdf}
+      \subcaption{
+        \Emph{Potential Use in the Industry.}
+        For each metric, participants were asked about the statement
+        \Quote{If I am working at a company in the future, I would like
+        to use the metric to measure the complexity of my MLES}.
+        In summary, many metrics ($10$, $66.7\%$) were considered
+        potentially adoptable in the industry,
+        i.e., there was at least 50\% of agreement with the statement.
+      }%
+      \label{subgraph:tam:potential_use_industry}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \caption[%
+      Technology Assessment Model -- Industry Perspective%
+    ]{%
+      \Emph{Technology Assessment Model --- Industry Perspective.}
+    }%
+    \label{graph:tam:industry_perspective}
+  \end{graphic}
+  %============================================================================%
+
+  \Cref{subgraph:tam:ease_of_application} focuses on the
+  \Hi{ease of application} of the metrics.
+  For each metric, participants were asked about the statement
+    \Quote{It would be easy for me to apply the metric to measure
+    the complexity of my MLES}.
+  In summary, most metrics ($12$, $80\%$) were considered \emph{easy to apply},
+  i.e., there was at least $50\%$ of agreement with the statement.
+
+  For this statement, \cref{tab:tam_answers} highlights that
+    \Metric{Data Volume} ($22$, $81.5\%$),
+    \Metric{Data Variety} ($21$, $77.8\%$), and
+    \Metric{Model Retraining} ($23$, $92\%$)
+  received the most agreement.
+  Conversely,
+    \Metric{Data Veracity} ($8$, $29.6\%$),
+    \Metric{Code Control Density} ($7$, $25.9\%$), and
+    \Metric{Code Data Density} ($7$, $25.9\%$)
+  received the most disagreement.
+
+  \Cref{subgraph:tam:potential_adoption} focuses on the
+  \Hi{potential adoption} of the metrics.
+  For each metric, participants were asked about the statement
+    \Quote{I see a potential in the adoption of the metric to understand
+    the complexity of my MLES}.
+  In summary, all metrics were considered \emph{potentially adoptable},
+  i.e., there was at least 50\% of agreement with the statement.
+
+  For this statement, \cref{tab:tam_answers} highlights that
+    \Metric{Model Retraining} ($24$, $88.9\%$),
+    \Metric{Model Change} ($21$, $77.8\%$) and
+    \Metric{Code Processes} ($25$, $92.6\%$)
+  received the most agreement.
+  Furthermore,
+    \Metric{Code Service Ratio} ($8\%$, $29.6\%$) and
+    \Metric{Code Control Density} ($7$, $25.9\%$)
+  received the most neutral responses. 
+  Conversely,
+    \Metric{Model Flexibility} ($5$, $18.5\%$)
+  received the most disagreement.
+
+  \Cref{subgraph:tam:recommendation} focuses on the
+  \Hi{recommendation} of the metrics.
+  For each metric, participants were asked about the statement
+    \Quote{I would recommend the metric to automate the measurement
+    of complexity of MLES}.
+  In summary, most metrics ($13$, $86.7\%$) were considered
+  \emph{recommendable},
+  i.e., there was at least 50\% of agreement with the statement.
+  
+  For this statement, \cref{tab:tam_answers} highlights that
+    \Metric{Model Retraining} ($24$, $88.9\%$),
+    \Metric{Code Storages} ($22$, $81.5\%$) and
+    \Metric{Code Processes} ($21$, $77.8\%$)
+  received the most agreement.
+  Furthermore,
+    \Metric{Code Control Density} ($10$, $37\%$) and
+    \Metric{Code Service Ratio} ($8$, $29.6\%$)
+  received the most neutral responses.
+  Conversely,
+    \Metric{Data Variety} ($6$, $22.2\%$),
+    \Metric{Model Flexibility} ($6$, $22.2\%$) and
+    \Metric{Data Value} ($5$, $18.5\%$)
+  received the most disagreement.
+
+  \Cref{subgraph:tam:potential_use_industry} focuses on the
+  \Hi{potential use in the industry} of the metrics.
+  For each metric, participants were asked about the statement
+    \Quote{If I am working at a company in the future, I would like to use
+    the metric to measure the complexity of my MLES}.
+  In summary, many metrics ($10$, $66.7\%$) were considered
+  \emph{potentially adoptable in the industry},
+  i.e., there was at least 50\% of agreement with the statement.
+
+  For this statement, \cref{tab:tam_answers} highlights that
+    \Metric{Model Retraining} ($23$, $85.2\%$) and
+    \Metric{Model Change} ($21$, $77.8\%$)
+  received the most agreement.
+  Furthermore,
+    \Metric{Code Control Density} ($11$, $81.5\%$)
+  received the most neutral responses. 
+  Conversely,
+    \Metric{Data Variety} ($7$, $29.2\%$),
+    \Metric{Model Flexibility} ($7$, $29.2\%$) and
+    \Metric{Code Service Ratio} ($7$, $29.2\%$)
+  received the most disagreement.
+
+  %============================================================================%
+  \begin{landscape}
+  \begin{table}[p]
+    \centering
+    \includegraphics[width=0.93\linewidth]{tables/survey/likert-stats.pdf}
+    \caption[%
+      Technology Assessment Model --- Compilation
+    ]{%
+      \Emph{Technology Assessment Model --- Compilation.}
+      The table summarizes the same data from
+      \cref{graph:tam:personal_perspective,graph:tam:industry_perspective},
+      For each statement, each line contains the percentage of answers
+      on that level of the Likert scale; each column sums $100\%$,
+      representing the answers for that specific metric.
+      Cells are colored to highlight the highest percentages:
+      green for \emph{Agree} and \emph{Strongly Agree},
+      yellow for \emph{Neutral}, and
+      red for \emph{Disagree} and \emph{Strongly Disagree}.
+    }%
+    \label{tab:tam_answers}
+  \end{table}
+  \end{landscape}
+  %============================================================================%
+
+  \Cref{graph:acc:usefulness_vs_ease_of_use} show the perceived usefulness
+  and the perceived ease of use for the three types of \emph{MLOps
+  Complexity Metrics} --- Data, Model, Code. 
+  % \Cref{graph:acc:usefulness_vs_ease_of_use} offers a side-by-side comparison
+  % of these statistics collected in another format.
+
+  \Cref{subgraph:acc:perceived_usefulness} focuses on the
+  \Hi{perceived usefulness} of the metrics. 
+  A large majority of the participants (at least two-thirds, $66.7\%$)
+  perceived the metrics as \emph{effectively useful}.
+  In particular,
+    the Model Metrics got the best evaluation,
+    with most respondents ($11$, $40.7\%$)
+    assessing them as \emph{very effective}
+    and none as \emph{very ineffective}.
+  Furthermore,
+    the Data Metrics got the second-best evaluation,
+    with most respondents ($15$, $55.6\%$)
+    assessing them as \emph{effective}
+    and none as \emph{very ineffective}.
+  Finally,
+    the Code Metrics got the worst evaluation,
+    with two respondents ($2$, $7.4\%$)
+    considering them \emph{very ineffective}.
+  
+  In the follow-up open-ended question, P21 highlights their perceived
+  usefulness of the metrics while providing a suggestion for improvement
+  (emphasis ours):
+  %------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+     The metrics provide a compact and intuitive overview of the data-related
+     complexity of an MLES. \Hi{They appear especially useful for comparing
+     different versions of the same architecture, identifying complexity
+     trends, and supporting architectural discussions.} Their combined use is
+     more informative than interpreting each metric independently.
+     \Hi{Their usefulness could be further strengthened by providing
+     interpretation guidelines, reference ranges, or examples showing what
+     increases or decreases in each metric may imply in practice.}
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  \Cref{subgraph:acc:perceived_ease_of_use} focuses on the
+  \Hi{perceived ease of use} of the metrics. 
+  A minority of the participants (around a quarter, $25\%$)
+  perceived the metrics as \emph{hard to use},
+  while a larger cohort (more than a third, $37\%$) 
+  considered them \emph{easy to use}.
+  In particular,
+    the Data Metrics got the best evaluation,
+    with more than half of the respondents ($14$, $51.8\%$)
+    considering it \emph{easy to use}.
+  Furthermore,
+    the Code Metrics got the most neutral evaluation,
+    with most of the respondents ($11$, $40.7\%$)
+    assessing them as \emph{medium}.
+  Finally,
+    the Model Metrics got the worst evaluation,
+    with circa a quarter of the respondents ($7$, $25.9\%$)
+    considering them \emph{hard to use}.
+  
+  In the follow-up open-ended question, P15 highlights their perceived
+  ease of use of the metrics while providing a suggestion for improvement
+  (emphasis ours):
+  %------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+    \Hi{The metrics are relatively easy to understand and appear straightforward
+    to calculate when the architecture and its data flows are properly
+    documented.} The main challenge is not the mathematical calculation itself,
+    but ensuring that concepts such as a feature, a data source, a daily run,
+    and a data-flow path are identified consistently. \Hi{Additional examples or
+    measurement guidelines for ambiguous architectural situations would further
+    improve their ease of use.}
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  %============================================================================%
+  \begin{graphic}[p]
+    \centering
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/acc/perceived_usefulness-columns.pdf}
+      \subcaption{%
+        \Emph{Perceived Usefulness.}
+        A large majority of the participants (at least two-thirds, $66.7\%$)
+        perceived the metrics as \emph{effectively useful}.
+        Model Metrics got the best evaluation,
+        Data Metrics got the second-best evaluation, and
+        Code Metrics got the worst evaluation.
+      }%
+      \label{subgraph:acc:perceived_usefulness}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \par\bigskip
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/acc/perceived_ease_of_use-columns.pdf}
+      \subcaption{%
+        \Emph{Perceived Ease of Use.}
+        A minority of the participants (around a quarter, $25\%$) perceived
+        the metrics as \emph{hard to use}, while a larger cohort (more than
+        a third, $37\%$) considered them \emph{easy to use}.
+        Data Metrics got the best evaluation,
+        Code Metrics got the most neutral evaluation, and
+        Model Metrics got the worst evaluation.
+      }%
+      \label{subgraph:acc:perceived_ease_of_use}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \caption[%
+      Technology Assessment Model --- Usefulness vs. Ease of Use%
+    ]{%
+      \Emph{Technology Assessment Model --- Usefulness vs. Ease of Use}
+    }%
+    \label{graph:acc:usefulness_vs_ease_of_use}
+  \end{graphic}
+  %============================================================================%
+
+  %============================================================================%
+  % \begin{graphic}[t]
+  %   \centering
+  %   %------------------------------------------------------------------------%
+  %   \begin{subgraphic}[t]{0.50\linewidth}
+  %     \includegraphics[width=\linewidth]{graphics/survey/acc/perceived_ease_of_use-bars.pdf}
+  %     \subcaption{Perceived Ease of Use}%
+  %     \label{subgraph:acc:perceived_ease_of_use:bars}
+  %   \end{subgraphic}%
+  %   %------------------------------------------------------------------------%
+  %   \hfill%
+  %   %------------------------------------------------------------------------%
+  %   \begin{subgraphic}[t]{0.50\linewidth}
+  %     \includegraphics[width=\linewidth]{graphics/survey/acc/perceived_usefulness-bars.pdf}
+  %     \subcaption{Perceived Usefulness}%
+  %     \label{subgraph:acc:perceived_usefulness:bars}
+  %   \end{subgraphic}%
+  %   %------------------------------------------------------------------------%
+  %   \caption[%
+  %     Perceived Usefulness vs. Perceived Ease of Use%
+  %   ]{%
+  %     \Emph{Perceived Usefulness vs. Perceived Ease of Use}
+  %   }%
+  %   \label{graph:acc:usefulness_vs_ease_of_use}
+  % \end{graphic}
+  %============================================================================%
+
+  \subsection*{Critique Questions}
+  \label{subsec:survey_critique_questions}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  \Cref{graph:crit:sentiment_usefulness_vs_ease_of_use} represents a
+  quantitative view of the open-ended critique questions. They were created
+  by doing the \emph{sentiment analysis} of each of their statements.
+
+  \Cref{subgraph:crit:perceived_usefulness} presents the sentiment analysis
+  of the open ended-questions critique questions regarding the 
+  \Hi{perceived usefulness} of the metrics.
+  At least a third of the participants ($9$, $33.3\%$) made remarks
+  about the subject, with most participants showing positive feelings
+  (at least $50\%$ in all categories).
+  In particular,
+    the Data Metrics received the most comments ($15$~in total),
+    with slightly more positive feelings ($8$, $53.3\%$).
+  Furthermore,
+    the Model Metrics received the second most comments ($14$~in total),
+    with divided feelings ($7$ each, $50\%$).
+  Finally,
+    the Code Metrics received the least comments ($11$~in total),
+    but had the most positive feelings ($9$, $81.8\%)$.
+
+  This answer by P27 exemplifies a \emph{positive} statement about Model Metrics:
+  %------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+  Based on my experience, people would agree these kind of metrics are useful,
+  but they would stop worrying about them. 
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  Conversely, this answer by P23 exemplifies a \emph{negative} statement
+  about Data Metrics:
+  %------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+  I’m not sure that being able to measure the complexity of a given MLE
+  is particularly useful, at least from my experience. Code complexity
+  and COST are more relevant IMO.
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  \Cref{subgraph:crit:perceived_ease_of_use} presents the sentiment analysis
+  of the open ended-questions critique questions regarding the 
+  \Hi{perceived ease of use} of the metrics.
+  More than a third of the participants ($10$, $37\%$) made remarks
+  about the subject, with most participants showing positive feelings
+  (at least $75\%$ in all categories).
+  In particular,
+    the Data Metrics received the most comments ($16$~in total),
+    with a large rate of positive feelings ($12$, $75\%$).
+  Furthermore,
+    the Code Metrics received the second most comments ($12$~in total),
+    with the same rate of positive feelings ($9$ each, $75\%$).
+  Finally,
+    the Model Metrics received the least comments ($10$~in total),
+    but had the most positive feelings ($9$, $90\%)$.
+
+  This answer by P2 exemplifies a \emph{positive} statement about Model Metrics:
+  %------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+  All of these metrics should be easily identified and answearable through
+  basic architectural documentation that should not demand much effort to
+  obtain in a minimally organized development team.
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  Conversely, this answer by P3 exemplifies a \emph{negative} statement
+  about Code Metrics:
+  %------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+  These metrics are harder to automatically assess, since parts of MLES are
+  prone to be merged, separated or rewritten along the development processes,
+  either by a change in project goal or by evaluating bottlenecks. 
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  %============================================================================%
+  \begin{graphic}[p]
+    \centering
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/crit/sentiment-usefulness.pdf}
+      \subcaption{%
+        \Hi{Perceived Usefulness.}
+        At least a third of the participants ($9$, $33.3\%$) made remarks
+        about the subject.
+        Data Metrics had slightly more positive feelings ($8$, $53.3\%$).
+        Model Metrics had divided feelings ($7$ each, $50\%$).
+        Code Metrics had the most positive feelings ($9$, $81.8\%)$.
+      }%
+      \label{subgraph:crit:perceived_usefulness}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \par\bigskip
+    %------------------------------------------------------------------------%
+    \begin{subgraphic}[t]{\linewidth}
+      \includegraphics[width=\linewidth]{graphics/survey/crit/sentiment-ease_of_use.pdf}
+      \subcaption{%
+        \Hi{Perceived Ease of Use.}
+        More than a third of the participants ($10$, $37\%$) made remarks
+        about the subject.
+        Data Metrics had a large rate of positive feelings ($12$, $75\%$).
+        Code Metrics had the same rate of positive feelings ($9$ each, $75\%$).
+        Model Metrics had the most positive feelings ($9$, $90\%)$.
+      }%
+      \label{subgraph:crit:perceived_ease_of_use}
+    \end{subgraphic}%
+    %------------------------------------------------------------------------%
+    \caption[%
+      Sentiment Analysis --- Usefulness vs. Ease of Use%
+    ]{%
+      \Emph{Sentiment Analysis --- Usefulness vs. Ease of Use}
+    }%
+    \label{graph:crit:sentiment_usefulness_vs_ease_of_use}
+  \end{graphic}
+  %============================================================================%
+
+  \subsection*{Associative Questions}
+  \label{subsec:associative_questions}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  Finally, \cref{graph:ass:cross_reference} compiles the association between
+  metrics, as suggested by the survey respondants.
+
+  In general, participants did many \Hi{same-group associations}.
+  Among the Data Metrics, these include
+    \emph{Data Volume} and \emph{Data Velocity} ($20$),
+    \emph{Data Variety} and \emph{Data Value} ($15$), and
+    \emph{Data Volume} and \emph{Data Variety} ($13$).
+  Among Model Metrics, these include
+    \emph{Model Flexibility} and \emph{Model Dimension} ($16$),
+    \emph{Model Retraining} and \emph{Model Change} ($14$), and
+    \emph{Model Retraining} and \emph{Model Dimension} ($12$).
+  Among Code Metrics, these include
+    \emph{Code Control Density} and \emph{Code Data Density} ($11$),
+    \emph{Code Storages} and \emph{Code Data Density} ($10$), and
+    \emph{Code Processes} and \emph{Code Control Density} ($9$).
+  
+  More interestingly, though, participants also did \Hi{intergroup
+  associations}, including
+    \emph{Model Dimension} and \emph{Data Variety} ($16$),
+    \emph{Model Retraining} and \emph{Data Velocity} ($14$),
+    \emph{Code Processes} and \emph{Model Servers} ($14$),
+    \emph{Model Retraining} and \emph{Data Volume}  ($12$), and
+    \emph{Code Storages} and \emph{Data Volume} ($12$).
+
+  In the follow-up open question, P13 emphasized how there could be even
+  more associations between metrics, but it was not easy to think about
+  them while answering the survey (emphasis ours):
+  %------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+  \Hi{There are for sure many more possible associations, but these are the ones
+  that came in mind while answering the survey in the previous steps}. In
+  general, I mostly feel easier to see a closer connection between the data and
+  the models categories, and less on the code ones.
+  }\end{quote}
+  %------------------------------------------------------------------------%
+  
+  Meanwhile, P18 argued how the metrics should be interpreted
+  holistically rather than individually (emphasis ours):
+  %------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+  \Hi{I see these metrics as complementary rather than independent.}
+  Looking at them together provides a more complete view of
+  where architectural complexity comes from.
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  Finally, P26 underlined the strong connection between Data Metrics
+  and Model Metrics, which had the highest intergroup associations:
+  %------------------------------------------------------------------------%
+  \begin{quote}\small\Quote{
+  I can't think very well about code metrics associations, but \Hi{I can
+  see value in associations of model and data metrics to evaluate complexity
+  of MLES because they can have strong correlation between them.}
+  }\end{quote}
+  %------------------------------------------------------------------------%
+
+  %============================================================================%
+  \begin{graphic}[p]
+    \centering
+    \includegraphics[width=0.8\linewidth]{graphics/survey/survey-cross_reference.pdf}
+    \caption[%
+      Survey --- Co-occurrence of Metrics (Heatmap)%
+    ]{%
+      \Emph{Association of MLOps Complexity Metrics --- Survey.}
+      The heatmap uses the color gradient to represent the largest co-occurrence.
+      Each line and column contains one of the \emph{MLOps Complexity Metrics}
+      defined in \cref{chap:complexity_model}. The matrix is symmetric, i.e.,
+      cells $(i, j) = (j, i)$. The highest number of associations concentrate
+      between metrics of the same group, but they also happen between groups, in
+      particular Model Metrics and Data Metrics.
+    }%
+    \label{graph:ass:cross_reference}
+  \end{graphic}
+  %============================================================================%
+
+  % \pagebreak
+
+\section{Discussion}
+\label{sec:survey_discussion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  This section discusses the results of the survey, providing an answer for
+  \cref{srq:3.1}.
+
+  %----------------------------------------------------------------------------%
+  \begin{RevisitSubResearchQuestion}{3.1}
+    To what extent do the developers of MLES \emph{accept} the metrics?
+  \end{RevisitSubResearchQuestion}
+  %----------------------------------------------------------------------------%
+
+  To measure how industry professionals can \emph{accept} the
+  \emph{MLOps Complexity Metrics}, this chapter proposed the use
+  of a \emph{survey}.
+  Developers of MLES were exposed to the metrics for the first time while
+  answering a questionnaire that adapts the Technology Assessment Model%
+  ~\cite{Davis:1989:UserAcceptanceUsefulnessEaseOfUse,
+  Chuttur:2009:OverviewTechnologyAcceptanceModel},
+  which divides the idea of \emph{user acceptance} into two concepts:
+  \emph{perceived usefulness} and \emph{perceived ease of use}.
+
+  On the one hand, as shown in \cref{subgraph:acc:perceived_usefulness},
+  a large majority of the participants ($66.7\%$) perceived the metrics as
+  \emph{effectively useful}. Among those who answered the open-ended
+  questions ($33.3\%$), most of them showed positive feelings (at least $50\%$
+  in all categories).
+  This fact was highlighted by P21:
+  \Quote{[The metrics] appear especially useful for comparing different versions
+  of the same architecture, identifying complexity trends, and supporting
+  architectural discussions.}
+
+  On the other hand, as shown in \cref{subgraph:acc:perceived_ease_of_use},
+  a minority of the participants ($25\%$) perceived the metrics
+  as \emph{hard to use}, while a larger cohort ($37\%$) considered them
+  \emph{easy to use}. Among those who answered the open-ended questions 
+  ($37\%$), a majority of them showed positive feelings (at least $75\%$
+  in all categories).
+  The caveat regarding their usage was highlighted by P15:
+  \Quote{The metrics are relatively easy to understand and appear
+  straightforward to calculate when the architecture and its data flows are
+  properly documented.}
+
+  Considering the other questions related to the Technology Assessment Model,
+  inspired by the research of \textcite{Vasileiou:2025:IaC}, participants
+  considered the metrics:
+  %----------------------------------------------------------------------------%
+  \begin{itemize}
+    \item \emph{easy to apply}
+            --- $12/15$ metrics per \cref{subgraph:tam:ease_of_application},
+    \item \emph{potentially adoptable}
+            --- $15/15$ metrics per \cref{subgraph:tam:potential_adoption},
+    \item \emph{recommendable}
+            --- $13/15$ metrics per \cref{subgraph:tam:recommendation}, and
+    \item \emph{potentially adoptable in the industry}
+            --- $10/15$ metrics per \cref{subgraph:tam:potential_use_industry}.
+  \end{itemize}
+  %----------------------------------------------------------------------------%
+  To be counted above, most of the $27$ industry professionals agreed with
+  the corresponding statement about a metric.
+
+  Therefore, \Hi{the data collected from the participants indicate
+  a high level of acceptance of the metrics}.

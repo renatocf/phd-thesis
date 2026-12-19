@@ -1,0 +1,1014 @@
+%!TeX root=../thesis.tex
+%("dica" para o editor de texto: este arquivo é parte de um documento maior)
+% para saber mais: https://tex.stackexchange.com/q/78101/183146
+
+% - Methodology
+
+\chapter{Background}
+\label{chap:background}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\epigrafe{%
+``Can machines think?'' This should begin with definitions of the meaning
+of the terms ``machine'' and ``think.''
+}{Alan Turing, \Quote{\citetitle{Turing:1950:ImitationGame}}
+~\cite{Turing:1950:ImitationGame}}
+
+\emph{What are the dimensions of complexity that affect MLES?}
+This chapter investigates the different facets of \emph{complexity}.
+First, \cref{sec:bg_sms} describes the steps of a Systematic
+Mapping Study~(SMS)~\cite{Wohlin:2024:SystematicLiteratureStudies,
+Petersen:2008:SystematicMappingStudies}. Then, \cref{sec:bg_taxonomy}
+details the resulting taxonomy about the complexity of MLES%
+~\cite{Usman:2017:TaxonomiesSoftwareEngineering,
+Nickerson:2013:TaxonomiesInformationSystems}.
+% For~both~techniques, this chapter first introduces the methodology,
+% then discusses the results.
+Both the SMS and the taxonomy provide the theoretical background for this
+research and support the upcoming chapters.
+
+\section{Systematic Mapping Study}
+\label{sec:bg_sms}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% What is a Systematic Mapping Study?
+According to~\textcite{Wohlin:2024:SystematicLiteratureStudies}, there are
+two types of \emph{Systematic Literature Studies} for software engineering:
+%------------------------------------------------------------------------------%
+\begin{itemize}
+    \item \emph{Systematic Literature Reviews}~(SLRs),
+          focused on synthesizing knowledge about a specific area; and
+    \item \emph{Systematic Mapping Studies}~(SMSs),
+          focused on structuring an overview about a broader area.
+\end{itemize}
+%------------------------------------------------------------------------------%
+This has implications for the breadth of the research questions they usually
+address~\cite{Wohlin:2024:SystematicLiteratureStudies}.
+
+This research adopts the latter method --- Systematic Mapping Study ---
+to understand how the literature about MLES regards the concept of
+\emph{complexity}.
+
+  \subsection{Methodology}
+  \label{subsec:sms_methodology}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  % How do you traditionally do a Systematic Mapping Study?
+  The methodology adopted for this SMS takes inspiration from the protocol
+  designed by \textcite{Petersen:2008:SystematicMappingStudies}, who proposes
+  the steps shown in \cref{tab:sms_methodology_peterson}.
+  
+  %----------------------------------------------------------------------------%
+  \input{tables/sms/methodology-peterson}
+  %----------------------------------------------------------------------------%
+  
+  % How did we do our Systematic Mapping Study?
+  This study makes an adaptation of this protocol.
+  
+  First, it augments the \emph{search}~(\hyperref[method:p1]{P1}) step based on
+  two techniques: adding all papers published in known conferences or workshops
+  in the field of SE4AI and executing backwards snowballing on the papers found
+  in the query~\cite{Wohlin:2014:Snowballing}.
+  
+  Second, it modifies the \emph{keywording}~(\hyperref[method:p3]{P3}) step
+  by applying it on \emph{snippets} of papers rather than on the \emph{abstract}
+  of the papers. These snippets were extracted automatically from the papers via
+  a Python script. This way, the researchers could focus on sentences that had
+  the terms of interest for this research.
+  
+  In summary, the methodology adopted for this SMS is composed of the steps
+  in \cref{tab:sms_methodology_thesis}.
+  
+  %----------------------------------------------------------------------------%
+  \input{tables/sms/methodology-thesis}
+  %----------------------------------------------------------------------------%
+
+  \subsection*{M0 --- Research Questions}
+  \label{subsec:m0_research_questions}
+  %============================================================================%
+
+  The primary goal of this SMS is to \emph{identify the dimensions of complexity
+  that affect MLES}. In~particular, this study aims to categorize which elements,
+  according to literature, lead to the \emph{architectural} complexity of these
+  MLES.
+
+  The secondary goal of this SMS is to \emph{understand the general trends of
+  publications about MLES}. In~particular, this study aims to categorize
+  paper types, with a particular interest in understanding which papers
+  proposed \emph{reference architectures} for MLES.
+  
+  Formally, these goals can be summarized as the following research questions:
+
+  %----------------------------------------------------------------------------%
+  \begin{SMSResearchQuestion}
+    Which \emph{temporal trends} can be observed in publications regarding
+    MLES and MLOps?
+  \end{SMSResearchQuestion}
+  %----------------------------------------------------------------------------%
+
+  %----------------------------------------------------------------------------%
+  \begin{SMSResearchQuestion}
+    Which categories can be observed when publications refer to
+    \emph{complexity} regarding MLES?
+  \end{SMSResearchQuestion}
+  %----------------------------------------------------------------------------%
+
+  %----------------------------------------------------------------------------%
+  \begin{SMSResearchQuestion}
+    What is the distribution of publications within and among these categories?
+  \end{SMSResearchQuestion}
+  %----------------------------------------------------------------------------%
+
+  \subsection*{M1 --- Search}
+  \label{subsec:m1_search}
+  %============================================================================%
+
+  The first step for the identification of primary studies was based on a
+  search query, which is illustrated in \cref{diag:SMS_query}. The query
+  included papers whose title or abstract contained the term \Quote{MLOps}
+  or different variants of terms related to MLES, such as \Quote{ML-Based Systems}.
+  Moreover, considering the primary goal of the SMS, it filters documents
+  whose body contains the terms \Quote{complex}, \Quote{complexity} or
+  \Quote{complexities}. The query was run in the period from
+  2015-01-01 to 2026-06-31.
+
+  The search query was executed in the \href{https://dl.acm.org/}{ACM Digital
+  Library} over the \Quote{The ACM Guide to Computing Literature}
+  \footnote{\label{foot:acm_guide_computing_literature}%
+  \url{https://libraries.acm.org/digital-library/acm-guide-to-computing-literature}}.
+  The choice of the database was made by its coverage: according to ACM, this
+  database \Quote{includes all the content from The ACM Full-Text Collection
+  along with citations, and links where possible, to all other publishers in
+  computing}. This search resulted in $300$ papers retrieved.
+
+  The second step for the identification of primary studies was based on
+  conferences. All papers from two conferences were included:
+  %----------------------------------------------------------------------------%
+  \begin{itemize}
+    \item International Conference on AI Engineering (CAIN)
+          \footnote{\label{conf:CAIN}\url{https://conf.researchr.org/series/cain}}
+    \item International Workshop on Responsible AI Engineering (RAIE)
+          \footnote{\label{conf:RAIE}\url{https://conf.researchr.org/series/raie}}
+  \end{itemize}
+  %----------------------------------------------------------------------------%
+
+  CAIN has been organized since 2020 (starting as a workshop named WAIN),
+  whereas RAIE has been organized since 2022. Both events focus on publications
+  about \emph{AI Engineering} and are co-located with the International
+  Conference of Software Engineering (ICSE).
+
+  In total, there were $173$~papers published at CAIN (and WAIN) and
+  $29$~papers published at RAIE, resulting in $202$~extra papers included
+  from both conferences.
+
+  After \hyperref[subsec:m1_search]{step M1}, $502$~papers remained
+  for analysis, as illustrated in \cref{diag:SMS_steps} (1).
+
+  %============================================================================%
+  \begin{diagram}[t]
+    \centering
+    \includegraphics[width=\linewidth]{diagrams/SMS/query.pdf}
+    \caption[%
+      Systematic Mapping Study -- Search Query%
+    ]{%
+      \Emph{SMS Search Query.}
+      The query was executed in the \href{https://dl.acm.org/}{ACM Digital
+      Library} over the \Quote{The ACM Guide to Computing Literature}%
+      \footref{foot:acm_guide_computing_literature}.
+      The query includes papers whose title or abstract contains
+      \Quote{MLOps} or variations of terms for MLES. Moreover, it filters
+      documents whose body contains \Quote{complex}, \Quote{complexity}
+      or \Quote{complexities}. The query was run in the period between
+      2015-01-01 to 2026-06-31.
+    }
+    \label{diag:SMS_query}
+  \end{diagram}
+  %============================================================================%
+
+  \subsection*{M2 --- Deduplication}
+  \label{subsec:m2_deduplication}
+  %============================================================================%
+
+  Considering the inclusion of conferences for finding primary studies,
+  some of these papers also appeared in the results of the search query
+  executed in \hyperref[subsec:m1_search]{step M1}.
+
+  In total, there were $17$~papers published at CAIN (or WAIN) and
+  $4$~papers published at RAIE that also appeared in the search results.
+  Therefore, $156$~papers from CAIN and $25$~papers from RAIE had not
+  been covered by the search query, which showcases the value of adding
+  the proceedings of these events explicitly to find primary studies.
+  Conversely, $279$~papers in the search results came from other sources.
+
+  After \hyperref[subsec:m2_deduplication]{step M2}, $481$~papers remained
+  for analysis, as illustrated in \cref{diag:SMS_steps} (2).
+
+  \subsection*{M3 --- Backwards Snowballing}
+  \label{subsec:m3_backwards_snowballing}
+  %============================================================================%
+
+  Using the pool of $481$~papers from \hyperref[subsec:m2_deduplication]{step M2},
+  \emph{backwards snowballing} was executed inspired by the methodology proposed
+  by \textcite{Wohlin:2014:Snowballing}.
+  
+  To include a paper in the reference list of another paper, three criteria
+  were evaluated, as listed by~\cref{tab:criteria_snowballing}.
+
+  %----------------------------------------------------------------------------%
+  \input{tables/sms/criteria-snowballing}
+  %----------------------------------------------------------------------------%
+
+  Once the paper was found, parts of its abstract or body were read to take
+  the final decision of including or excluding the paper, as recommended
+  by~\textcite{Wohlin:2014:Snowballing}. In total, $208$ papers were
+  added by backwards snowballing. The oldest paper that complied
+  with the criteria was from $1999$.
+
+  After \hyperref[subsec:m3_backwards_snowballing]{step M3}, $689$~papers
+  remained for analysis, as illustrated in \cref{diag:SMS_steps} (3).
+
+  \subsection*{M4 --- Screening}
+  \label{subsec:m4_screening}
+  %============================================================================%
+
+  To filter the papers that had to be analyzed, a two-step process was executed.
+
+  % First, if a paper was \emph{inaccessible}, i.e., it could not be downloaded
+  % because its content was behind a paywall, then it was excluded.
+
+  First, all the \emph{abstracts} of the papers were screened to classify
+  the papers into different types. This categorization was based on the
+  \emph{main content} of the paper (inferred from the abstract),
+  according to the definitions listed in \cref{tab:criteria_paper_types}.
+
+  %----------------------------------------------------------------------------%
+  \input{tables/sms/criteria-paper_types}
+  %----------------------------------------------------------------------------%
+  
+  Papers classified as
+    \hyperref[ec:1]{techniques}~($63$),
+    \hyperref[ec:2]{practices}~($60$),
+    \hyperref[ec:3]{tools}~($50$),
+    \hyperref[ec:4]{models}~($43$),
+    \hyperref[ec:5]{security}~($31$), or
+    \hyperref[ec:6]{education}~($12$)
+  were excluded~[\hyperref[ec:1]{E1}--\hyperref[ec:6]{E6}].
+  Moreover, some papers were considered \hyperref[ec:7]{inaccessible}~($3$)
+  because they were behind a paywall that could not be circumvented%
+  \footnote{The access was attempted with the licenses owned by the libraries
+  of the University of São Paulo (USP), Tilburg University (TiU)
+  and the Technical University of Eindhoven (TUe).},
+  so they were also excluded~[\hyperref[ec:7]{E7}].
+  In total, $262$~out of $689$~papers were removed.
+  
+  Conversely,
+    \hyperref[ic:1]{case studies}~($110$),
+    \hyperref[ic:2]{surveys}~($109$),
+    \hyperref[ic:3]{experience reports}~($55$),
+    \hyperref[ic:4]{vision papers}~($52$),
+    \hyperref[ic:5]{interview studies}~($42$),
+    \hyperref[ic:6]{controlled experiments}~($23$),
+    \hyperref[ic:7]{repository mining}~($22$), and
+    \hyperref[ic:8]{patterns}~($15$)
+  were included~[\hyperref[ic:1]{I1}--\hyperref[ic:8]{I8}].
+  Therefore, $427$~papers out of $689$~remained for analysis.
+
+  Second, all the \emph{body} of the papers was screened to ensure they
+  contained specific keywords. In particular, the keywords of interest were
+  the same as those used in the \hyperref[subsec:m1_search]{search query},
+  as illustrated in \cref{tab:criteria_paper_keywords}.
+  The goal was to guarantee that papers obtained from the conferences or
+  gathered from \hyperref[subsec:m3_backwards_snowballing]{step M3}
+  comply with this requirement.
+
+  Papers that contained the keywords
+    \Quote{complex} only~($111$),
+    \Quote{complexity} only~($37$), or
+    \Quote{complexities} only~($2$)
+  were included.
+  Furthermore, papers containing a combination of keywords were also
+  possible, including
+    \Quote{complex} and \Quote{complexity}~($179$),
+    \Quote{complex} and \Quote{complexities}~($7$),
+    \Quote{complexity} and \Quote{complexities}~($1$), or
+    all together ($47$).
+  In total, $384$~papers with \emph{at least one} of the keywords
+  were included~[\hyperref[ic:1s]{I*1}--\hyperref[ic:3s]{I*3}].
+
+  %----------------------------------------------------------------------------%
+  \input{tables/sms/criteria-paper_keywords}
+  %----------------------------------------------------------------------------%
+
+  After \hyperref[subsec:m4_screening]{step M4}, $384$~papers remained for
+  analysis, as illustrated in \cref{diag:SMS_steps} (4.\#) between steps
+    4.1~[\hyperref[ec:1]{E1}--\hyperref[ec:7]{E7}],
+    4.2~[\hyperref[ic:1]{I1}--\hyperref[ic:8]{I8}], and
+    4.3~[\hyperref[ic:1s]{I*1}--\hyperref[ic:3s]{I*3}].
+
+  \subsection*{M5 --- Processing}
+  \label{subsec:m5_processing}
+  %============================================================================%
+
+  Before the final pool of papers was analyzed, this step processed them to
+  extract the snippets of paper whose content would help answer the research
+  questions raised at \hyperref[subsec:m0_research_questions]{step M0}.
+  For the purpose of this SMS, a \emph{snippet} was defined as a phrase that
+  contains the keyword \Quote{complex}, \Quote{complexity} or \Quote{complexity}.
+
+  The extraction of phrases was made via a custom Python script that
+  combines the
+    \href{https://pymupdf.readthedocs.io/en/latest/index.html}{PyMuPDF} library
+  to parse PDF files with
+    \href{https://www.nltk.org/}{NLTK}
+  to adjust text.
+  The result was a markdown file containing the snippets, prepared for
+  \hyperref[subsec:m6_keywording]{keywording}.
+  
+  From the $384$~eligible papers, a total of $2654$~snippets of text were
+  extracted by matching the affix \Quote{complex}.
+  Most snippets contained the keyword
+    \Quote{complex} only~($1498$),
+    \Quote{complexity} only~($1009$), or
+    \Quote{complexities} only~($111$).
+  Furthermore, few contained a combination of keywords, such as
+    \Quote{complex} and \Quote{complexity}~($28$),
+    \Quote{complex} and \Quote{complexities}~($2$),
+    \Quote{complexity} and \Quote{complexities}~($1$).
+  No snippet contained all terms~($0$).
+  Finally, $5$~snippets matched other strings containing the affix
+  \Quote{complex}. Notably, $3$~of them contained the adverb \Quote{complexly}.
+
+  After \hyperref[subsec:m5_processing]{step M5}, $2654$~snippets were
+  available for analysis, as illustrated in \cref{diag:SMS_processing} (5).
+
+  %============================================================================%
+  \begin{diagram}[p]
+    \centering
+    \includegraphics[width=\linewidth]{diagrams/SMS/steps.pdf}
+    \caption[%
+      Systematic Mapping Study --- Phases
+    ]{
+      \Emph{SMS Phases.}
+      The execution of the systematic mapping had four phases: search,
+      deduplication, snowballing, and screening (exclusion / inclusion
+      criteria).
+      Besides the query, all papers from the CAIN and RAIE conferences were
+      included for screening (\hyperref[method:t1]{1}), totaling $502$~papers.
+      Then, deduplication (\hyperref[method:t2]{2}) removed any papers that
+      occurred twice, resulting in $481$~papers. Next, backwards snowballing
+      (\hyperref[method:t3]{3}) was applied, resulting in $689$~papers.
+      In the first round of screening, papers had their abstracts evaluated.
+      $262$~papers were excluded (\hyperref[method:t4]{4.1}) and
+      $427$~papers remained (\hyperref[method:t4]{4.2}) based on
+      the classification of their paper type and accessibility.
+      In the second round of screening, papers had their bodies evaluated.
+      $384$~papers were included (\hyperref[method:t4]{4.3})
+      if they contained either the keywords ``complex'',
+      ``complexity'', or ``complexities''.
+    }
+    \label{diag:SMS_steps}
+  \end{diagram}
+  %============================================================================%
+  
+  %============================================================================%
+  \begin{diagram}[p]
+    \centering
+    \includegraphics[width=0.8\linewidth]{diagrams/SMS/processing.pdf}
+    \caption[%
+      Systematic Mapping Study --- Processing
+    ]{
+      \Emph{SMS Processing.}
+      From the $384$~eligible papers, a total of $2654$~snippets of text were
+      extracted by matching the affix ``complex''. Most snippets contain a single
+      instance of the keywords ``complex'', ``complexity'', or ``complexities''.
+      Few contain a combination of them. $5$~snippets did not fit this
+      classification because they matched other strings containing ``complex''.
+      Notably, $3$~of them contained the adverb ``complexly''.
+    }
+    \label{diag:SMS_processing}
+  \end{diagram}
+  %============================================================================%
+
+  \subsection*{M6 --- Keywording}
+  \label{subsec:m6_keywording}
+  %============================================================================%
+
+  The keywording step followed a methodology of \emph{coding}%
+  ~\cite{Seaman:1999:QualitativeMethods}. First, a set of $78$~papers
+  corresponding to $286$~snippets was used as a \emph{seed} to determine
+  the codes that would be used to classify the papers. This process was
+  executed by the author of the thesis.
+
+  The process started with a set of $21$~\emph{preformed codes}%
+  ~\cite{Seaman:1999:QualitativeMethods}, i.e., a start list,
+  including: the three axes of change of MLES~\cite{Sato:2019:CD4ML}
+  (\Code{data}, \Code{model}, \Code{code}), the key concepts
+  related to SE4AI (\Code{MLES}, \Code{MLOps}, \Code{CD4ML}),
+  and the $15$~\emph{MLOps Complexity Metrics} to be introduced in
+  \cref{chap:complexity_model}.
+  % In~total, $21$ preformed codes were chosen.
+  Furthermore, this pass also resulted in $24$~\emph{postformed codes}%
+  ~\cite{Seaman:1999:QualitativeMethods}, i.e., codes that were created
+  during the coding process. At the end, $45$ codes were available.
+
+  Two auxiliary codes were also created:
+  %----------------------------------------------------------------------------%
+  \begin{itemize}
+    \item  \Code{reference} to mark snippets that extracted titles
+           from the bibliography of papers and therefore did not
+           contain any content; and
+    \item  \Code{ignore} to mark snippets whose content was unrelated
+           to the \hyperref[subsec:m0_research_questions]{primary goal
+           of the SMS} and therefore should be skipped from the analysis.
+  \end{itemize}
+  %----------------------------------------------------------------------------%
+  A remarkable example of the use of the \Code{ignore} code includes
+  references to complexity of areas unrelated to software, which occurred
+  in cross-domain publications.
+  
+  After \hyperref[subsec:m6_keywording]{step M6}, $47$~codes had been
+  defined. In total, $286$~snippets received $470$~keywords,
+  with no snippets assigned \Code{ignore} or \Code{reference} keywords.
+  Notwithstanding, this initial, exploratory mapping was ignored during
+  \hyperref[subsec:m7_mapping]{step M7}.
+
+  \subsection*{M7 --- Mapping}
+  \label{subsec:m7_mapping}
+  %============================================================================%
+
+  For the final mapping, the full set of $384$~papers corresponding to
+  $2654$~snippets was evaluated. This process was executed by the
+  EngD trainee Aditya Dhinavahi.
+
+  The process started with the set of $47$ codes available from the
+  \hyperref[subsec:m6_keywording]{step M6}. During the mapping process,
+  another seven \emph{postformed codes}~\cite{Seaman:1999:QualitativeMethods}
+  emerged and were added to the set of codes in agreement with the author
+  of the thesis.
+
+  After \hyperref[subsec:m7_mapping]{step M7}, $54$~codes had been defined.
+  In total, $2654$~snippets received $5436$~keywords, with $293$~snippets
+  assigned the \Code{ignore} keyword and $100$~snippets assigned
+  \Code{reference} keyword.
+
+  \subsection{Discussion}
+  \label{subsec:sms_discussion}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  
+  This section discusses the results of the SMS, providing answers for the
+  research questions raised in \hyperref[subsec:m0_research_questions]{step M0}.
+
+  \subsection*{RQ$^\dagger$1 --- Temporal Trends}%
+  \label{subsec:sms_rq1}%
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  %------------------------------------------------------------------------------%
+  \begin{graphic}[p]
+    \centering
+    \includegraphics[width=\linewidth]{graphics/SMS/publications-count-since-2015.pdf}
+    \caption[Count of Publications about MLES (2015--2026)]{
+      \Emph{Count of Publications about MLES} from 2015 to 2026.
+      The graphic demonstrates the steady growth in the number of papers
+      referring to variations of \Quote{MLES} or to \Quote{MLOps}.
+      Data was collected until June 2026. 
+      In 2015, the paper \Quote{\citetitle{Sculley:2015:HiddenTechnicalDebtMLSystems}}
+      by \textcite{Sculley:2015:HiddenTechnicalDebtMLSystems} can be considered
+      one of the seminal papers that helped start the field of MLOps.
+    }
+    \label{graph:publications_count_since_2015}
+  \end{graphic}
+  %------------------------------------------------------------------------------%
+
+  %------------------------------------------------------------------------------%
+  \begin{graphic}[p]
+    \centering
+    \includegraphics[width=\linewidth]{graphics/SMS/publications-type-since-2015.pdf}
+    \caption[Types of Publications about MLES (2015--2026)]{
+      \Emph{Types of Publications about MLES} from 2015 to 2026.
+      Papers were classified according to their main content, following the
+      criteria listed in \cref{tab:criteria_paper_types}.
+      Data was collected until June 2026.
+      In 2019, big companies like Microsoft~\cite{Amershi:2019:SE4MLCaseStudy}
+      started sharing their success stories about MLES deployed at scale.
+    }
+    \label{graph:publications_type_since_2015}
+  \end{graphic}
+  %------------------------------------------------------------------------------%
+ 
+  %----------------------------------------------------------------------------%
+  \begin{RevisitSMSResearchQuestion}{1}
+    Which \emph{temporal trends} can be observed in publications regarding
+    MLES and MLOps?
+  \end{RevisitSMSResearchQuestion}
+  %----------------------------------------------------------------------------%
+
+  During \hyperref[subsec:m3_backwards_snowballing]{step M3}, a total of
+  $689$~papers about MLES were collected for screening.
+  \Cref{graph:publications_count_since_2015} shows the growth in the number
+  of publications between 2015 and 2026.
+
+  The year 2015 was chosen as the cutoff for the graphic because it was the year
+  of publication of \Quote{\citetitle{Sculley:2015:HiddenTechnicalDebtMLSystems}}
+  by \mbox{\textcite{Sculley:2015:HiddenTechnicalDebtMLSystems}}.
+  This seminal paper helped start SE4AI as a field, and it is one of the
+  most cited by the other publications in the area. Although the step of
+  \hyperref[subsec:m3_backwards_snowballing]{backwards snowballing}
+  led to the inclusion of older papers~\cite{Zhang:2003:MLAndSWE,
+  Deugo:1999:PatternsForIntelligentSWE}, such publications were pioneers
+  in discussing concepts related to SE4AI before the field came to be.
+
+  \Cref{graph:publications_type_since_2015} shows the different types of
+  publications between 2015 and 2026, classified according to their main content
+  per the criteria listed in \cref{tab:criteria_paper_types}.
+
+  In 2019, the seminal paper \Quote{\citetitle{Amershi:2019:SE4MLCaseStudy}}
+  by \textcite{Amershi:2019:SE4MLCaseStudy} helped showcase how big tech
+  companies such as Microsoft were successfully generating business
+  value by delivering MLES. This industry trend towards productionizing
+  Data Science raised interest towards MLOps in the industry, as discussed
+  in 2020 by \textcite{Tamburri:2020:SustainableMLOps}.
+  % These factors offer good clues for the acceleration in the number
+  % of publications that occurred in 2020.
+
+  Another factor that should be accounted for is the COVID-19 pandemic,
+  which accelerated technology adoption through many sectors%
+  ~\cite{McKinsey:2020:COVIDPushedTechTippingPoint, UNCTAD:2021:COVID+Ecommerce},
+  causing a boom in investments and hiring in the tech field%
+  ~\cite{Orosz:2021:InsaneTechHiringMarket, NYT:2022:TechCompaniesFaceCrisisHiring},
+  particularly in data-related jobs~\cite{Orosz:2021:FollowUpTechHiringMarket}.
+  These ``times of prosperity'' in the industry may explain the growth in papers
+  classified as \hyperref[ic:3]{experience reports} and \hyperref[ec:2]{practices}, 
+  whose publication is often made in industry-focused tracks at conferences.
+
+  Furthermore, due to the public healthcare emergency, most scientific conferences
+  were forced to be held remotely~\cite{Mubin:2021:ComputerScienceConferencesCOVID,
+  Kalia:2020:AdaptingConferencesCOVID}, making it easier for researchers from all
+  around the world to submit --- and eventually participate --- in conferences
+  once inaccessible~\cite{Subramanya:2020:ImpactCOVIDScientificCommunity}.
+  This may also account for the overall growth in papers that are typically
+  ``academic'', such as \hyperref[ic:2]{surveys}. This is a good indicator of
+  the ``hotness'' of the subject between 2020 and 2022 since such papers are often
+  made by PhDs and early carreer researchers.
+
+  In 2023, the status quo changed again. The post-pandemic rebound
+  negatively affected the amount of investments available in the 
+  industry as well as the job market~\cite{Orosz:2022:DotcomBustVibes}.
+  Meanwhile, the majority of conferences resumed being held in person%
+  ~\cite{Goodale:2026:ReversionInPersonConferencesPostCOVID}. Such
+  factors may have influenced the decrease in the number of papers
+  observed between 2022 and 2023, after years of steady growth.
+
+  Notwithstanding, the year 2023 also sparked a new wave of popularity for
+  AI after ChatGPT became the fastest-growing consumer application in history%
+  ~\cite{Hu:2023:ChatGPTFastestGrowingUserBase}. As this new generation of
+  Large Language Models (LLMs) reached users as a consumer application,
+  MLOps and MLES gained a new wave of popularity, now associated with new
+  Generative AI (GenAI) and Agentic Development. Therefore, 2024 and 2025
+  resumed the growth.
+
+  Finally, as of June 2026, it is impossible to ascertain if the year
+  will continue the current trend. However, there are good odds in favor
+  of so. Considering the procedure used to collect the papers explained in
+  \hyperref[subsec:m1_search]{step M1}, a significant number of papers was
+  brought from the CAIN\footref{conf:CAIN} and RAIE\footref{conf:RAIE}
+  conferences were included. The procedures from the 2026 edition of both
+  --- released with the procedures of ICSE --- have not been released yet.
+  Therefore, a significant number of papers about SE4AI are still expected
+  to be published until late 2026.
+
+  \subsection*{RQ$^\dagger$2 --- Categories}
+  \label{subsec:sms_rq2}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  %----------------------------------------------------------------------------%
+  \begin{RevisitSMSResearchQuestion}{2}
+    Which categories can be observed when publications refer to
+    \emph{complexity} regarding MLES?
+  \end{RevisitSMSResearchQuestion}
+  %----------------------------------------------------------------------------%
+
+  According to \hyperref[subsec:m4_screening]{step M4}, only $384$ papers
+  had the words \Quote{complex}, \Quote{complexity}, or \Quote{complexities}.
+  Therefore, they were the only sample of interest for this research
+  question. In \hyperref[subsec:m5_processing]{step M5}, their body
+  was processed to generate $2654$ snippets containing these keywords.
+
+  After \hyperref[subsec:m6_keywording]{step M6} and \hyperref[subsec:m7_mapping]{M7},
+  a total of $54$~codes have been created by analyzing these snippets.
+  They include
+    $21$ \emph{preformed codes} from a start list and
+    $33$ \emph{postformed codes} that emerged during the mapping process.
+  Furthermore, they can be divided into three groups:
+  %----------------------------------------------------------------------------%
+  \begin{itemize}
+    \item \Hi{auxiliary codes}, including
+            \Code{reference} and
+            \Code{ignore},
+          whose semantics have been previously described in
+          \hyperref[subsec:m6_keywording]{step M6};
+    \item \Hi{broad scope codes}, including
+            \Code{data},
+            \Code{model} and
+            \Code{team},
+          which are named with a \emph{simple noun}
+          and describe general concepts; and
+    \item \Hi{narrow scope codes}, including
+            \Code{data-volume},
+            \Code{model-servers}, and
+            \Code{team-skill},
+          which are named with \emph{composed nouns}
+          and describe more specific concepts.
+  \end{itemize}
+  %----------------------------------------------------------------------------%
+
+  \Cref{app:chap:sms_codes} contains examples of the codes. For each code,
+  \cref{tab:sms_codes} provides a representative snippet --- chosen by the
+  researchers --- that illustrates the intended semantics behind that code.
+
+  The natural grouping of the codes provides an opportunity to further organize
+  this knowledge so practitioners and researchers may take advantage of it%
+  ~\cite{Usman:2017:TaxonomiesSoftwareEngineering,
+  Nickerson:2013:TaxonomiesInformationSystems}.
+  Therefore, \cref{sec:bg_taxonomy} proposes to build a \Hi{taxonomy}
+  to formalize this knowledge.
+
+  %----------------------------------------------------------------------------%
+  \begin{landscape}
+  \begin{graphic}[p]
+    \centering
+    \includegraphics[width=\linewidth]{graphics/SMS/codes-per-year.pdf}
+    \caption[%
+      Systematic Mapping Study --- Codes Attributed Per Year%
+    ]{%
+      \Emph{Codes Attributed per Year.}
+      The heatmap uses a color gradient to highlight the largest numbers.
+      Each column represents one of $47$ codes, including \emph{auxiliary codes}
+      and the \emph{narrow scope codes}. Each line represents a year when at least
+      one of the $384$ papers was published.
+      The rightmost column contains the total number of codes mapped per year.
+      The bottom line contains the total number of papers mapped per code.
+      The code \texttt{se4ai-mles} was the most mapped in total ($182$)
+      in a year ($46$ in 2025). The growth of codes mapped per year follows
+      the growth in number of papers shown by
+      \cref{graph:publications_count_since_2015}.
+    }
+    \label{graph:codes-per-year}
+  \end{graphic}
+  \end{landscape}
+  %----------------------------------------------------------------------------%
+
+  \subsection*{RQ$^\dagger$3 --- Distribution}
+  \label{subsec:sms_rq3}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  %----------------------------------------------------------------------------%
+  \begin{RevisitSMSResearchQuestion}{3}
+    What is the distribution of publications within and among these categories?
+  \end{RevisitSMSResearchQuestion}
+  %----------------------------------------------------------------------------%
+
+  \Cref{graph:codes-per-year} shows the number of publications mapped to codes,
+  both in total and by year. Each column represents one of $47$ codes, including
+  the \emph{auxiliary codes} and the \emph{narrow scope codes}. Each line represents
+  a year when at least one of the $384$ papers was published.
+
+  The number of codes mapped follows the growth in number of papers shown by
+  \cref{graph:publications_count_since_2015}. For that reason, 2025 had the
+  largest number of keywords mapped ($487$).
+  
+  The code \Code{se4ai-mles} was the most mapped ($182$ papers)
+  and in a year ($46$ papers in 2025). The code \Code{ignore}
+  was the second most mapped ($150$ papers).
+  However, considering the semantics associated with the \emph{auxiliary codes},
+  previously described in \hyperref[subsec:m6_keywording]{step M6},
+  it was expected that both \Code{ignore} and \Code{reference}
+  would be mapped frequently.
+
+  Considering only the \emph{narrow scope codes}, the most mapped codes were:
+  %----------------------------------------------------------------------------%
+  \begin{multicols}{2}%
+  \begin{enumerate}
+    \item \Code{se4ai-mles} ($182$ papers)
+    \item \Code{model-validation} ($115$ papers)
+    \item \Code{sdlc-design} ($94$ papers)
+    \item \Code{sdlc-architecture} ($90$ papers)
+    \item \Code{data-variety} ($81$ papers)
+    \item \Code{data-volume} ($74$ papers)
+    \item \Code{team-skill} ($74$ papers)
+    \item \Code{data-veracity} ($72$ papers)
+    \item \Code{model-explainability} ($71$ papers)
+    \item \Code{se4ai-mlops} ($70$ papers)
+  \end{enumerate}%
+  \end{multicols}%
+  %----------------------------------------------------------------------------%
+
+  \Cref{graph:codes-cross_reference:heatmap} shows the number of publications
+  with co-occurrence of codes. Each line and column represents one of $45$
+  codes, including only the \emph{narrow scope codes}.
+  \Cref{graph:codes-cross_reference:bokeh} highlights the strongest connections
+  between codes (with at least five papers).
+
+  The highest density of associations happens within the same group,
+  for example:
+  %----------------------------------------------------------------------------%
+  \begin{itemize}
+    \item among \Code{data} codes, including
+            \Code{data-variety},
+            \Code{data-veracity} and
+            \Code{data-volume}
+          mapped with most codes of the group;
+    \item among \Code{model} codes, including
+            \Code{model-validation},
+            \Code{model-explainability} and
+            \Code{model-retraining}
+          mapped with most codes of the group; and
+    \item among \Code{team} codes, including
+          the group
+            \Code{team-collaboration},
+            \Code{team-process} and
+            \Code{team-skill}
+          mapped with each other.
+  \end{itemize}
+  %----------------------------------------------------------------------------%
+
+  However, strong associations also happened between groups. The code
+  \Code{se4ai-mles} is an outlier because since it is the most mapped,
+  it also co-occurs often with most codes. Some examples include:
+  %----------------------------------------------------------------------------%
+  \begin{itemize}
+      \item \Code{data-volume} vs. \Code{model-dimension} ($15$ papers)
+      \item \Code{code-data-density} vs. \Code{data-veracity} ($14$ papers)
+      \item \Code{data-volume} vs. \Code{model-flexibility} ($13$ papers)
+      \item \Code{code-processess} vs. \Code{model-servers} ($13$ papers)
+      % \item \Code{model-flexibility} vs. \Code{model-dimension} ($35$ papers)
+      % \item \Code{model-explainability} vs. \Code{model-validation} ($33$ papers)
+      % \item \Code{sdlc-design} vs. \Code{sdlc-architecture} ($30$ papers)
+  \end{itemize}
+  %----------------------------------------------------------------------------%
+
+  %----------------------------------------------------------------------------%
+  \begin{graphic}[t]
+    \centering
+    \includegraphics[width=\linewidth]{graphics/SMS/codes-cross_reference.pdf}
+    \caption[%
+      Systematic Mapping Study --- Co-occurrence of Codes (Heatmap)%
+    ]{%
+      \Emph{Co-occurrence of Codes.}
+      The heatmap uses the color gradient to represent the largest co-occurrence.
+      Each line and column represents one of $45$ \emph{narrow scope codes}.
+      A cell was incremented whenever a snippet had the corresponding pair
+      of codes (once per paper). The matrix is
+      symmetric, i.e., cells $(i, j) = (j, i)$. The highest density of
+      associations concentrates between codes of the same group,
+      but numerous associations happen between groups.
+    }
+    \label{graph:codes-cross_reference:heatmap}
+  \end{graphic}
+  %----------------------------------------------------------------------------%
+
+  %----------------------------------------------------------------------------%
+  \begin{graphic}[p]
+    \centering
+    \includegraphics[width=\linewidth]{graphics/SMS/codes-cross_reference.png}
+    \caption[%
+      Systematic Mapping Study --- Co-occurrence of Codes (Bokeh Diagram)%
+    ]{%
+      \Emph{Co-occurrence of Codes.}
+      The bokeh diagram uses the thickness of connections to represent
+      the largest co-occurrence. Around the circle there is a subset of the
+      $45$ \emph{narrow scope codes}. An association was created whenever a
+      snippet had the corresponding pair of codes (once per paper). 
+      Connections have been represented only when codes have $>=5$
+      associations (hence some codes do not appear in the diagram).
+      The highest density of associations concentrates between codes of
+      the same group, but numerous associations happen between groups.
+    }
+    \label{graph:codes-cross_reference:bokeh}
+  \end{graphic}
+  %----------------------------------------------------------------------------%
+
+\newpage
+
+%------------------------------------------------------------------------------%
+% \input{tables/papers/taxonomy}
+\begin{table}[p]
+  \includegraphics[width=\linewidth]{tables/papers/taxonomy.pdf}
+  \caption[%
+    Publications with Taxonomies%
+  ]{%
+    \Emph{Publications from the SMS with Taxonomies}.
+    The papers were filtered from the pool of $689$~papers collected
+    until \hyperref[subsec:m3_backwards_snowballing]{step M3}.
+    None of these taxonomies focus on ``complexity of MLES''.
+  }
+  \label{tab:papers_taxonomy}
+\end{table}
+%------------------------------------------------------------------------------%
+
+\section{Taxonomy}
+\label{sec:bg_taxonomy}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The keywording process that started in \hyperref[subsec:m6_keywording]{step M6}
+and was refined in \hyperref[subsec:m7_mapping]{step M7} resulted in $54$~codes
+about the \emph{dimensions of complexity that affect MLES}. Building a
+\Hi{taxonomy} provided an opportunity to organize this knowledge so
+practitioners and researchers may take advantage of it%
+~\cite{Usman:2017:TaxonomiesSoftwareEngineering,
+Nickerson:2013:TaxonomiesInformationSystems}.
+
+Before creating a new taxonomy, it was worth verifying if a taxonomy
+with a similar purpose existed. In the pool of $689$~papers collected for
+\hyperref[subsec:m3_backwards_snowballing]{step M3} of the SMS, a new
+search was made for the terms \Quote{taxonomy} or \Quote{taxonomies}.
+In total, $21$~papers were retrieved. They are listed
+in~\cref{tab:papers_taxonomy}. However, none of their taxonomies
+focus on \emph{complexity of MLES}.
+  
+  %----------------------------------------------------------------------------%
+  \input{tables/taxonomy/methodology-usman}
+  %----------------------------------------------------------------------------%
+
+  \subsection{Methodology}
+  \label{subsec:tax_methodology}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  The new taxonomy is built using the methodology proposed by
+  \textcite{Usman:2017:TaxonomiesSoftwareEngineering},
+  who divide the creation of a taxonomy into four phases and 13 activities,
+  listed in~\cref{tab:taxonomy_methodology_usman}
+
+  \subsection*{T1 --- Planning}
+  \label{subsec:t1_planning}
+  %============================================================================%
+
+  This phase is composed of activities \hyperref[method:a1]{A1} to 
+  \hyperref[method:a6]{A6} listed in~\cref{tab:taxonomy_methodology_usman}.
+
+  Following the definition of the \emph{\citetitle{IEEE-CS:SWEBOK:v4.0a}},
+  the SWE knowledge area chosen for the new taxonomy is 
+  \Quote{Software Architecture}~[\hyperref[method:a1]{A1}].
+  Furthermore, similarly to the SMS, the main goal of the taxonomy is to
+  \emph{classify the dimensions of complexity that affect MLES}%
+  ~[\hyperref[method:a2]{A2}].
+  Therefore, its subject matter encompasses the \emph{software architecture
+  of MLES}~[\hyperref[method:a3]{A3}], since it should allow researchers and
+  practitioners to better understand the facets of complexity
+  affecting their systems.
+
+  To structure the taxonomy, a tree-based classification
+  structure has been chosen~[\hyperref[method:a4]{A4}].
+  According to \textcite{Usman:2017:TaxonomiesSoftwareEngineering},
+  this structure has no inheritance relationship but allows
+  \Quote{cause-effect} relationships between classes.
+  Though there is no claim of \emph{causality} in this taxonomy,
+  this structure is the best to represent a reasoning of
+  ``probable explanation'' that could be helpful for researchers
+  and practitioners using the taxonomy.
+
+  Since the new taxonomy was derived from the SMS, its classification
+  procedure is qualitative~[\hyperref[method:a5]{A5}], aligned with the
+  coding methodology used in steps \hyperref[subsec:m6_keywording]{M6}
+  and \hyperref[subsec:m7_mapping]{M7} of the SMS. For the same reason,
+  the data source used to create the new taxonomy includes the snippets
+  of paper produced in \hyperref[subsec:m5_processing]{step M5} of the SMS%
+  ~[\hyperref[method:a6]{A6}].
+
+  \subsection*{T2 --- Identification and Extraction}
+  \label{subsec:t2_identification_extraction}
+  %============================================================================%
+
+  This phase is composed of activities \hyperref[method:a7]{A7} and 
+  \hyperref[method:a8]{A8} listed in~\cref{tab:taxonomy_methodology_usman}.
+
+  The terms used for the taxonomy come directly from the keywording
+  process started in step \hyperref[subsec:m6_keywording]{M6} and refined
+  in step \hyperref[subsec:m6_keywording]{M6} of the SMS%
+  ~[\hyperref[method:a7]{A7}]. Given the way this procedure was conducted,
+  the codes had no meaningful redundancies or inconsistencies that had
+  to be adjusted~[\hyperref[method:a8]{A8}].
+
+  \subsection*{T3 --- Design and Construction}
+  \label{subsec:t3_design_construction}
+  %============================================================================%
+
+  This phase is composed of activities \hyperref[method:a9]{A9} to 
+  \hyperref[method:a12]{A12} listed in~\cref{tab:taxonomy_methodology_usman}.
+
+  Considering the tree-based classification structure defined in%
+  ~\hyperref[subsec:t1_planning]{phase T1}, there is a single top-level
+  dimension in this new taxonomy: \Code{Complexity}~[\hyperref[method:a9]{A9}].
+  The taxonomy then contains one category for each of the $54$~codes refined in
+  \hyperref[subsec:m7_mapping]{step M7} of the SMS~[\hyperref[method:a10]{A10}].
+  
+  Nevertheless, another constraint has been applied to the taxonomy:
+  the dimension \Code{Complexity} connects directly only to seven
+  ``major categories'':
+      \Code{Data},
+      \Code{Model},
+      \Code{Code},
+      \Code{Team},
+      \Code{Infra} (Infrastructure),
+      \Code{SDLC} (Software Development Life Cycle), and
+      \Code{SE4AI} (Software Engineering for AI).
+  All other ``minor categories'' connect directly to one of the major categories,
+  creating a tree of height~$2$ [\hyperref[method:a11]{A11}].
+
+  The definitions of ``major'' and ``minor'' categories came naturally from
+  the way codes were created in \hyperref[subsec:m6_keywording]{step M6} and
+  \hyperref[subsec:m7_mapping]{M7} from the SMS. The three axes of change of 
+  MLES~\cite{Sato:2019:CD4ML} provided the first categories that conceptually
+  clustered codes. Then, the others emerged in the coding process as a way to
+  cluster codes that did not fit the existing groups.
+
+  Considering the tree-based structure and this classification,
+  the taxonomy has two natural extension points~[\hyperref[method:a12]{A12}]:
+  %----------------------------------------------------------------------------%
+  \begin{itemize}
+    \item it may gain new minor categories that fit under existing
+          major categories, or 
+    \item it may gain a new major category that better cluster a set of
+          minor categories.
+  \end{itemize}
+  %----------------------------------------------------------------------------%
+
+  Finally, \cref{diag:taxonomy_complexity} illustrates the taxonomy fully assembled.
+
+  %============================================================================%
+  \begin{diagram}[p]
+    \centering
+    \includegraphics[width=\linewidth]{diagrams/taxonomy/complexity.pdf}
+    \caption[%
+      Taxonomy --- Dimensions of Complexity of MLES
+    ]{
+      \Emph{Taxonomy --- Dimensions of Complexity of MLES.}
+      The taxonomy was derived from the $54$~\emph{codes} that emerged during
+      \hyperref[subsec:m6_keywording]{step M6} and \hyperref[subsec:m7_mapping]{M7}
+      from the SMS.
+      The dimension \Code{Complexity} divides into seven major categories:
+        \Code{Code}, \Code{Model}, \Code{Data}, \Code{Team},
+        \Code{Infra} (Infrastructure),
+        \Code{SDLC} (Software Development Life Cycle), and
+        \Code{SE4AI} (Software Engineering for AI).
+      They cluster $45$ minor categories that offer plausible explanations
+      for the complexity of MLES.
+    }
+    \label{diag:taxonomy_complexity}
+  \end{diagram}
+  %============================================================================%
+
+  \subsection*{T4 --- Validation}
+  \label{subsec:t4_validation}
+  %============================================================================%
+
+  This phase is composed of activity \hyperref[method:a13]{A13} 
+  listed in~\cref{tab:taxonomy_methodology_usman}.
+
+  According to \textcite{Usman:2017:TaxonomiesSoftwareEngineering},
+  validating a taxonomy can be done in three ways.
+  %----------------------------------------------------------------------------%
+  \begin{enumerate}[label=V\arabic*., left=\parindent .. 3.2em]
+    \item \Hi{Orthogonality Demonstration}, i.e., showing the orthogonality
+          of the dimensions and categories of the taxonomy.
+          \label{taxval:1}
+    \item \Hi{Benchmarking}, i.e., comparing the taxonomy with similar
+          taxonomies.
+          \label{taxval:2}
+    \item \Hi{Utility demonstration}, i.e., using the taxonomy to
+          classify subject matters.
+          \label{taxval:3}
+  \end{enumerate}
+  %----------------------------------------------------------------------------%
+
+  The new taxonomy was created with a single dimension and orthogonal
+  classes by design [\hyperref[taxval:1]{V1}]. Moreover, based on the
+  investigation made in the beginning of \cref{sec:bg_taxonomy} using
+  the pool of papers obtained in the SMS, there is no similar taxonomy
+  to compare [\hyperref[taxval:2]{V2}]. 
+  
+  Finally, considering the subject matter of the taxonomy --- \emph{software
+  architecture of MLES} ---, a proper utility validation demands a case study
+  with an MLES. In this thesis, a preliminary validation has been done via
+  the case study of \OG in \cref{chap:og_architecture,chap:og_metrics}.
+  However, a more thorough case study with other systems may provide
+  a more extensive validation of the categories described.
+
+%==============================================================================%
+% \begin{diagram}[p]
+%   \centering
+%   \includegraphics[width=0.38\linewidth]{diagrams/taxonomy/metrics.pdf}
+%   \caption[%
+%     Taxonomy about Metrics related to MLES
+%   ]{
+%     \Emph{Taxonomy about Metrics related to MLES.}
+%     The taxonomy was derived from the \emph{codes} that emerged during the
+%     analysis of all snippets of papers analyzed during the SLR. The concept
+%     of \Code{Metrics} divides into five major categories:
+%       \Code{Code}, \Code{Model}, \Code{Data},
+%       \Code{Architecture}, and \Code{Design}.
+%     The top ones correspond to the three axes of change of
+%     MLES~\cite{Sato:2019:CD4ML}.
+%   }
+%   \label{diag:taxonomy_metrics}
+% \end{diagram}
+%==============================================================================%
